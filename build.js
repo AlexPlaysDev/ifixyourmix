@@ -21,6 +21,8 @@ for (const dir of ['assets', 'images', 'admin', 'audio']) {
 for (const file of fs.readdirSync('.')) {
   if (file !== 'build.js' && /\.(html|js|css|png|jpe?g|svg|mp3|wav|m4a|mp4)$/i.test(file)) fs.copyFileSync(file, `_site/${file}`);
 }
+// Show the embedded page only once its file has been uploaded.
+if (data.homeEmbed && !fs.existsSync(data.homeEmbed)) data.homeEmbed = '';
 fs.writeFileSync('_site/index.html', fill(fs.readFileSync('src/template.html', 'utf8'), data));
 
 // On GitHub, point the editor at this repository automatically.
