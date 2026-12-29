@@ -9,7 +9,7 @@ backend:
 site_url: https://ifixyourmix.com
 
 editor:
-  live_preview: true
+  preview: true
 
 media_folder: images
 public_folder: /images
