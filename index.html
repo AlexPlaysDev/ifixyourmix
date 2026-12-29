@@ -1,9 +1,8 @@
 
 <!DOCTYPE HTML>
-<!-- Forty by HTML5 UP | CCA 3.0 License -->
 <html>
 <head>
-    <title>Forty by HTML5 UP</title>
+    <title>iFixYourMix</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
     <link rel="stylesheet" href="assets/css/main.css" />
@@ -16,7 +15,8 @@
 
     <header id="header" class="alt">
         <a href="index.html" class="logo">
-            <strong>Forty</strong> <span>by HTML5 UP</span>
+            <strong>iFixYourMix</strong>
+            <span>Creative Experiences</span>
         </a>
         <nav><a href="#menu">Menu</a></nav>
     </header>
@@ -28,35 +28,32 @@
             <li><a href="generic.html">Generic</a></li>
             <li><a href="elements.html">Elements</a></li>
         </ul>
-        <ul class="actions stacked">
-            <li><a href="#" class="button primary fit">Get Started</a></li>
-            <li><a href="#" class="button fit">Log In</a></li>
-        </ul>
     </nav>
 
+    <!-- Banner -->
     <section id="banner" class="major">
         <div class="inner">
             <header class="major">
-                <h1 data-key-path="title">Hi, my name is Forty</h1>
+                <h1 id="home-title">Hi, my name is Forty</h1>
             </header>
 
             <div class="content">
-                <div data-key-path="body">
-                    <p>
-                        A responsive site template designed by HTML5 UP
-                        and released under the Creative Commons.
-                    </p>
-                </div>
+                <p id="home-intro">
+                    A responsive site template designed by HTML5 UP
+                </p>
 
                 <ul class="actions">
                     <li>
-                        <a href="#one" class="button next scrolly">Get Started</a>
+                        <a href="#one" class="button next scrolly" id="home-button">
+                            Get Started
+                        </a>
                     </li>
                 </ul>
             </div>
         </div>
     </section>
 
+    <!-- Main -->
     <div id="main">
 
         <section id="one" class="tiles">
@@ -123,27 +120,32 @@
 
         </section>
 
+        <!-- Editable main content -->
         <section id="two">
             <div class="inner">
+
                 <header class="major">
-                    <h2>Massa libero</h2>
+                    <h2>About</h2>
                 </header>
 
-                <p>
-                    Nullam et orci eu lorem consequat tincidunt vivamus
-                    et sagittis libero. Mauris aliquet magna magna sed
-                    nunc rhoncus pharetra. Pellentesque condimentum sem.
-                    In efficitur ligula tate urna.
-                </p>
+                <div id="home-body">
+                    <p>Homepage content will appear here.</p>
+                </div>
 
                 <ul class="actions">
-                    <li><a href="landing.html" class="button next">Get Started</a></li>
+                    <li>
+                        <a href="landing.html" class="button next" id="body-button">
+                            Get Started
+                        </a>
+                    </li>
                 </ul>
+
             </div>
         </section>
 
     </div>
 
+    <!-- Contact -->
     <section id="contact">
         <div class="inner">
 
@@ -181,27 +183,19 @@
                     <div class="contact-method">
                         <span class="icon solid alt fa-envelope"></span>
                         <h3>Email</h3>
-                        <a href="#">information@untitled.tld</a>
-                    </div>
-                </section>
-
-                <section>
-                    <div class="contact-method">
-                        <span class="icon solid alt fa-phone"></span>
-                        <h3>Phone</h3>
-                        <span>(000) 000-0000 x12387</span>
+                        <a href="mailto:information@ifixyourmix.com">
+                            information@ifixyourmix.com
+                        </a>
                     </div>
                 </section>
 
                 <section>
                     <div class="contact-method">
                         <span class="icon solid alt fa-home"></span>
-                        <h3>Address</h3>
-                        <span>
-                            1234 Somewhere Road #5432<br />
-                            Nashville, TN 00000<br />
-                            United States of America
-                        </span>
+                        <h3>Website</h3>
+                        <a href="https://ifixyourmix.com">
+                            ifixyourmix.com
+                        </a>
                     </div>
                 </section>
 
@@ -209,27 +203,31 @@
         </div>
     </section>
 
+    <!-- Footer -->
     <footer id="footer">
         <div class="inner">
-
             <ul class="icons">
-                <li><a href="#" class="icon brands alt fa-twitter"><span class="label">Twitter</span></a></li>
-                <li><a href="#" class="icon brands alt fa-facebook-f"><span class="label">Facebook</span></a></li>
-                <li><a href="#" class="icon brands alt fa-instagram"><span class="label">Instagram</span></a></li>
-                <li><a href="#" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-                <li><a href="#" class="icon brands alt fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+                <li><a href="#" class="icon brands alt fa-instagram">
+                    <span class="label">Instagram</span>
+                </a></li>
+                <li><a href="#" class="icon brands alt fa-facebook-f">
+                    <span class="label">Facebook</span>
+                </a></li>
+                <li><a href="#" class="icon brands alt fa-linkedin-in">
+                    <span class="label">LinkedIn</span>
+                </a></li>
             </ul>
 
             <ul class="copyright">
-                <li>&copy; Untitled</li>
+                <li>&copy; iFixYourMix</li>
                 <li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
             </ul>
-
         </div>
     </footer>
 
 </div>
 
+<!-- Scripts -->
 <script src="assets/js/jquery.min.js"></script>
 <script src="assets/js/jquery.scrolly.min.js"></script>
 <script src="assets/js/jquery.scrollex.min.js"></script>
@@ -237,6 +235,41 @@
 <script src="assets/js/breakpoints.min.js"></script>
 <script src="assets/js/util.js"></script>
 <script src="assets/js/main.js"></script>
+
+<!-- Load CMS content -->
+<script>
+(async function () {
+    try {
+        const response = await fetch('/content/home.json');
+
+        if (!response.ok) {
+            throw new Error('Could not load homepage content');
+        }
+
+        const data = await response.json();
+
+        document.title = data.title || 'iFixYourMix';
+
+        document.getElementById('home-title').textContent =
+            data.title || '';
+
+        document.getElementById('home-intro').textContent =
+            data.intro || '';
+
+        document.getElementById('home-body').innerHTML =
+            data.body || '';
+
+        document.getElementById('home-button').textContent =
+            data.button_text || 'Get Started';
+
+        document.getElementById('body-button').textContent =
+            data.button_text || 'Get Started';
+
+    } catch (error) {
+        console.error('Homepage content error:', error);
+    }
+})();
+</script>
 
 </body>
 </html>
