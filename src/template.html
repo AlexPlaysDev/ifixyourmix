@@ -52,6 +52,25 @@
 
 				<!-- Main -->
 					<div id="main">
+{{?homeEmbed}}<section id="story">
+<iframe id="story-frame" src="{{homeEmbed}}" title="iFixYourMix story" scrolling="no" style="display:block;width:100%;height:700px;border:0"></iframe>
+<script>
+(function () {
+  var frame = document.getElementById('story-frame');
+  var last = 0;
+  function fit() {
+    var doc = frame.contentDocument;
+    if (!doc || !doc.body) return;
+    var h = doc.body.scrollHeight;
+    if (h > 100 && h < 8000 && Math.abs(h - last) > 4) { last = h; frame.style.height = h + 'px'; }
+  }
+  var tries = 0, timer = setInterval(function () { fit(); if (++tries > 20) clearInterval(timer); }, 500);
+  frame.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+})();
+</script>
+</section>{{/?homeEmbed}}
+
 
 						<!-- One -->
 							<section id="one" class="tiles">
@@ -85,18 +104,19 @@
 						<div class="inner">
 							<section>
 								{{?formAction}}<form method="post" action="{{formAction}}">
+<input type="hidden" name="_subject" value="New message from the iFixYourMix website" />
 									<div class="fields">
 										<div class="field half">
 											<label for="name">Name</label>
-											<input type="text" name="name" id="name" />
+											<input type="text" name="name" id="name" required />
 										</div>
 										<div class="field half">
 											<label for="email">Email</label>
-											<input type="email" name="email" id="email" />
+											<input type="email" name="email" id="email" required />
 										</div>
 										<div class="field">
 											<label for="message">Message</label>
-											<textarea name="message" id="message" rows="6"></textarea>
+											<textarea name="message" id="message" rows="6" required></textarea>
 										</div>
 									</div>
 									<ul class="actions">
