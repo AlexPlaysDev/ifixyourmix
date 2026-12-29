@@ -1,6 +1,105 @@
-
 {
-  "title": "iFixYourMix",
-  "intro": "Creative experiences beyond the music itself.",
-  "body": "<h2>Creative Alchemy</h2><p>Music, media, immersive experiences and creative production.</p>"
+  "pageTitle": "Forty by HTML5 UP",
+  "logoBold": "Forty",
+  "logoLight": "by HTML5 UP",
+  "menu": [
+    {
+      "label": "Home",
+      "url": "index.html"
+    },
+    {
+      "label": "Landing",
+      "url": "landing.html"
+    },
+    {
+      "label": "Generic",
+      "url": "generic.html"
+    },
+    {
+      "label": "Elements",
+      "url": "elements.html"
+    }
+  ],
+  "menuButtons": [
+    {
+      "label": "Get Started",
+      "url": "#one"
+    },
+    {
+      "label": "Contact",
+      "url": "#contact"
+    }
+  ],
+  "bannerHeading": "Hi, my name is Forty",
+  "bannerText": "A responsive site template designed by HTML5 UP\nand released under the Creative Commons.",
+  "bannerButton": "Get Started",
+  "tiles": [
+    {
+      "image": "images/pic01.jpg",
+      "title": "Aliquam",
+      "text": "Ipsum dolor sit amet",
+      "url": "landing.html"
+    },
+    {
+      "image": "images/pic02.jpg",
+      "title": "Tempus",
+      "text": "feugiat amet tempus",
+      "url": "landing.html"
+    },
+    {
+      "image": "images/pic03.jpg",
+      "title": "Magna",
+      "text": "Lorem etiam nullam",
+      "url": "landing.html"
+    },
+    {
+      "image": "images/pic04.jpg",
+      "title": "Ipsum",
+      "text": "Nisl sed aliquam",
+      "url": "landing.html"
+    },
+    {
+      "image": "images/pic05.jpg",
+      "title": "Consequat",
+      "text": "Ipsum dolor sit amet",
+      "url": "landing.html"
+    },
+    {
+      "image": "images/pic06.jpg",
+      "title": "Etiam",
+      "text": "Feugiat amet tempus",
+      "url": "landing.html"
+    }
+  ],
+  "aboutHeading": "Massa libero",
+  "aboutText": "Nullam et orci eu lorem consequat tincidunt vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus pharetra. Pellentesque condimentum sem. In efficitur ligula tate urna. Maecenas laoreet massa vel lacinia pellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus amet pharetra et feugiat tempus.",
+  "aboutButtonLabel": "Get Started",
+  "aboutButtonUrl": "landing.html",
+  "formAction": "#",
+  "email": "information@untitled.tld",
+  "phone": "(000) 000-0000 x12387",
+  "address": "1234 Somewhere Road #5432\nNashville, TN 00000\nUnited States of America",
+  "social": [
+    {
+      "icon": "twitter",
+      "url": "#"
+    },
+    {
+      "icon": "facebook-f",
+      "url": "#"
+    },
+    {
+      "icon": "instagram",
+      "url": "#"
+    },
+    {
+      "icon": "github",
+      "url": "#"
+    },
+    {
+      "icon": "linkedin-in",
+      "url": "#"
+    }
+  ],
+  "copyright": "Untitled"
 }
