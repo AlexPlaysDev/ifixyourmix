@@ -48,6 +48,10 @@ collections:
     - name: bannerButton
       label: Banner button
       widget: string
+    - name: homeEmbed
+      label: Page shown on the home page (file name)
+      widget: string
+      required: false
     - name: tiles
       label: Tiles
       widget: list
