@@ -45,6 +45,10 @@ collections:
     - name: bannerText
       label: Banner text
       widget: text
+    - name: bannerLogo
+      label: Banner logo
+      widget: image
+      required: false
     - name: bannerButton
       label: Banner button
       widget: string
