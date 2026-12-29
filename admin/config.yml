@@ -1,32 +1,115 @@
-
 backend:
   name: github
   repo: AlexPlaysDev/ifixyourmix
   branch: main
-
-site_url: "https://ifixyourmix.com"
-
-media_folder: "images"
-public_folder: "/images"
-
+site_url: https://ifixyourmix.com
+media_folder: images
+public_folder: /images
 publish_mode: editorial_workflow
-
 collections:
-  - name: "pages"
-    label: "Pages"
-    files:
-      - name: "home"
-        label: "Home Page"
-        file: "index.html"
-        preview_path: "/"
-        fields:
-          - name: "title"
-            label: "Page Title"
-            widget: "string"
-
-          - name: "body"
-            label: "Page Content"
-            widget: "richtext"
-            modes:
-              - rich_text
-              - raw
+- name: pages
+  label: Pages
+  files:
+  - name: home
+    label: Home Page
+    file: content/home.json
+    fields:
+    - name: pageTitle
+      label: Browser tab title
+      widget: string
+    - name: logoBold
+      label: Logo (bold part)
+      widget: string
+    - name: logoLight
+      label: Logo (light part)
+      widget: string
+      required: false
+    - name: menu
+      label: Menu links
+      widget: list
+      fields: &id001
+      - name: label
+        label: Label
+        widget: string
+      - name: url
+        label: Link
+        widget: string
+    - name: menuButtons
+      label: Menu buttons
+      widget: list
+      required: false
+      fields: *id001
+    - name: bannerHeading
+      label: Banner heading
+      widget: string
+    - name: bannerText
+      label: Banner text
+      widget: text
+    - name: bannerButton
+      label: Banner button
+      widget: string
+    - name: tiles
+      label: Tiles
+      widget: list
+      fields:
+      - name: image
+        label: Image
+        widget: image
+      - name: title
+        label: Title
+        widget: string
+      - name: text
+        label: Text
+        widget: string
+      - name: url
+        label: Link
+        widget: string
+    - name: aboutHeading
+      label: About heading
+      widget: string
+    - name: aboutText
+      label: About text
+      widget: text
+    - name: aboutButtonLabel
+      label: About button
+      widget: string
+    - name: aboutButtonUrl
+      label: About button link
+      widget: string
+    - name: formAction
+      label: Contact form endpoint
+      widget: string
+    - name: email
+      label: Email
+      widget: string
+    - name: phone
+      label: Phone
+      widget: string
+      required: false
+    - name: address
+      label: Address
+      widget: text
+      required: false
+    - name: social
+      label: Social links
+      widget: list
+      required: false
+      fields:
+      - name: icon
+        label: Network
+        widget: select
+        options:
+        - twitter
+        - facebook-f
+        - instagram
+        - github
+        - linkedin-in
+        - youtube
+        - soundcloud
+      - name: url
+        label: Link
+        widget: string
+    - name: copyright
+      label: Copyright name
+      widget: string
+    preview_path: /
