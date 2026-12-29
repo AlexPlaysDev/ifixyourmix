@@ -79,6 +79,7 @@ collections:
     - name: formAction
       label: Contact form endpoint
       widget: string
+      required: false
     - name: email
       label: Email
       widget: string

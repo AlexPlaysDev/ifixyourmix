@@ -39,8 +39,8 @@
           h('div', { className: 'inner' },
             h('section', {},
               h('h3', {}, 'Email'), h('p', {}, data.email),
-              h('h3', {}, 'Phone'), h('p', {}, data.phone),
-              h('h3', {}, 'Address'), h('p', {}, lines(data.address))))),
+              data.phone ? h('h3', {}, 'Phone') : null, data.phone ? h('p', {}, data.phone) : null,
+              data.address ? h('h3', {}, 'Address') : null, data.address ? h('p', {}, lines(data.address)) : null))),
         h('footer', { id: 'footer' },
           h('div', { className: 'inner' }, h('ul', { className: 'copyright' }, h('li', {}, '© ' + (data.copyright || ''))))));
     },
