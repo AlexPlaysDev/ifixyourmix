@@ -26,7 +26,7 @@ collections:
           - { label: Title, name: title, widget: string }
           - label: Body
             name: body
-            widget: richtext
+            widget: plaintext
             format: html
             modes:
               - rich_text
