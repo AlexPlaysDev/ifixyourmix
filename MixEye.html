@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MixEye — AI Mixing Assistant</title>
+<meta name="description" content="MixEye is a bilingual studio assistant for mixing, EQ, compression and music production questions." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:#08080e;color:#e2e8f0;font-family:"Inter","Noto Sans JP",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.shell{position:relative;display:flex;min-height:100dvh;min-height:100vh;flex-direction:column;overflow:hidden}
+.bg-photo{pointer-events:none;position:absolute;inset:0;background-image:url("https://media.base44.com/images/public/6af0228506127abea21a6d32/30aaa2171_generated_image.png");background-size:cover;background-position:center}
+.bg-scrim{pointer-events:none;position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,rgba(13,13,20,.55) 0%,rgba(8,8,14,.9) 60%,#08080e 100%)}
+.grain{pointer-events:none;position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:3px 3px;opacity:.5}
+.topbar{position:relative;z-index:10;display:flex;align-items:center;gap:16px;padding:16px 20px}
+@media(min-width:640px){.topbar{padding:16px 32px}}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-main{display:flex;flex-direction:row;align-items:center;gap:10px}
+.brand-name{font-family:"Space Grotesk","Noto Sans JP",sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.9)}
+.brand-sub{display:none;font-size:.7rem;color:#64748b}
+@media(min-width:640px){.brand-sub{display:inline}}
+.beta{display:inline-block;padding:2px 7px 2px 9px;border-radius:999px;border:1px solid #c084fc;background:rgba(168,85,247,.12);color:#d8b4fe;font-family:"Space Grotesk","Noto Sans JP",sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.28em;line-height:1.5;box-shadow:0 0 7px rgba(168,85,247,.55),0 0 16px rgba(168,85,247,.38),inset 0 0 7px rgba(192,132,252,.28)}
+.topbar-end{margin-left:auto}
+.lang{--cy:#3de0ff;--mag:#ff3d9a;--gr:61,224,255;position:relative;flex:none;width:60px;height:28px;transform:scale(1.331);transform-origin:100% 0;margin-bottom:10px;padding:0;border-radius:99px;border:1px solid rgba(var(--gr),.6);background:rgba(var(--gr),.1);cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:5;box-shadow:0 0 10px 1px rgba(var(--gr),.5),0 0 22px 2px rgba(var(--gr),.25);animation:langglow 2.4s ease-in-out infinite;transition:border-color .35s,background .35s}
+.lang.ja{--gr:255,61,154}
+.lang::after{content:"";position:absolute;inset:-8px}
+.lang:hover,.lang:focus-visible{border-color:rgba(var(--gr),1)}
+.lang:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.lang .f{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;overflow:hidden;opacity:.4;filter:grayscale(.65);transition:opacity .3s,filter .3s}
+.lang .f svg{display:block;width:100%;height:100%}
+.lang .f.us{left:4px}.lang .f.jp{right:4px}
+.lang:not(.ja) .f.us,.lang.ja .f.jp{opacity:1;filter:none}
+.lang .ring{position:absolute;top:1px;left:2px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--cy);transition:transform .35s cubic-bezier(.3,.8,.3,1),border-color .35s}
+.lang.ja .ring{transform:translateX(30px);border-color:var(--mag)}
+@keyframes langglow{0%,100%{box-shadow:0 0 8px 1px rgba(var(--gr),.4),0 0 18px 1px rgba(var(--gr),.18)}50%{box-shadow:0 0 16px 3px rgba(var(--gr),.85),0 0 32px 5px rgba(var(--gr),.4)}}
+.langwrap{display:flex;flex-direction:column;align-items:flex-end}
+.lglab{position:relative;z-index:6;width:80px;height:14px;margin-top:3px}
+.lglab button{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:0;font:inherit;font-size:10.5px;line-height:14px;white-space:nowrap;color:#94a3b8;cursor:pointer;opacity:.75;transition:color .3s,opacity .3s;-webkit-tap-highlight-color:transparent}
+.lglab .en{left:18.6px}.lglab .jp{left:61.2px}
+.lglab button.on{opacity:1;font-weight:700}
+.lglab .en.on{color:#3de0ff}.lglab .jp.on{color:#ff6fb5}
+@media (prefers-reduced-motion: reduce){.lang{animation:none}.lang .ring,.lang .f{transition:none}}
+.stage{position:relative;z-index:1;display:flex;flex:1 1 auto;min-height:0;align-items:flex-end;justify-content:center;gap:40px;padding:0 16px}
+.meters{display:none;flex-direction:column-reverse;align-items:center;gap:3px;opacity:.7;align-self:center}
+@media(min-width:1024px){.meters{display:flex}}
+.meters .bar{width:7px;height:10px;border-radius:2px;background:rgba(196,181,253,.7);transform-origin:bottom;animation:mixeye-bar 1.6s ease-in-out infinite}
+.meters .bar.warn{background:rgba(252,211,77,.7)}
+.meters .bar.hot{background:rgba(251,113,133,.8)}
+.character{display:flex;align-items:flex-end;justify-content:center;height:clamp(72px,14vh,200px);padding-bottom:8px;flex-shrink:1}
+@media(min-width:640px){.character{height:clamp(160px,28vh,320px);padding-bottom:16px}}
+.character svg{height:100%;width:auto;filter:drop-shadow(0 18px 50px rgba(139,92,246,.35))}
+.dock{position:relative;z-index:10;display:flex;width:100%;justify-content:center;flex-shrink:0}
+@media(min-width:640px){.dock{padding:0 24px 24px}}
+.panel{position:relative;z-index:10;display:flex;width:100%;max-width:680px;max-height:min(78dvh,720px);flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-bottom:0;border-radius:24px 24px 0 0;background:rgba(16,16,23,.9);box-shadow:0 -20px 80px -10px rgba(0,0,0,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+@media(min-width:640px){.panel{border-radius:24px}}
+.panel-head{display:flex;align-items:center;gap:12px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);padding:12px 16px}
+.status{position:relative;display:flex;height:8px;width:8px;flex-shrink:0}
+.status .ping{position:absolute;inset:0;border-radius:999px;background:#34d399;opacity:.7;animation:mixeye-ping 1.4s cubic-bezier(0,0,.2,1) infinite}
+.status .dot{position:relative;height:8px;width:8px;border-radius:999px;background:#34d399}
+.panel-id{min-width:0}
+.panel-id h1{margin:0;font-family:"Space Grotesk","Noto Sans JP",sans-serif;font-size:1.02rem;font-weight:600;color:#ddd6fe}
+.panel-id p{margin:0;font-size:.72rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new-chat{margin-left:auto;display:flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:none;padding:6px 12px;font-family:inherit;font-size:.72rem;color:#94a3b8;cursor:pointer;transition:border-color .2s,color .2s}
+.new-chat:hover{border-color:rgba(255,255,255,.25);color:#e2e8f0}
+.new-chat .ico{width:12px;height:12px}
+.new-chat[hidden]{display:none}
+.list{display:flex;flex:1 1 auto;min-height:160px;max-height:none;flex-direction:column;gap:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;scrollbar-width:thin;scrollbar-color:rgba(139,92,246,.35) transparent}
+@media(max-width:639px){.list{min-height:140px}}
+.list::-webkit-scrollbar{width:6px}
+.list::-webkit-scrollbar-thumb{background:rgba(139,92,246,.35);border-radius:99px}
+.welcome{margin:0 auto;max-width:26rem;text-align:center;font-size:.86rem;line-height:1.6;color:#64748b}
+.suggestions{margin-top:4px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.suggestions button{border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);padding:8px 14px;text-align:left;font-family:inherit;font-size:.78rem;color:#cbd5e1;cursor:pointer;transition:transform .2s,border-color .2s,background .2s,color .2s}
+.suggestions button:hover{transform:translateY(-2px);border-color:rgba(167,139,250,.4);background:rgba(139,92,246,.1);color:#ede9fe}
+.row{display:flex}
+.row.end{justify-content:flex-end}
+.row.start{justify-content:flex-start}
+.bubble{max-width:92%;border-radius:16px 16px 16px 6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);padding:12px 16px;font-size:.94rem;line-height:1.6;color:#e2e8f0}
+.bubble.user{max-width:85%;border-radius:16px 16px 6px 16px;border-color:rgba(167,139,250,.25);background:rgba(124,58,237,.2);color:#f5f3ff;white-space:pre-wrap}
+.bubble.err{border-color:rgba(251,113,133,.3);background:rgba(244,63,94,.1);color:#ffe4e6}
+.thinking{display:flex;align-self:flex-start;align-items:center;gap:8px;border-radius:16px 16px 16px 6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);padding:12px 16px;font-size:.875rem;color:#94a3b8}
+.thinking .dots{display:flex;align-items:flex-end;gap:3px}
+.thinking .dots span{display:block;height:12px;width:3px;border-radius:999px;background:#c4b5fd;transform-origin:bottom;animation:mixeye-dot .9s ease-in-out infinite}
+.thinking .dots span:nth-child(2){animation-delay:.14s}
+.thinking .dots span:nth-child(3){animation-delay:.28s}
+.thinking{flex-wrap:wrap;min-width:190px;max-width:92%}
+.thinking-label{display:flex;align-items:center;gap:8px}
+.thinking-progress{position:relative;display:block;flex-basis:100%;height:3px;margin-top:5px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.09)}
+.thinking-progress::after{content:"";position:absolute;top:0;bottom:0;left:-38%;width:38%;border-radius:99px;background:linear-gradient(90deg,transparent,#a78bfa,#3de0ff,transparent);animation:mixeye-progress 1.35s ease-in-out infinite}
+@keyframes mixeye-progress{0%{left:-38%}100%{left:100%}}
+@media (prefers-reduced-motion: reduce){.thinking-progress::after{animation:none;left:0;width:100%;opacity:.65}}
+.composer{display:flex;align-items:flex-end;gap:8px;flex-shrink:0;border-top:1px solid rgba(255,255,255,.1);background:rgba(11,11,18,.7);padding:12px}
+/* When keyboard is open: pin dock to the visible viewport bottom */
+.shell.kb-open{overflow:hidden}
+.shell.kb-open .stage{display:none}
+.shell.kb-open .dock{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  z-index:50;
+  padding:0;
+  transform:translateY(0);
+  transition:none;
+}
+.shell.kb-open .panel{
+  max-height:var(--kb-panel-max, 55dvh);
+  border-radius:24px 24px 0 0;
+  margin:0 auto;
+}
+@media(min-width:640px){.composer{padding:16px}}
+#input{max-height:128px;min-height:46px;flex:1;resize:none;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:#0f0f17;padding:12px 16px;font-family:inherit;font-size:.94rem;line-height:1.4;color:#f1f5f9}
+#input::placeholder{color:#64748b}
+#input:focus{outline:none;border-color:rgba(167,139,250,.6)}
+.send{display:flex;height:46px;width:46px;flex-shrink:0;align-items:center;justify-content:center;border:0;border-radius:12px;background:#8b5cf6;color:#fff;cursor:pointer;transition:background .2s}
+.send svg{width:20px;height:20px}
+.send:hover{background:#a78bfa}
+.send:disabled{cursor:not-allowed;background:rgba(139,92,246,.3);color:rgba(255,255,255,.5)}
+.foot{margin:0;border-top:1px solid rgba(255,255,255,.05);background:rgba(11,11,18,.6);padding:8px 16px;text-align:center;font-size:.66rem;letter-spacing:.02em;color:#475569}
+@keyframes mixeye-ping{75%,100%{transform:scale(2);opacity:0}}
+@keyframes mixeye-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes mixeye-blink{0%,91%,100%{transform:scaleY(0);animation-timing-function:ease-in}93.5%{transform:scaleY(1)}95%{transform:scaleY(1);animation-timing-function:ease-out}98.5%{transform:scaleY(0)}}
+@keyframes mixeye-meter-glow{0%,100%{filter:brightness(.55);opacity:.6}50%{filter:brightness(1.6);opacity:1}}
+@keyframes mixeye-thinking{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes mixeye-spark{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes mixeye-dot{0%,100%{transform:scaleY(.5);opacity:.5}50%{transform:scaleY(1.6);opacity:1}}
+@keyframes mixeye-bar{0%,100%{transform:scaleY(.25);opacity:.35}50%{transform:scaleY(1);opacity:.95}}
+.mixeye-idle{animation:mixeye-bob 3.2s ease-in-out infinite}
+.mixeye-thinking{animation:mixeye-thinking .6s ease-in-out infinite}
+.mixeye-lid{transform-box:fill-box;transform:scaleY(0);animation:mixeye-blink 5s linear infinite}
+.mixeye-lid-top{transform-origin:50% 0%}
+.mixeye-lid-bottom{transform-origin:50% 100%}
+.mixeye-spark{animation:mixeye-spark 3s ease-in-out infinite}
+.mixeye-meter-bar{transition:filter .3s ease,opacity .3s ease}
+.mixeye-thinking .mixeye-meter-bar{animation:mixeye-meter-glow .7s ease-in-out infinite}
+.mixeye-thinking .mixeye-meter-bar:nth-child(1){animation-delay:0s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(2){animation-delay:.07s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(3){animation-delay:.14s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(4){animation-delay:.21s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(5){animation-delay:.28s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(6){animation-delay:.35s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(7){animation-delay:.42s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(8){animation-delay:.49s}
+.mixeye-thinking .mixeye-meter-bar:nth-child(9){animation-delay:.56s}
+.mixeye-prose>*+*{margin-top:.6rem}
+.mixeye-prose p{margin:0;line-height:1.62}
+.mixeye-prose strong{color:#ede9fe;font-weight:600}
+.mixeye-prose em{color:#ddd6fe}
+.mixeye-prose ul,.mixeye-prose ol{margin:0;padding-left:1.15rem}
+.mixeye-prose ul{list-style:disc}
+.mixeye-prose ol{list-style:decimal}
+.mixeye-prose li{margin-top:.28rem;line-height:1.55}
+.mixeye-prose h1,.mixeye-prose h2,.mixeye-prose h3{margin:.85rem 0 0;font-family:"Space Grotesk","Noto Sans JP",sans-serif;font-weight:600;font-size:.98rem;color:#f5f3ff}
+.mixeye-prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;background:rgba(139,92,246,.16);color:#e9d5ff;padding:.1rem .32rem;border-radius:4px}
+.mixeye-prose pre{margin:0;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:.7rem .85rem;overflow-x:auto}
+.mixeye-prose pre code{background:none;padding:0}
+@media (prefers-reduced-motion: reduce){
+  .mixeye-idle,.mixeye-thinking,.mixeye-lid,.meters .bar,.thinking .dots span,.mixeye-spark,.mixeye-thinking .mixeye-meter-bar,.status .ping{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bg-photo"></div>
+  <div class="bg-scrim"></div>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-main"><span class="brand-name">MixEye</span><span class="beta" aria-label="Beta">BETA</span></div>
+      <span class="brand-sub" id="brandSub"></span>
+    </div>
+    <div class="topbar-end">
+      <div class="langwrap"><button class="lang" id="langToggle" type="button" role="switch" aria-checked="false" aria-label="Language: English / 日本語" title="English / 日本語"><span class="f us"><svg viewBox="0 0 38 20" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#c8102e"/><rect y="3.077" width="38" height="1.538" fill="#c8102e"/><rect y="6.154" width="38" height="1.538" fill="#c8102e"/><rect y="9.231" width="38" height="1.538" fill="#c8102e"/><rect y="12.308" width="38" height="1.538" fill="#c8102e"/><rect y="15.385" width="38" height="1.538" fill="#c8102e"/><rect y="18.462" width="38" height="1.538" fill="#c8102e"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><circle cx="2.3" cy="2.1" r=".62" fill="#fff"/><circle cx="5.4" cy="2.1" r=".62" fill="#fff"/><circle cx="8.5" cy="2.1" r=".62" fill="#fff"/><circle cx="11.6" cy="2.1" r=".62" fill="#fff"/><circle cx="2.3" cy="4.8" r=".62" fill="#fff"/><circle cx="5.4" cy="4.8" r=".62" fill="#fff"/><circle cx="8.5" cy="4.8" r=".62" fill="#fff"/><circle cx="11.6" cy="4.8" r=".62" fill="#fff"/><circle cx="2.3" cy="7.6" r=".62" fill="#fff"/><circle cx="5.4" cy="7.6" r=".62" fill="#fff"/><circle cx="8.5" cy="7.6" r=".62" fill="#fff"/><circle cx="11.6" cy="7.6" r=".62" fill="#fff"/></svg></span><span class="f jp"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="ring"></span></button><div class="lglab"><button type="button" class="en on" id="lgEN">English</button><button type="button" class="jp" id="lgJA">日本語</button></div></div>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="meters" data-meters="left" aria-hidden="true"></div>
+    <div class="character">
+      <svg viewBox="0 0 220 356" xmlns="http://www.w3.org/2000/svg" class="mixeye-idle" aria-hidden="true">
+        <ellipse cx="110" cy="346" rx="46" ry="8" fill="#000" opacity="0.35"/>
+        <circle cx="110" cy="72.1" r="62.1" fill="#000"/>
+        <path d="M78.86 107.74 H142.22 V315.64 A21.60 21.60 0 0 1 120.62 337.24 H100.46 A21.60 21.60 0 0 1 78.86 315.64 Z" fill="#000"/>
+        <defs>
+          <filter id="mixeyeBarSoft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="0.8"/></filter>
+          <clipPath id="mixeyeEyeShape"><path d="M114.7 83.0 L106.0 83.1 L101.7 82.6 L92.7 80.1 L85.2 76.5 L76.2 70.1 L69.1 63.1 L64.6 57.3 L60.3 50.5 L61.0 48.3 L65.6 41.5 L71.3 34.7 L76.9 29.5 L81.6 26.0 L87.0 22.7 L93.4 19.8 L99.6 18.0 L103.5 17.3 L109.3 16.9 L115.8 17.3 L124.0 19.1 L132.1 22.4 L141.3 28.4 L150.3 37.0 L155.8 44.0 L159.2 49.8 L159.0 50.9 L157.6 53.4 L151.9 61.3 L144.6 69.0 L138.9 73.5 L133.4 77.0 L126.9 80.1 L121.2 81.9Z"/></clipPath>
+        </defs>
+        <g class="mixeye-meter-bars" filter="url(#mixeyeBarSoft)">
+          <rect class="mixeye-meter-bar" x="90.02" y="142.84" width="39.96" height="11.52" rx="1.1" fill="#747474"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="161.20" width="39.96" height="11.52" rx="1.1" fill="#6f6f6f"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="179.20" width="39.96" height="11.88" rx="1.1" fill="#6d6d6d"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="196.84" width="39.96" height="12.24" rx="1.1" fill="#838383"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="214.84" width="39.96" height="12.24" rx="1.1" fill="#888888"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="233.20" width="39.96" height="12.24" rx="1.1" fill="#959595"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="251.20" width="39.96" height="11.88" rx="1.1" fill="#a7a7a7"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="269.20" width="39.96" height="11.88" rx="1.1" fill="#c2c2c2"/>
+          <rect class="mixeye-meter-bar" x="90.02" y="287.20" width="39.96" height="11.88" rx="1.1" fill="#e2e2e2"/>
+        </g>
+        <path d="M115.0 89.8 L105.0 89.9 L99.6 89.1 L90.2 86.6 L83.0 83.5 L74.0 77.9 L67.7 72.8 L59.5 64.2 L53.1 55.7 L52.4 55.1 L51.3 55.2 L51.0 54.8 L52.7 48.0 L56.3 40.8 L61.2 34.7 L72.2 24.1 L80.1 18.0 L83.4 16.3 L93.8 11.9 L102.4 10.1 L112.2 9.7 L120.1 10.5 L129.1 13.0 L142.0 19.8 L151.9 27.5 L156.4 32.0 L160.2 36.5 L164.2 42.6 L168.8 53.7 L168.7 54.4 L168.0 54.3 L167.1 54.8 L161.3 62.7 L156.4 68.3 L150.0 74.4 L143.5 79.4 L138.3 82.5 L130.5 86.2 L122.2 88.7Z" fill="#202020"/>
+        <path d="M114.7 83.0 L106.0 83.1 L101.7 82.6 L92.7 80.1 L85.2 76.5 L76.2 70.1 L69.1 63.1 L64.6 57.3 L60.3 50.5 L61.0 48.3 L65.6 41.5 L71.3 34.7 L76.9 29.5 L81.6 26.0 L87.0 22.7 L93.4 19.8 L99.6 18.0 L103.5 17.3 L109.3 16.9 L115.8 17.3 L124.0 19.1 L132.1 22.4 L141.3 28.4 L150.3 37.0 L155.8 44.0 L159.2 49.8 L159.0 50.9 L157.6 53.4 L151.9 61.3 L144.6 69.0 L138.9 73.5 L133.4 77.0 L126.9 80.1 L121.2 81.9Z" fill="#fff"/>
+        <circle cx="109.57" cy="50.07" r="26.86" fill="#a0a0a0"/>
+        <circle cx="109.57" cy="50.07" r="14.67" fill="#1f1f1f"/>
+        <circle class="mixeye-spark" cx="105.0" cy="51.8" r="1.19" fill="#8b5cf6"/>
+        <g clip-path="url(#mixeyeEyeShape)">
+          <rect class="mixeye-lid mixeye-lid-top" x="58.34" y="16.45" width="102.82" height="34.29" fill="#4a4a5e"/>
+          <rect class="mixeye-lid mixeye-lid-bottom" x="58.34" y="49.54" width="102.82" height="33.94" fill="#4a4a5e"/>
+        </g>
+        <path d="M114.7 83.0 L106.0 83.1 L101.7 82.6 L92.7 80.1 L85.2 76.5 L76.2 70.1 L69.1 63.1 L64.6 57.3 L60.3 50.5 L61.0 48.3 L65.6 41.5 L71.3 34.7 L76.9 29.5 L81.6 26.0 L87.0 22.7 L93.4 19.8 L99.6 18.0 L103.5 17.3 L109.3 16.9 L115.8 17.3 L124.0 19.1 L132.1 22.4 L141.3 28.4 L150.3 37.0 L155.8 44.0 L159.2 49.8 L159.0 50.9 L157.6 53.4 L151.9 61.3 L144.6 69.0 L138.9 73.5 L133.4 77.0 L126.9 80.1 L121.2 81.9Z" fill="none" stroke="#202020" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="meters" data-meters="right" aria-hidden="true"></div>
+  </main>
+  <div class="dock">
+    <section class="panel">
+      <header class="panel-head">
+        <span class="status"><span class="ping"></span><span class="dot"></span></span>
+        <div class="panel-id">
+          <h1>MixEye</h1>
+          <p id="noKey"></p>
+        </div>
+        <button type="button" id="newChat" class="new-chat" hidden>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span id="newChatLabel"></span>
+        </button>
+      </header>
+      <div class="list" id="list"></div>
+      <div class="composer">
+        <textarea id="input" rows="1" aria-label="Message"></textarea>
+        <button type="button" id="send" class="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </button>
+      </div>
+      <p class="foot">MixEye · iFixYourMix — advice is a starting point, trust your ears</p>
+    </section>
+  </div>
+</div>
+<script>
+(function () {
+  /* MixEye uses JarvisClaw's anonymous hosted free-model route. No key or sign-in. */
+  var I18N = {
+    en: {
+      subtitle: "",
+      welcome: "Hi, I'm MixEye. Ask me anything about mixing, EQ, compression, levels or DAW tips.",
+      placeholder: "e.g. How should I EQ a muddy bass?",
+      send: "Send",
+      thinking: "MixEye is listening",
+      noKey: "Free hosted AI · no API key · no sign-in",
+      newChat: "New chat",
+      suggestions: [
+        "How should I EQ a muddy bass?",
+        "How much compression on vocals?",
+        "My mix sounds quiet — what do I fix?"
+      ],
+      errorTitle: "MixEye could not get a reply from the AI service.",
+      errorTip: "Please try again in a moment. The free service has shared rate limits and may occasionally be busy.",
+      emptyReply: "Hmm, my meters are quiet... try asking again!",
+      setupTitle: "**Connection unavailable:** MixEye could not reach its AI service.",
+      setupTip: "Please check your internet connection and try again."
+    },
+    ja: {
+      subtitle: "",
+      welcome: "MixEyeです。ミキシング、EQ、コンプレッサー、レベル、DAWのコツなど、何でも聞いてください。",
+      placeholder: "例：こもったベースはどうEQすればいい？",
+      send: "送信",
+      thinking: "MixEyeが聞いています",
+      noKey: "無料ホストAI · APIキー不要 · サインイン不要",
+      newChat: "新しい会話",
+      suggestions: [
+        "こもったベースはどうEQすればいい？",
+        "ボーカルのコンプレッション量は？",
+        "ミックスが小さく聞こえる時の対処は？"
+      ],
+      errorTitle: "AIサービスから返答を取得できませんでした。",
+      errorTip: "少し待ってからもう一度お試しください。無料サービスには共有の利用制限があり、一時的に混雑する場合があります。",
+      emptyReply: "うーん、メーターが静かです… もう一度聞いてみてください！",
+      setupTitle: "**接続できません:** MixEyeがAIサービスに接続できませんでした。",
+      setupTip: "インターネット接続を確認して、もう一度お試しください。"
+    }
+  };
+  var state = { lang: "en", messages: [], thinking: false, modelStatus: "" };
+  var CHAT_ENDPOINT = "https://api.jarvisclaw.ai/v1/chat/completions";
+  var MODEL_ID = "auto/free";
+  var listEl = document.getElementById("list");
+  var inputEl = document.getElementById("input");
+  var sendBtn = document.getElementById("send");
+  var newChatBtn = document.getElementById("newChat");
+  var newChatLabel = document.getElementById("newChatLabel");
+  var noKeyEl = document.getElementById("noKey");
+  var brandSub = document.getElementById("brandSub");
+  var toggle = document.getElementById("langToggle");
+  var charSvg = document.querySelector(".character svg");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-meters]"), function (el) {
+    var side = el.getAttribute("data-meters");
+    for (var i = 0; i < 16; i++) {
+      var bar = document.createElement("span");
+      bar.className = "bar" + (i > 12 ? " hot" : i > 9 ? " warn" : "");
+      bar.style.animationDelay = ((side === "left" ? i : 16 - i) * 0.11) + "s";
+      el.appendChild(bar);
+    }
+  });
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  var TICK = String.fromCharCode(96);
+  var FENCE = TICK + TICK + TICK;
+  var INLINE_CODE = new RegExp(TICK + "([^" + TICK + "]+)" + TICK, "g");
+  function inline(s) {
+    return esc(s)
+      .replace(INLINE_CODE, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+  function md(src) {
+    var out = [], list = null, para = [];
+    function flushPara() { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } }
+    function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
+    var lines = String(src).split("\n");
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (line.trim().slice(0, 3) === FENCE) {
+        flushPara(); closeList();
+        var buf = []; i++;
+        while (i < lines.length && lines[i].trim().slice(0, 3) !== FENCE) { buf.push(lines[i]); i++; }
+        out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>");
+        continue;
+      }
+      if (!line.trim()) { flushPara(); closeList(); continue; }
+      var h = line.match(/^(#{1,3})\s+(.*)$/);
+      if (h) { flushPara(); closeList(); var n = h[1].length; out.push("<h" + n + ">" + inline(h[2]) + "</h" + n + ">"); continue; }
+      var ul = line.match(/^\s*[-*]\s+(.*)$/);
+      if (ul) { flushPara(); if (list !== "ul") { closeList(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inline(ul[1]) + "</li>"); continue; }
+      var ol = line.match(/^\s*\d+[.)]\s+(.*)$/);
+      if (ol) { flushPara(); if (list !== "ol") { closeList(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(ol[1]) + "</li>"); continue; }
+      closeList(); para.push(line);
+    }
+    flushPara(); closeList();
+    return out.join("");
+  }
+  function welcomeHtml(t) {
+    var btns = t.suggestions.map(function (s) {
+      return '<button type="button" data-suggest="' + esc(s) + '">' + esc(s) + "</button>";
+    }).join("");
+    return '<p class="welcome">' + esc(t.welcome) + '</p><div class="suggestions">' + btns + "</div>";
+  }
+  function msgHtml(m) {
+    if (m.role === "user") {
+      return '<div class="row end"><div class="bubble user">' + esc(m.content) + "</div></div>";
+    }
+    return '<div class="row start"><div class="bubble' + (m.error ? " err" : "") + '"><div class="mixeye-prose">' + md(m.content) + "</div></div></div>";
+  }
+  function thinkingHtml(t) {
+    return '<div class="thinking" role="status" aria-live="polite"><div class="thinking-label"><span class="dots"><span></span><span></span><span></span></span><span>' + esc(t.thinking) + '</span></div><span class="thinking-progress" aria-hidden="true"></span></div>';
+  }
+  function syncButton() {
+    sendBtn.disabled = state.thinking || !inputEl.value.trim();
+  }
+  function render() {
+    var t = I18N[state.lang];
+    brandSub.textContent = t.subtitle;
+    noKeyEl.textContent = state.modelStatus || t.noKey;
+    newChatLabel.textContent = t.newChat;
+    inputEl.placeholder = t.placeholder;
+    inputEl.setAttribute("aria-label", t.placeholder);
+    sendBtn.setAttribute("aria-label", t.send);
+    toggle.classList.toggle("ja", state.lang === "ja");
+    document.getElementById("lgEN").classList.toggle("on", state.lang !== "ja");
+    document.getElementById("lgJA").classList.toggle("on", state.lang === "ja");
+    toggle.setAttribute("aria-checked", state.lang === "ja" ? "true" : "false");
+    newChatBtn.hidden = state.messages.length === 0;
+    if (charSvg) charSvg.setAttribute("class", "mixeye-idle");
+    var html = state.messages.length ? state.messages.map(msgHtml).join("") : welcomeHtml(t);
+    if (state.thinking) html += thinkingHtml(t);
+    listEl.innerHTML = html;
+    listEl.scrollTop = listEl.scrollHeight;
+    syncButton();
+  }
+  var tokenBudget = 700;
+  function isNetworkError(e) {
+    return e && (e.name === "TypeError" || /load failed|failed to fetch|networkerror|network request failed/i.test(String(e.message)));
+  }
+  /* Show only the final answer.
+     1) text inside <answer> tags, else
+     2) the text AFTER "Let's draft:" / Japanese draft markers, else
+     3) the reply with <think> blocks removed. */
+  function extractFinal(raw) {
+    var s = String(raw || "");
+    var m = s.match(/<answer>([\s\S]*?)(?:<\/answer>|$)/i);
+    if (m && m[1].trim()) return { text: m[1].trim(), clean: true };
+    var parts = s.split(/let[\u2019\u2018'`]?s draft\s*:?/i);
+    if (parts.length > 1) {
+      var after = parts[parts.length - 1].trim().replace(/^["\u201c\u201d\u00ab]+|["\u201c\u201d\u00bb]+$/g, "").trim();
+      if (after) return { text: after, clean: true };
+    }
+    var jaParts = s.split(/(?:下書き|回答案|最終回答|答え)\s*[:：]/);
+    if (jaParts.length > 1) {
+      var jaAfter = jaParts[jaParts.length - 1].trim().replace(/^["\u201c\u201d\u00ab「]+|["\u201c\u201d\u00bb」]+$/g, "").trim();
+      if (jaAfter) return { text: jaAfter, clean: true };
+    }
+    var plain = s.replace(/<(think|thinking|reasoning)>[\s\S]*?<\/\1>/gi, "")
+                 .replace(/<(think|thinking|reasoning)>[\s\S]*$/i, "").trim();
+    return { text: plain, clean: false };
+  }
+  var LEAK = /^\s*(the user\b|user is\b|okay,? the user|i need to\b|i should\b|let me\b|first,? i\b|my task\b|the question\b|we need\b|need to\b|ユーザーは|ユーザーが|まず|考えると|質問は|回答を|分析する)/i;
+  /* Reject truncated / garbage replies like "and", "the", single words, etc. */
+  function isWeakReply(text) {
+    var s = String(text || "").trim();
+    if (!s) return true;
+    if (s.length < 40) return true;
+    // fewer than ~8 words and very short overall
+    var words = s.split(/\s+/).filter(Boolean);
+    if (words.length < 8 && s.length < 80) return true;
+    // pure connector / fragment
+    if (/^(and|or|but|the|a|an|to|of|in|on|for|with|はい|ええ|そう|そして|また|が|を|に)$/i.test(s)) return true;
+    return false;
+  }
+
+  async function send(text) {
+    text = String(text || "").trim();
+    if (!text || state.thinking) return;
+    var t = I18N[state.lang];
+    var history = state.messages.filter(function (m) { return !m.error; })
+      .map(function (m) { return { role: m.role, content: m.content }; });
+    history.push({ role: "user", content: text });
+    state.messages.push({ role: "user", content: text });
+    state.thinking = true;
+    inputEl.value = "";
+    inputEl.style.height = "auto";
+    render();
+    try {
+      var systemPrompt = state.lang === "ja"
+        ? "あなたはiFixYourMixのプロの音楽プロデューサー、MixEyeです。仲間のミュージシャンと話すように、箇条書き・見出し・太字・絵文字なしの自然な短い段落で、おすすめ、その理由、実践的なコツを一つ、300字程度で答えてください。返答は必ず<answer>と</answer>の間にだけ日本語で書いてください。それ以外の文字は一切出力しないでください。"
+        : "You are MixEye, a pro music producer at iFixYourMix. Chat like you would with a fellow musician: short natural paragraphs, no lists, headings, bold or emojis. Give a clear pick, the reason, and one practical tip, in about 120 words. Write your reply only between <answer> and </answer>.";
+      /* status stays quiet during request — no "Connecting…" shown */
+      var ask = async function (msgs, limit) {
+        var response = await fetch(CHAT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: MODEL_ID,
+            messages: msgs,
+            temperature: 0.65,
+            max_tokens: limit,
+            stream: false
+          })
+        });
+        var result = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          var apiMessage = result && result.error && (result.error.message || result.error)
+            ? String(result.error.message || result.error) : ("HTTP " + response.status);
+          throw new Error(apiMessage);
+        }
+        return result && result.choices && result.choices[0] && result.choices[0].message
+          ? String(result.choices[0].message.content || "").trim() : "";
+      };
+      var askSafe = async function (msgs) {
+        try { return await ask(msgs, tokenBudget); }
+        catch (e) {
+          if (tokenBudget <= 420 || !isNetworkError(e)) throw e;
+          var again = await ask(msgs, 420);
+          tokenBudget = 420;
+          return again;
+        }
+      };
+      var base = [{ role: "system", content: systemPrompt }].concat(history.slice(-16));
+      var got = extractFinal(await askSafe(base));
+      var bad = function (g) {
+        return !g.text || isWeakReply(g.text) || (!g.clean && LEAK.test(g.text));
+      };
+      if (bad(got)) {
+        var retryMsg = state.lang === "ja"
+          ? "今すぐ最終回答だけを<answer>と</answer>の間に、十分な長さの自然な文章で書いてください。分析や計画は書かないでください。"
+          : "Reply now with ONLY the final answer between <answer> and </answer>. Write a full, useful answer in natural paragraphs. No analysis, no planning, no fragments.";
+        got = extractFinal(await askSafe(base.concat([{ role: "user", content: retryMsg }])));
+        if (bad(got)) {
+          // one more try with a simpler prompt
+          var retryMsg2 = state.lang === "ja"
+            ? "質問に直接答えてください。<answer>と</answer>の間にだけ書いてください。"
+            : "Answer the question directly. Write only between <answer> and </answer>.";
+          got = extractFinal(await askSafe(base.concat([{ role: "user", content: retryMsg2 }])));
+          if (bad(got)) got = { text: "", clean: false };
+        }
+      }
+      var reply = got.text;
+      if (!reply) throw new Error("The AI service returned an empty response.");
+      state.thinking = false;
+      state.modelStatus = state.lang === "ja" ? "無料AI接続中 · サインイン不要" : "Free AI connected · no sign-in";
+      state.messages.push({ role: "assistant", content: reply });
+      render();
+    } catch (err) {
+      state.thinking = false;
+      var detail = err && err.message ? String(err.message) : "Unknown AI service error.";
+      state.modelStatus = state.lang === "ja" ? "AIに接続できません" : "AI connection unavailable";
+      state.messages.push({
+        role: "assistant",
+        error: true,
+        content: t.errorTitle + "\n\n" + detail + "\n\n" + t.errorTip
+      });
+      render();
+    }
+  }
+  listEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-suggest]");
+    if (btn) send(btn.getAttribute("data-suggest"));
+  });
+  sendBtn.addEventListener("click", function () { send(inputEl.value); });
+  var composing = false;
+  inputEl.addEventListener("compositionstart", function () { composing = true; });
+  inputEl.addEventListener("compositionend", function () { window.setTimeout(function () { composing = false; }, 0); });
+  inputEl.addEventListener("input", function () {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 128) + "px";
+    syncButton();
+  });
+  inputEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !composing) {
+      e.preventDefault();
+      send(inputEl.value);
+    }
+  });
+  newChatBtn.addEventListener("click", function () {
+    state.messages = [];
+    render();
+    inputEl.focus();
+  });
+  function setLang(l) {
+    state.lang = l;
+    try { localStorage.setItem("mixeye-lang", state.lang); } catch (e) {}
+    document.documentElement.lang = state.lang;
+    render();
+  }
+  document.getElementById("lgEN").addEventListener("click", function () { setLang("en"); });
+  document.getElementById("lgJA").addEventListener("click", function () { setLang("ja"); });
+  toggle.addEventListener("click", function () {
+    state.lang = state.lang === "ja" ? "en" : "ja";
+    try { localStorage.setItem("mixeye-lang", state.lang); } catch (e) {}
+    document.documentElement.lang = state.lang;
+    render();
+  });
+  try {
+    if (localStorage.getItem("mixeye-lang") === "ja") {
+      state.lang = "ja";
+      document.documentElement.lang = "ja";
+    }
+  } catch (e) {}
+
+  /* Keep dialogue box visible when iOS / mobile keyboard opens.
+     Especially: show the typing field (left of send) above the keyboard
+     on the FIRST focus/type — not only after erase+scroll workarounds. */
+  var shellEl = document.querySelector(".shell");
+  var dockEl = document.querySelector(".dock");
+  var panelEl = document.querySelector(".panel");
+  var kbTimer = null;
+
+  function setKeyboardOpen(open) {
+    if (!shellEl) return;
+    shellEl.classList.toggle("kb-open", !!open);
+    if (!open) {
+      if (dockEl) {
+        dockEl.style.bottom = "";
+        dockEl.style.top = "";
+        dockEl.style.height = "";
+      }
+      if (panelEl) panelEl.style.maxHeight = "";
+      document.documentElement.style.removeProperty("--kb-panel-max");
+    }
+  }
+
+  function isMobile() {
+    // Only apply keyboard UI movement on mobile / touch devices
+    return window.matchMedia("(max-width: 639px), (hover: none) and (pointer: coarse)").matches;
+  }
+
+  function layoutForKeyboard() {
+    var vv = window.visualViewport;
+    if (!shellEl) return;
+    // Desktop: never move the UI when typing
+    if (!isMobile()) {
+      setKeyboardOpen(false);
+      if (dockEl) {
+        dockEl.style.bottom = "";
+        dockEl.style.top = "";
+      }
+      if (panelEl) panelEl.style.maxHeight = "";
+      return;
+    }
+    var focused = document.activeElement === inputEl;
+    if (!focused) {
+      setKeyboardOpen(false);
+      return;
+    }
+    // On iOS, treat focus itself as keyboard-open even before vv shrinks
+    var vvShrink = vv && (vv.height < window.innerHeight - 60);
+    var kbOpen = focused;
+    setKeyboardOpen(kbOpen);
+    if (!dockEl) return;
+
+    var extraLift = 76; // ~2cm above keyboard
+    var bottomGap = 0;
+    if (vv) {
+      bottomGap = Math.max(0, window.innerHeight - (vv.offsetTop + vv.height)) + extraLift;
+    } else {
+      bottomGap = extraLift;
+    }
+    // Fallback when vv has not shrunk yet (first paint after focus)
+    if (bottomGap <= extraLift && focused) {
+      bottomGap = Math.max(bottomGap, Math.round(window.innerHeight * 0.35) + extraLift);
+    }
+    dockEl.style.bottom = bottomGap + "px";
+    dockEl.style.top = "auto";
+
+    var usable;
+    if (vv && vvShrink) {
+      usable = Math.max(160, Math.floor(vv.height - extraLift - 12));
+    } else {
+      usable = Math.max(160, Math.floor(window.innerHeight * 0.45));
+    }
+    document.documentElement.style.setProperty("--kb-panel-max", usable + "px");
+    if (panelEl) panelEl.style.maxHeight = usable + "px";
+
+    listEl.scrollTop = listEl.scrollHeight;
+    try {
+      inputEl.scrollIntoView({ block: "end", behavior: "auto" });
+      var len = inputEl.value.length;
+      if (typeof inputEl.setSelectionRange === "function") inputEl.setSelectionRange(len, len);
+    } catch (e) {}
+  }
+
+  function scheduleKeyboardLayout() {
+    layoutForKeyboard();
+    requestAnimationFrame(layoutForKeyboard);
+    window.clearTimeout(kbTimer);
+    // iOS keyboard animation is slow; keep re-measuring during open
+    var delays = [16, 50, 100, 180, 280, 400, 600, 900];
+    delays.forEach(function (ms, i) {
+      window.setTimeout(layoutForKeyboard, ms);
+    });
+  }
+
+  inputEl.addEventListener("focus", function () {
+    if (!isMobile()) return;
+    setKeyboardOpen(true);
+    scheduleKeyboardLayout();
+  });
+
+  // First keypress often arrives before visualViewport resizes — re-layout then
+  inputEl.addEventListener("input", function () {
+    if (!isMobile()) return;
+    if (document.activeElement === inputEl) scheduleKeyboardLayout();
+  });
+
+  inputEl.addEventListener("touchstart", function () {
+    if (!isMobile()) return;
+    // Pre-arm on tap so layout starts before focus settles
+    setKeyboardOpen(true);
+    scheduleKeyboardLayout();
+  }, { passive: true });
+
+  inputEl.addEventListener("blur", function () {
+    window.setTimeout(function () {
+      if (document.activeElement !== inputEl) setKeyboardOpen(false);
+    }, 150);
+  });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", layoutForKeyboard);
+    window.visualViewport.addEventListener("scroll", layoutForKeyboard);
+  }
+  window.addEventListener("resize", layoutForKeyboard);
+  window.addEventListener("orientationchange", function () {
+    window.setTimeout(scheduleKeyboardLayout, 300);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
