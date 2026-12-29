@@ -1,7 +1,12 @@
-site_url: https://your-website.com
+backend:
+  name: github
+  repo: AlexPlaysDev/ifixyourmix
+  branch: main
 
-editor:
-  live_preview: true
+site_url: https://ifixyourmix.com
+
+media_folder: images
+public_folder: /images
 
 collections:
   - name: pages
@@ -10,12 +15,10 @@ collections:
       - name: home
         label: Home Page
         file: index.html
-        preview_path: /
         fields:
+          - name: title
+            label: Title
+            widget: string
           - name: body
             label: Body
-            widget: richtext
-            format: html
-            modes:
-              - rich_text
-              - raw
+            widget: text
