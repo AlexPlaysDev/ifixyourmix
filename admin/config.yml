@@ -3,6 +3,11 @@ backend:
   repo: AlexPlaysDev/ifixyourmix
   branch: main
 
+site_url: https://ifixyourmix.com
+
+editor:
+  live_preview: true
+
 media_folder: images
 public_folder: /images
 
@@ -13,6 +18,7 @@ collections:
       - label: Home Page
         name: home
         file: index.html
+        preview_path: /
         fields:
           - { label: Title, name: title, widget: string }
           - label: Body
