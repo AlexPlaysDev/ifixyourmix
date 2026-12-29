@@ -11,7 +11,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
+</head>
 	<body class="is-preload">
 
 		<!-- Wrapper -->
@@ -84,7 +84,7 @@
 					<section id="contact">
 						<div class="inner">
 							<section>
-								<form method="post" action="{{formAction}}">
+								{{?formAction}}<form method="post" action="{{formAction}}">
 									<div class="fields">
 										<div class="field half">
 											<label for="name">Name</label>
@@ -103,7 +103,7 @@
 										<li><input type="submit" value="Send Message" class="primary" /></li>
 										<li><input type="reset" value="Clear" /></li>
 									</ul>
-								</form>
+								</form>{{/?formAction}}
 							</section>
 							<section class="split">
 								<section>
@@ -113,20 +113,20 @@
 										<a href="mailto:{{email}}">{{email}}</a>
 									</div>
 								</section>
-								<section>
+								{{?phone}}<section>
 									<div class="contact-method">
 										<span class="icon solid alt fa-phone"></span>
 										<h3>Phone</h3>
 										<span>{{phone}}</span>
 									</div>
-								</section>
-								<section>
+								</section>{{/?phone}}
+								{{?address}}<section>
 									<div class="contact-method">
 										<span class="icon solid alt fa-home"></span>
 										<h3>Address</h3>
 										<span>{{nl:address}}</span>
 									</div>
-								</section>
+								</section>{{/?address}}
 							</section>
 						</div>
 					</section>
