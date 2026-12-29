@@ -4,15 +4,12 @@ backend:
   repo: AlexPlaysDev/ifixyourmix
   branch: main
 
+site_url: "https://ifixyourmix.com"
+
 media_folder: "images"
 public_folder: "/images"
 
-site_url: "https://ifixyourmix.com"
-
 publish_mode: editorial_workflow
-
-media_library:
-  name: uploadcare
 
 collections:
   - name: "pages"
