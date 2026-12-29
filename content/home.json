@@ -1,105 +1,102 @@
 {
-  "pageTitle": "Forty by HTML5 UP",
-  "logoBold": "Forty",
-  "logoLight": "by HTML5 UP",
+  "pageTitle": "iFixYourMix",
+  "logoBold": "iFixYourMix",
+  "logoLight": "",
   "menu": [
     {
       "label": "Home",
       "url": "index.html"
     },
     {
-      "label": "Landing",
-      "url": "landing.html"
+      "label": "Mixer",
+      "url": "iFixYourMix_MIXER_DAW.html"
     },
     {
-      "label": "Generic",
-      "url": "generic.html"
+      "label": "AudioLAB",
+      "url": "AudioLab.html"
     },
     {
-      "label": "Elements",
-      "url": "elements.html"
+      "label": "MixEye",
+      "url": "mixeye-standaloneBasic.html"
+    },
+    {
+      "label": "Harmonic Engine",
+      "url": "harmonic-proportion-engine.html"
+    },
+    {
+      "label": "Player",
+      "url": "player.html"
+    },
+    {
+      "label": "iFix-Man",
+      "url": "ifix-man.html"
+    },
+    {
+      "label": "Story",
+      "url": "infographic.html"
     }
   ],
   "menuButtons": [
-    {
-      "label": "Get Started",
-      "url": "#one"
-    },
     {
       "label": "Contact",
       "url": "#contact"
     }
   ],
-  "bannerHeading": "Hi, my name is Forty",
-  "bannerText": "A responsive site template designed by HTML5 UP\nand released under the Creative Commons.",
-  "bannerButton": "Get Started",
+  "bannerHeading": "Align. Augment. Alchemize.",
+  "bannerText": "Music production, branding and live experiences.",
+  "bannerButton": "Explore the studio",
   "tiles": [
     {
       "image": "images/pic01.jpg",
-      "title": "Aliquam",
-      "text": "Ipsum dolor sit amet",
-      "url": "landing.html"
+      "title": "iFix Mixer",
+      "text": "Four channels. Your mix, your moves.",
+      "url": "iFixYourMix_MIXER_DAW.html"
     },
     {
       "image": "images/pic02.jpg",
-      "title": "Tempus",
-      "text": "feugiat amet tempus",
-      "url": "landing.html"
-    },
-    {
-      "image": "images/pic03.jpg",
-      "title": "Magna",
-      "text": "Lorem etiam nullam",
-      "url": "landing.html"
+      "title": "AudioLAB",
+      "text": "Mix and master your tracks in one place",
+      "url": "AudioLab.html"
     },
     {
       "image": "images/pic04.jpg",
-      "title": "Ipsum",
-      "text": "Nisl sed aliquam",
-      "url": "landing.html"
+      "title": "MixEye",
+      "text": "Your AI mixing assistant",
+      "url": "mixeye-standaloneBasic.html"
     },
     {
       "image": "images/pic05.jpg",
-      "title": "Consequat",
-      "text": "Ipsum dolor sit amet",
-      "url": "landing.html"
+      "title": "Harmonic Engine",
+      "text": "Where geometry becomes sound",
+      "url": "harmonic-proportion-engine.html"
     },
     {
       "image": "images/pic06.jpg",
-      "title": "Etiam",
-      "text": "Feugiat amet tempus",
-      "url": "landing.html"
+      "title": "Visual Player",
+      "text": "Watch the music move",
+      "url": "player.html"
+    },
+    {
+      "image": "images/pic01.jpg",
+      "title": "iFix-Man",
+      "text": "Take a break. Chase the sound.",
+      "url": "ifix-man.html"
+    },
+    {
+      "image": "images/pic02.jpg",
+      "title": "The Story",
+      "text": "Align. Augment. Alchemize.",
+      "url": "infographic.html"
     }
   ],
-  "aboutHeading": "Massa libero",
-  "aboutText": "Nullam et orci eu lorem consequat tincidunt vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus pharetra. Pellentesque condimentum sem. In efficitur ligula tate urna. Maecenas laoreet massa vel lacinia pellentesque lorem ipsum dolor. Nullam et orci eu lorem consequat tincidunt. Vivamus et sagittis libero. Mauris aliquet magna magna sed nunc rhoncus amet pharetra et feugiat tempus.",
-  "aboutButtonLabel": "Get Started",
-  "aboutButtonUrl": "landing.html",
-  "formAction": "#",
-  "email": "information@untitled.tld",
-  "phone": "(000) 000-0000 x12387",
-  "address": "1234 Somewhere Road #5432\nNashville, TN 00000\nUnited States of America",
-  "social": [
-    {
-      "icon": "twitter",
-      "url": "#"
-    },
-    {
-      "icon": "facebook-f",
-      "url": "#"
-    },
-    {
-      "icon": "instagram",
-      "url": "#"
-    },
-    {
-      "icon": "github",
-      "url": "#"
-    },
-    {
-      "icon": "linkedin-in",
-      "url": "#"
-    }
-  ],
-  "copyright": "Untitled"
+  "aboutHeading": "Entertainment alchemy",
+  "aboutText": "iFixYourMix brings music production, branding, live theatre, content strategy and creativity workshops together. Tell us what you're making.",
+  "aboutButtonLabel": "Get in touch",
+  "aboutButtonUrl": "#contact",
+  "formAction": "",
+  "email": "info@iFixYourMix.com",
+  "phone": "",
+  "address": "",
+  "social": [],
+  "copyright": "iFixYourMix"
 }
