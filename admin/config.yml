@@ -13,49 +13,28 @@ public_folder: /images
 
 collections:
   - name: pages
-    label: Pages
-    editor:
-      preview: true
+    label: Website Pages
+    icon: web
     files:
-      - label: Home Page
-        name: home
-        file: index.html
+      - name: home
+        label: Homepage
+        file: content/home.json
+        format: json
+        preview_path: /
         fields:
-
-          - label: Page Title
-            name: title
+          - name: title
+            label: Main Heading
             widget: string
-            required: true
 
-          - label: Main Content
-            name: body
+          - name: intro
+            label: Introduction
+            widget: text
+
+          - name: body
+            label: Main Content
             widget: richtext
             format: html
-            modes:
-              - rich_text
-              - raw
 
-            buttons:
-              - bold
-              - italic
-              - underline
-              - strikethrough
-              - link
-              - heading-one
-              - heading-two
-              - heading-three
-              - heading-four
-              - bulleted-list
-              - numbered-list
-              - task-list
-              - quote
-              - align
-
-            editor_components:
-              - code-block
-              - image
-              - table
-              - hr
-
-            linked_images: true
-            captioned_images: true
+          - name: button_text
+            label: Button Text
+            widget: string
