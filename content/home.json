@@ -1,7 +1,7 @@
 {
   "pageTitle": "iFixYourMix",
   "logoBold": "iFixYourMix",
-  "logoLight": "",
+  "logoLight": "images/iFYMNEWLOGO 2 2.png",
   "menu": [
     {
       "label": "Home",
@@ -46,6 +46,7 @@
   "bannerText": "Music production, branding and live experiences.",
   "bannerLogo": "/images/iFYMNEWLOGO 2 2.png",
   "bannerButton": "Explore the studio",
+  "homeEmbed": "Infographic.html",
   "tiles": [
     {
       "image": "images/pic01.jpg",
@@ -99,6 +100,5 @@
   "phone": "",
   "address": "",
   "social": [],
-  "copyright": "iFixYourMix",
-  "homeEmbed": "Infographic.html"
+  "copyright": "iFixYourMix"
 }
