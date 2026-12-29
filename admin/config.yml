@@ -8,26 +8,54 @@ backend:
 
 site_url: https://ifixyourmix.com
 
-editor:
-  live_preview: true
-
 media_folder: images
 public_folder: /images
 
 collections:
   - name: pages
     label: Pages
+    editor:
+      preview: true
     files:
       - label: Home Page
         name: home
         file: index.html
-        preview_path: /
         fields:
-          - { label: Title, name: title, widget: string }
-          - label: Body
+
+          - label: Page Title
+            name: title
+            widget: string
+            required: true
+
+          - label: Main Content
             name: body
             widget: richtext
             format: html
             modes:
               - rich_text
               - raw
+
+            buttons:
+              - bold
+              - italic
+              - underline
+              - strikethrough
+              - link
+              - heading-one
+              - heading-two
+              - heading-three
+              - heading-four
+              - bulleted-list
+              - numbered-list
+              - task-list
+              - quote
+              - align
+
+            editor_components:
+              - code-block
+              - image
+              - table
+              - hr
+
+            linked_images: true
+            captioned_images: true
