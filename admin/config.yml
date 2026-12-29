@@ -9,6 +9,11 @@ public_folder: "/images"
 
 site_url: "https://ifixyourmix.com"
 
+publish_mode: editorial_workflow
+
+media_library:
+  name: uploadcare
+
 collections:
   - name: "pages"
     label: "Pages"
@@ -16,10 +21,15 @@ collections:
       - name: "home"
         label: "Home Page"
         file: "index.html"
+        preview_path: "/"
         fields:
           - name: "title"
-            label: "Title"
+            label: "Page Title"
             widget: "string"
+
           - name: "body"
-            label: "Body"
-            widget: "text"
+            label: "Page Content"
+            widget: "richtext"
+            modes:
+              - rich_text
+              - raw
