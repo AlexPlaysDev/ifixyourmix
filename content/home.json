@@ -93,10 +93,11 @@
   "aboutText": "iFixYourMix brings music production, branding, live theatre, content strategy and creativity workshops together. Tell us what you're making.",
   "aboutButtonLabel": "Get in touch",
   "aboutButtonUrl": "#contact",
-  "formAction": "",
+  "formAction": "https://formsubmit.co/info@iFixYourMix.com",
   "email": "info@iFixYourMix.com",
   "phone": "",
   "address": "",
   "social": [],
-  "copyright": "iFixYourMix"
+  "copyright": "iFixYourMix",
+  "homeEmbed": "infographic.html"
 }
