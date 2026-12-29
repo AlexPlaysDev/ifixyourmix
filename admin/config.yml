@@ -8,6 +8,9 @@ backend:
 
 site_url: https://ifixyourmix.com
 
+editor:
+  live_preview: true
+
 media_folder: images
 public_folder: /images
 
@@ -18,11 +21,13 @@ collections:
       - label: Home Page
         name: home
         file: index.html
+        preview_path: /
         fields:
-          - label: Title
-            name: title
-            widget: string
-
+          - { label: Title, name: title, widget: string }
           - label: Body
             name: body
-            widget: text
+            widget: richtext
+            format: html
+            modes:
+              - rich_text
+              - raw
