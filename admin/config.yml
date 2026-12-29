@@ -14,16 +14,14 @@ public_folder: /images
 collections:
   - name: pages
     label: Website Pages
-    icon: web
     files:
       - name: home
-        label: Homepage
+        label: Home Page
         file: content/home.json
         format: json
-        preview_path: /
         fields:
           - name: title
-            label: Main Heading
+            label: Page Title
             widget: string
 
           - name: intro
@@ -34,7 +32,5 @@ collections:
             label: Main Content
             widget: richtext
             format: html
-
-          - name: button_text
-            label: Button Text
-            widget: string
+            modes:
+              - rich_text
