@@ -1,1 +1,20 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 
+backend:
+  name: github
+  repo: AlexPlaysDev/ifixyourmix
+  branch: main
+
+media_folder: images
+public_folder: /images
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - label: Home Page
+        name: home
+        file: index.html
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Body, name: body, widget: text }
