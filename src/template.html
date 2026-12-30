@@ -7,6 +7,25 @@
 <html>
 	<head>
 		<title>{{pageTitle}}</title>
+<meta name="description" content="{{shareDescription}}">
+<link rel="canonical" href="{{pageUrl}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{shareTitle}}">
+<meta property="og:title" content="{{shareTitle}}">
+<meta property="og:description" content="{{shareDescription}}">
+<meta property="og:url" content="{{pageUrl}}">
+<meta property="og:image" content="{{shareImageUrl}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{shareTitle}}">
+<meta name="twitter:description" content="{{shareDescription}}">
+<meta name="twitter:image" content="{{shareImageUrl}}">
+<script>
+/* On the live site, show addresses without ".html" (for example /story). */
+if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/.test(location.pathname)) {
+  history.replaceState(null, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+}
+</script>
+
 		<link rel="icon" type="image/png" href="static/favicon.png" />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
