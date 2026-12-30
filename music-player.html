@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>Alex Plays | Music Player</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101116;
+      --panel: #1c1d25;
+      --panel-hover: #292a36;
+      --text: #f5f5f7;
+      --muted: #999ba8;
+      --accent: #ad85ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .player {
+      width: min(850px, 100%);
+      margin: 0 auto;
+      padding: 36px 24px 28px;
+    }
+    header { margin-bottom: 24px; }
+    h1 {
+      margin: 0;
+      font-size: 27px;
+      letter-spacing: 5px;
+      font-weight: 700;
+    }
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #08090d;
+      box-shadow: 0 14px 40px rgba(0,0,0,.28);
+    }
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .now-playing { margin: 25px 0 12px; }
+    .eyebrow {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .track-title {
+      margin: 8px 0 5px;
+      font-size: 23px;
+      font-weight: 600;
+    }
+    .track-artist { margin: 0; color: var(--muted); font-size: 14px; }
+    audio {
+      display: block;
+      width: 100%;
+      margin: 18px 0 28px;
+      accent-color: var(--accent);
+    }
+    .playlist-heading {
+      margin: 0 0 13px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      font-weight: 600;
+    }
+    .track-list { display: grid; gap: 7px; }
+    .track {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 15px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--panel);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease;
+      font: inherit;
+    }
+    .track:hover { background: var(--panel-hover); }
+    .track:active { transform: scale(.995); }
+    .track.active {
+      background: #292533;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .track-number { color: var(--muted); font-size: 12px; min-width: 22px; }
+    .track-name { flex: 1; font-size: 14px; }
+    .track-status { color: var(--accent); font-size: 12px; }
+    .empty-note {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 15px 16px;
+      border-radius: 7px;
+      background: var(--panel);
+    }
+    footer {
+      margin-top: 38px;
+      color: #666875;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+    @media (max-width: 600px) {
+      .player { padding: 24px 16px; }
+      h1 { font-size: 22px; }
+      .track-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="player">
+    <header>
+      <h1>ALEX PLAYS</h1>
+      <div class="subtitle">MUSIC · SOUND · EXPERIENCE</div>
+    </header>
+
+    <div class="video-frame">
+      <!-- The video loops silently. Track audio plays through the audio player below. -->
+      <video id="visual" autoplay muted loop playsinline preload="metadata">
+        <source src="video/loop.mp4" type="video/mp4">
+        Your browser does not support HTML video.
+      </video>
+    </div>
+
+    <section class="now-playing" aria-live="polite">
+      <div class="eyebrow">Now Playing</div>
+      <h2 class="track-title" id="trackTitle">Select a Track</h2>
+      <p class="track-artist" id="trackArtist">Alex Plays</p>
+    </section>
+
+    <audio id="audio" controls preload="metadata">
+      Your browser does not support HTML audio.
+    </audio>
+
+    <section class="playlist" aria-label="Playlist">
+      <h3 class="playlist-heading">PLAYLIST</h3>
+      <div class="track-list" id="trackList"></div>
+    </section>
+
+    <footer>ALEX PLAYS · IFIXYOURMIX</footer>
+  </main>
+
+  <script>
+    // Shared video used by every track until an individual video is assigned.
+    const defaultVideo = "video/loop.mp4";
+
+    // Update these entries to match the exact filenames in your audio/ folder.
+    // Optional per-track video example: video: "video/think-about-you.mp4"
+    const tracks = [
+      {
+        title: "Think About You",
+        artist: "Alex Plays",
+        file: "audio/think-about-you.mp3"
+      },
+      {
+        title: "Bad to Good to Great",
+        artist: "Alex Plays",
+        file: "audio/bad-to-good-to-great.mp3"
+      },
+      {
+        title: "The Ones",
+        artist: "Alex Plays",
+        file: "audio/the-ones.mp3"
+      }
+    ];
+
+    const audio = document.getElementById("audio");
+    const visual = document.getElementById("visual");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackArtist = document.getElementById("trackArtist");
+    const trackList = document.getElementById("trackList");
+
+    let currentTrack = -1;
+    let currentVideo = defaultVideo;
+
+    function setVideo(videoFile) {
+      if (videoFile === currentVideo) return;
+      currentVideo = videoFile;
+      visual.src = videoFile;
+      visual.load();
+      visual.play().catch(() => {
+        // Some browsers require a user gesture before video playback.
+      });
+    }
+
+    function renderPlaylist() {
+      trackList.replaceChildren();
+
+      tracks.forEach((track, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "track" + (index === currentTrack ? " active" : "");
+        button.setAttribute("aria-current", index === currentTrack ? "true" : "false");
+
+        const number = document.createElement("span");
+        number.className = "track-number";
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const name = document.createElement("span");
+        name.className = "track-name";
+        name.textContent = track.title;
+
+        const status = document.createElement("span");
+        status.className = "track-status";
+        status.textContent = index === currentTrack ? "PLAYING" : "▶";
+
+        button.append(number, name, status);
+        button.addEventListener("click", () => playTrack(index));
+        trackList.appendChild(button);
+      });
+    }
+
+    function playTrack(index) {
+      const track = tracks[index];
+      if (!track) return;
+
+      currentTrack = index;
+      trackTitle.textContent = track.title;
+      trackArtist.textContent = track.artist || "Alex Plays";
+
+      // Avoid restarting the audio if the already-selected track is clicked.
+      if (audio.dataset.track !== track.file) {
+        audio.src = track.file;
+        audio.dataset.track = track.file;
+        audio.load();
+      }
+
+      setVideo(track.video || defaultVideo);
+      renderPlaylist();
+      audio.play().catch(() => {
+        // Playback may require another click if the browser blocks autoplay.
+      });
+    }
+
+    audio.addEventListener("ended", () => {
+      if (currentTrack >= 0 && currentTrack < tracks.length - 1) {
+        playTrack(currentTrack + 1);
+      }
+    });
+
+    // Show the shared loop immediately; audio begins only after a track is selected.
+    visual.src = defaultVideo;
+    visual.play().catch(() => {});
+    renderPlaylist();
+  </script>
+</body>
+</html>
