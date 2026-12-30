@@ -336,5 +336,24 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
   });
 })();
 </script>
+<script>
+/* Narrow screens: slide the icon row so the first icon is centred under the bolt. */
+(function () {
+  var row = document.querySelector('.header-socials'), bolt = document.querySelector('.logo-icon');
+  function align() {
+    var first = row && row.querySelector('svg');
+    if (!bolt || !first) return;
+    row.style.position = 'relative';
+    row.style.left = '0px';
+    if (!matchMedia('(max-width: 760px)').matches) return;
+    var a = bolt.getBoundingClientRect(), b = first.getBoundingClientRect();
+    row.style.left = (a.left + a.width / 2 - b.left - b.width / 2) + 'px';
+  }
+  addEventListener('resize', align);
+  addEventListener('load', function () { align(); setTimeout(align, 600); });
+  if (bolt) bolt.addEventListener('load', align);
+  align();
+})();
+</script>
 </body>
 </html>
