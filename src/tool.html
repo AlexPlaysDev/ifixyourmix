@@ -68,9 +68,15 @@ body.open-menu header,body.open-menu #app{filter:blur(.5em)}
 header .header-socials{margin-left:auto;margin-right:.5em}
 #menu .menu-socials{display:none;justify-content:center;flex-wrap:wrap;margin:1.5em 0 0}
 @media screen and (max-width:760px){
-header{flex-wrap:wrap;height:auto;min-height:3.25rem}
-header .logo,header .open{height:3.25rem}
-header .header-socials{order:3;width:100%;justify-content:center;margin:0;padding:0 0 .25rem}
+/* Icons sit directly under the bolt and the name, spread to the same width. */
+header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:3.25rem auto;height:auto}
+header .logo{grid-column:1;grid-row:1;height:3.25rem;line-height:3.25rem;justify-self:start}
+header .open{grid-column:2;grid-row:1;justify-self:end;align-self:center;height:3.25rem;margin:0}
+header .logo,header .open{align-self:center}
+header .header-socials{grid-column:1;grid-row:2;justify-self:stretch;justify-content:space-between;width:auto;margin:0;padding:0 var(--logo-pad) .25rem;line-height:1}
+header .header-socials li:first-child{margin-left:-.5rem}
+header .header-socials li:last-child{margin-right:-.5rem}
+header{--logo-pad:0px}
 }
 </style>
 </head>

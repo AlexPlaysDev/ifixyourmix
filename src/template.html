@@ -73,10 +73,14 @@ body .socials svg{width:1.15rem;height:1.15rem}
 body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 /* Narrow windows and phones: the icons get their own row in the top bar. */
 @media screen and (max-width:760px){
-#header{flex-wrap:wrap;height:auto}
-#header .logo,#header nav{height:3.25rem;line-height:3.25rem}
-#header nav{margin-left:auto}
-#header .header-socials{order:3;width:100%;justify-content:center;margin:0;padding-bottom:.25rem;line-height:1}
+/* Icons sit directly under the bolt and the name, spread to the same width. */
+#header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:3.25rem auto;height:auto}
+#header .logo{grid-column:1;grid-row:1;height:3.25rem;line-height:3.25rem;justify-self:start}
+#header nav{grid-column:2;grid-row:1;justify-self:end;height:3.25rem;line-height:3.25rem;margin:0}
+#header .header-socials{grid-column:1;grid-row:2;justify-self:stretch;justify-content:space-between;width:auto;margin:0;padding:0 var(--logo-pad) .25rem;line-height:1}
+#header .header-socials li:first-child{margin-left:-.5rem}
+#header .header-socials li:last-child{margin-right:-.5rem}
+#header{--logo-pad:1em}
 }
 #banner .inner{position:relative;z-index:3}
 .logo-burst{position:absolute;z-index:2;filter:drop-shadow(0 0 6px rgba(61,224,255,.55));width:0;height:0;pointer-events:none}
