@@ -155,6 +155,32 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;margin-top:20px}
 .tabs{overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 @media(max-width:620px){.tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:4px;overflow:visible}.tabs button{padding:10px 8px;font-size:14px;white-space:normal;line-height:1.2;text-align:center}}
+/* ===== Stem Splitter + MP3 Compressor tabs ===== */
+@media(max-width:1000px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:4px;overflow:visible}.tabs button{padding:10px 8px;white-space:normal;line-height:1.2;text-align:center}}
+@media(max-width:620px){.tabs{grid-template-columns:1fr 1fr}}
+.tl input[type=range]{width:100%;accent-color:var(--cy);min-width:0}
+.tl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tl-field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--mute);flex:1 1 180px;min-width:0}
+.tl select,.tl input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px}
+.tl-file{font-weight:700;overflow-wrap:anywhere;margin:0}
+.tl-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 8px}
+.tl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),#7a8cff,var(--mag))}
+.tl-status{margin:0;color:var(--mute);min-height:1.4em}
+.tl-stem{display:grid;grid-template-columns:minmax(110px,1fr) auto auto;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px;margin-bottom:8px;background:rgba(255,255,255,.025)}
+.tl-stem b{display:block}
+.tl-stem .tl-row{gap:6px;flex-wrap:nowrap}
+.tl-stem button{min-width:44px;min-height:40px}
+.tl-stem button[aria-pressed="true"]{background:var(--c);color:#0a0714;border-color:var(--c)}
+.tl-res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+.tl-res div{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;background:rgba(255,255,255,.03)}
+.tl-res span{display:block;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.07em}
+.tl-res b{font-size:clamp(15px,4vw,22px)}
+.tl audio{width:100%;margin:0 0 12px}
+@media(max-width:620px){
+.tl .tl-row>.btn{flex:1 1 140px}
+.tl .tl-stem .tl-row>.btn{flex:1 1 0}
+.tl-stem{grid-template-columns:1fr}
+}
 /* ===== Theater Tools tab ===== */
 .thseg,.thsub{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);margin:0 0 14px;max-width:100%}
 .thseg button,.thsub button{appearance:none;border:0;background:transparent;color:var(--mute);font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer;min-height:40px}
@@ -226,6 +252,8 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;margin-top:20px}
   <button type="button" role="tab" id="tabBtnMaster" aria-controls="tabMaster" aria-selected="false">Mastering Studio</button>
   <button type="button" role="tab" id="tabBtnMix" aria-controls="tabMix" aria-selected="false">Mix Intelligence</button>
   <button type="button" role="tab" id="tabBtnTheater" aria-controls="tabTheater" aria-selected="false">Theater Tools</button>
+  <button type="button" role="tab" id="tabBtnStems" aria-controls="tabStems" aria-selected="false">Stem Splitter</button>
+  <button type="button" role="tab" id="tabBtnMp3" aria-controls="tabMp3" aria-selected="false">MP3 Compressor</button>
 </nav>
 
 <div id="tabMaster" role="tabpanel" aria-labelledby="tabBtnMaster" hidden>
@@ -464,6 +492,85 @@ footer{color:var(--mute);font-size:12.5px;text-align:center;margin-top:20px}
       <p class="small muted" style="margin:10px 0 0">Install: use the Mac installer, then rescan plug-ins in your DAW.</p>
     </div>
   </div>
+</section>
+
+<section id="tabStems" class="tl" role="tabpanel" aria-labelledby="tabBtnStems" hidden>
+<div class="tabhead">
+  <h1>iFixYourMix <span class="dash">–</span> Stem Splitter</h1>
+  <p class="sub">Pull a song apart into vocals, drums, bass, other and instrumental with AI that runs in your browser.</p>
+</div>
+<section class="card">
+  <h2><span class="n">1</span>Load your song</h2>
+    <label class="drop" id="stDrop" tabindex="0" role="button">
+      <input type="file" id="stFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg" hidden>
+      <strong>Drop a song here</strong><span>or tap to choose a file</span>
+      <small>MP3, WAV, M4A, AAC, FLAC or OGG (format support depends on your browser). Your file stays on this device.</small>
+    </label>
+    <p class="tl-file" id="stName" hidden></p>
+    <div class="alert" id="stErr" role="alert" hidden></div>
+  <div class="note">Best on a desktop computer with Chrome or Edge. The first run downloads the AI model (about 170 MB) and keeps it for next time. A full song can take several minutes, much longer without a graphics processor. Songs up to 10 minutes. Not recommended on phones.</div>
+  <div class="tl-row" style="margin-top:12px">
+    <label class="tl-field" style="max-width:280px">How much to split<select id="stLen"><option value="0">Whole song</option><option value="30">First 30 seconds (quick test)</option><option value="90">First 90 seconds</option></select></label>
+  </div>
+  <div class="tl-row" style="margin-top:12px">
+    <button type="button" class="btn primary" id="stGo" disabled>Split into stems</button>
+    <button type="button" class="btn" id="stCancel" hidden>Cancel</button>
+  </div>
+  <div id="stProg" hidden><div class="tl-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+  <p class="tl-status" id="stStatus" aria-live="polite"></p>
+</section>
+<section class="card" id="stOut" hidden>
+  <h2><span class="n">2</span>Listen and download</h2>
+  <div class="tl-row">
+    <button type="button" class="btn primary" id="stPlay">▶ Play</button>
+    <span class="small muted" id="stTime">0:00 / 0:00</span>
+  </div>
+  <div class="tl" style="margin:8px 0 12px"><input type="range" id="stSeek" min="0" max="1000" value="0" aria-label="Position"></div>
+  <div id="stList"></div>
+  <div class="tl-row" style="margin-top:12px">
+    <label class="tl-field" style="max-width:220px">Download format<select id="stFmt"><option value="wav">WAV (full quality)</option><option value="mp3">MP3 320 kbps</option></select></label>
+    <button type="button" class="btn" id="stZip" style="align-self:flex-end">↓ Download all (.zip)</button>
+  </div>
+</section>
+<p class="small muted">Separation uses Meta's open HTDemucs model (MIT licence). Only split music you own or have permission to use.</p>
+</section>
+
+<section id="tabMp3" class="tl" role="tabpanel" aria-labelledby="tabBtnMp3" hidden>
+<div class="tabhead">
+  <h1>iFixYourMix <span class="dash">–</span> MP3 Compressor</h1>
+  <p class="sub">Make audio files smaller for email, messaging and uploads. Nothing is uploaded; it all happens on your device.</p>
+</div>
+<section class="card">
+  <h2><span class="n">1</span>Load your audio</h2>
+    <label class="drop" id="mcDrop" tabindex="0" role="button">
+      <input type="file" id="mcFile" accept="audio/*,.mp3,.wav,.m4a,.aac,.flac,.ogg" hidden>
+      <strong>Drop an audio file here</strong><span>or tap to choose a file</span>
+      <small>MP3, WAV, M4A, AAC, FLAC or OGG (format support depends on your browser). Your file stays on this device.</small>
+    </label>
+    <p class="tl-file" id="mcName" hidden></p>
+    <div class="alert" id="mcErr" role="alert" hidden></div>
+</section>
+<section class="card">
+  <h2><span class="n">2</span>Choose the size</h2>
+  <div class="tl-row">
+    <label class="tl-field">Method<select id="mcMode"><option value="rate">Pick a bitrate</option><option value="size">Target file size</option><option value="preset">Where is it going?</option></select></label>
+    <label class="tl-field" id="mcRateBox">Bitrate<select id="mcRate"><option value="320">320 kbps – best</option><option value="192">192 kbps – great</option><option value="128" selected>128 kbps – good</option><option value="96">96 kbps – smaller</option><option value="64">64 kbps – speech</option></select></label>
+    <label class="tl-field" id="mcSizeBox" hidden>Target size in MB<input type="number" id="mcSize" min="0.1" step="0.1" value="5" inputmode="decimal"></label>
+    <label class="tl-field" id="mcPreBox" hidden>Destination<select id="mcPre"><option value="18">Email attachment (under 18 MB)</option><option value="16">WhatsApp (under 16 MB)</option><option value="10">Discord (under 10 MB)</option><option value="1">Text / MMS (under 1 MB)</option></select></label>
+    <label class="tl-field">Channels<select id="mcCh"><option value="2">Keep stereo</option><option value="1">Mono</option></select></label>
+  </div>
+  <p class="small muted" id="mcEst" style="margin:10px 0"></p>
+  <div class="tl-row"><button type="button" class="btn primary" id="mcGo" disabled>Compress to MP3</button></div>
+  <div id="mcProg" hidden><div class="tl-bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
+  <p class="tl-status" id="mcStatus" aria-live="polite"></p>
+</section>
+<section class="card" id="mcOut" hidden>
+  <h2><span class="n">3</span>Your MP3</h2>
+  <div class="tl-res"><div><span>Before</span><b id="mcBefore"></b></div><div><span>After</span><b id="mcAfter"></b></div><div><span>Saved</span><b id="mcSaved"></b></div></div>
+  <audio id="mcAudio" controls></audio>
+  <div class="dlbtns"><a class="btn primary" id="mcDl">↓ Download MP3</a></div>
+</section>
+<p class="small muted">MP3 encoding by <a href="https://github.com/shijinyu/lamejs" target="_blank" rel="noopener">lamejs</a> (LGPL).</p>
 </section>
 
 <section id="tabTheater" role="tabpanel" aria-labelledby="tabBtnTheater" hidden>
@@ -2372,8 +2479,8 @@ window.IFYM_PLUGIN = {
 };
 (function () {
   'use strict';
-  var panels = [document.getElementById('tabPlug'), document.getElementById('tabMaster'), document.getElementById('tabMix'), document.getElementById('tabTheater')];
-  var tabs = [document.getElementById('tabBtnPlug'), document.getElementById('tabBtnMaster'), document.getElementById('tabBtnMix'), document.getElementById('tabBtnTheater')];
+  var panels = [document.getElementById('tabPlug'), document.getElementById('tabMaster'), document.getElementById('tabMix'), document.getElementById('tabTheater'), document.getElementById('tabStems'), document.getElementById('tabMp3')];
+  var tabs = [document.getElementById('tabBtnPlug'), document.getElementById('tabBtnMaster'), document.getElementById('tabBtnMix'), document.getElementById('tabBtnTheater'), document.getElementById('tabBtnStems'), document.getElementById('tabBtnMp3')];
   if (!panels[0] || !panels[1] || !panels[2] || !panels[3]) return;
 
   function height() { try { parent.postMessage({ ifixHeight: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
@@ -2404,7 +2511,7 @@ window.IFYM_PLUGIN = {
   tabs.forEach(function (b, i) {
     b.addEventListener('click', function () { show(i); });
     b.addEventListener('keydown', function (e) {
-      var n = e.key === 'ArrowRight' ? (i + 1) % 4 : e.key === 'ArrowLeft' ? (i + 3) % 4 : -1;
+      var n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : -1;
       if (n >= 0) { show(n); tabs[n].focus(); e.preventDefault(); }
     });
   });
@@ -3070,6 +3177,300 @@ window.IFYM_PLUGIN = {
   window.__ifymTheater = { tcToFrames: tcToFrames, framesToTc: framesToTc, ltcJob: ltcJob, readLtc: readLtc, renderWav: renderWav, decodeLtc: decodeLtc, rateById: rateById, renderBuffer: renderBuffer, sigJob: sigJob, clickJob: clickJob, buildZip: buildZip };
 })();
 
+</script>
+<script>
+/* iFixYourMix: Stem Splitter + MP3 Compressor */
+(function () {
+  'use strict';
+  var CDN = 'https://cdn.jsdelivr.net/npm/';
+  var LAME = CDN + '@breezystack/lamejs@1.2.7/dist/lamejs.iife.js';
+  var MODEL = 'https://huggingface.co/timcsy/demucs-web-onnx/resolve/main/htdemucs_embedded.onnx';
+  var SR = 44100;
+  function $(id) { return document.getElementById(id); }
+  function mb(n) { return n < 1e6 ? Math.max(1, Math.round(n / 1e3)) + ' KB' : (n / 1e6).toFixed(n < 1e7 ? 2 : 1) + ' MB'; }
+  function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function base(n) { return n.replace(/\.[^.]+$/, '') || 'audio'; }
+  function fail(pre, t) { var e = $(pre + 'Err'); e.textContent = t || ''; e.hidden = !t; }
+  function bar(pre, f) { var p = $(pre + 'Prog'); p.hidden = f == null; if (f != null) { var b = p.firstChild; b.firstChild.style.width = Math.round(f * 100) + '%'; b.setAttribute('aria-valuenow', Math.round(f * 100)); } }
+  function save(blob, name) { var a = document.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
+  function worker(fn, args, type) {
+    var src = '(' + fn.toString() + ')(' + JSON.stringify(args) + ')';
+    var u = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    return new Worker(u, type ? { type: type } : undefined);
+  }
+  function zone(pre, take) {
+    var d = $(pre + 'Drop'), f = $(pre + 'File');
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } });
+    f.addEventListener('change', function () { if (f.files[0]) take(f.files[0]); f.value = ''; });
+    ['dragenter', 'dragover'].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); d.classList.add('over'); }); });
+    d.addEventListener('dragleave', function () { d.classList.remove('over'); });
+    d.addEventListener('drop', function (e) { e.preventDefault(); d.classList.remove('over'); if (e.dataTransfer.files[0]) take(e.dataTransfer.files[0]); });
+  }
+  // Decode any supported file to 44.1 kHz audio.
+  function decode(file) {
+    var OC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    return file.arrayBuffer().then(function (buf) {
+      var c = new OC(2, 1, SR);
+      return new Promise(function (ok, no) { var p = c.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
+    });
+  }
+
+  /* ---------- MP3 encoding (in a worker so the page stays responsive) ---------- */
+  function encodeWorker(cfg) {
+    importScripts(cfg.lame);
+    onmessage = function (e) {
+      var d = e.data, ch = d.pcm.length, enc = new lamejs.Mp3Encoder(ch, d.rate, d.kbps), out = [], N = d.pcm[0].length, step = 1152 * 20, last = 0;
+      function int16(f, a, b) { var o = new Int16Array(b - a); for (var i = a; i < b; i++) { var v = Math.max(-1, Math.min(1, f[i])); o[i - a] = v < 0 ? v * 32768 : v * 32767; } return o; }
+      for (var p = 0; p < N; p += step) {
+        var q = Math.min(N, p + step), m = ch === 2 ? enc.encodeBuffer(int16(d.pcm[0], p, q), int16(d.pcm[1], p, q)) : enc.encodeBuffer(int16(d.pcm[0], p, q));
+        if (m.length) out.push(new Uint8Array(m));
+        if (q / N - last > 0.02) { last = q / N; postMessage({ f: last }); }
+      }
+      var end = enc.flush(); if (end.length) out.push(new Uint8Array(end));
+      postMessage({ done: new Blob(out, { type: 'audio/mpeg' }) });
+    };
+  }
+  function mp3(pcm, kbps, onProgress) {
+    return new Promise(function (ok, no) {
+      var w = worker(encodeWorker, { lame: LAME });
+      w.onmessage = function (e) { if (e.data.done) { w.terminate(); ok(e.data.done); } else if (onProgress) onProgress(e.data.f); };
+      w.onerror = function (e) { e.preventDefault(); w.terminate(); no(new Error('The MP3 encoder could not run. Check your internet connection and try again.')); };
+      w.postMessage({ pcm: pcm, rate: SR, kbps: kbps });
+    });
+  }
+
+  /* ---------- MP3 Compressor ---------- */
+  var RATES = [32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+  var mc = { file: null, audio: null, url: null, busy: false, token: 0 };
+  function plan() {
+    var mode = $('mcMode').value;
+    if (mode === 'rate') return { kbps: +$('mcRate').value };
+    var limit = mode === 'size' ? parseFloat($('mcSize').value) : +$('mcPre').value;
+    if (!(limit > 0)) return { error: 'Enter a target size.' };
+    if (!mc.audio) return { kbps: null };
+    var want = (limit * 1e6 - 4000) * 8 / mc.audio.duration / 1000, fit = RATES.filter(function (r) { return r <= want; }).pop();
+    return fit ? { kbps: fit } : { error: 'This file is too long to fit in ' + limit + ' MB. The smallest possible is about ' + mb(32000 / 8 * mc.audio.duration) + '.' };
+  }
+  function estimate() {
+    var m = $('mcMode').value;
+    $('mcRateBox').hidden = m !== 'rate'; $('mcSizeBox').hidden = m !== 'size'; $('mcPreBox').hidden = m !== 'preset';
+    var p = plan();
+    $('mcEst').textContent = p.error ? p.error : mc.audio && p.kbps ? 'About ' + mb(p.kbps * 125 * mc.audio.duration) + ' at ' + p.kbps + ' kbps.' : 'Load a file to see the estimated size.';
+    $('mcGo').disabled = !mc.audio || !!p.error || mc.busy;
+  }
+  ['mcMode', 'mcRate', 'mcSize', 'mcPre'].forEach(function (id) { $(id).addEventListener('input', estimate); $(id).addEventListener('change', estimate); });
+  zone('mc', function (file) {
+    if (mc.busy) return;
+    var t = ++mc.token;
+    fail('mc'); mc.audio = null; $('mcOut').hidden = true; $('mcStatus').textContent = 'Reading file…'; estimate();
+    decode(file).then(function (a) {
+      if (t !== mc.token) return;
+      mc.file = file; mc.audio = a; $('mcName').hidden = false; $('mcName').textContent = file.name + ' · ' + mb(file.size) + ' · ' + clock(a.duration); $('mcStatus').textContent = ''; estimate();
+    }).catch(function () { if (t !== mc.token) return; $('mcStatus').textContent = ''; $('mcName').hidden = true; fail('mc', 'Your browser could not read that file. Try MP3 or WAV.'); });
+  });
+  $('mcGo').addEventListener('click', function () {
+    var p = plan(); if (!mc.audio || p.error) return;
+    var a = mc.audio, file = mc.file, pcm = [a.getChannelData(0).slice()];
+    if (a.numberOfChannels > 1) {
+      var r = a.getChannelData(1);
+      if ($('mcCh').value === '2') pcm.push(r.slice()); else for (var i = 0; i < r.length; i++) pcm[0][i] = (pcm[0][i] + r[i]) / 2;
+    }
+    mc.busy = true; estimate(); fail('mc'); $('mcOut').hidden = true; bar('mc', 0); $('mcStatus').textContent = 'Compressing…';
+    mp3(pcm, p.kbps, function (f) { bar('mc', f); }).then(function (blob) {
+      if (mc.url) URL.revokeObjectURL(mc.url);
+      mc.url = URL.createObjectURL(blob);
+      $('mcBefore').textContent = mb(file.size); $('mcAfter').textContent = mb(blob.size);
+      var s = Math.round((1 - blob.size / file.size) * 100);
+      $('mcSaved').textContent = s > 0 ? s + '%' : 'None';
+      $('mcAudio').src = mc.url; $('mcDl').href = mc.url; $('mcDl').download = base(file.name) + ' - iFixYourMix ' + p.kbps + 'kbps.mp3';
+      $('mcOut').hidden = false;
+      $('mcStatus').textContent = s > 0 ? 'Done.' : 'Done, but this is not smaller than your original. Try a lower bitrate.';
+    }).catch(function (e) { fail('mc', e.message); $('mcStatus').textContent = ''; }).then(function () { mc.busy = false; bar('mc', null); estimate(); });
+  });
+  estimate();
+
+  /* ---------- Stem Splitter ---------- */
+  // Runs the AI model off the main thread.
+  function stemWorker(cfg) {
+    onmessage = async function (e) {
+      try {
+        var ort = await import(cfg.cdn + 'onnxruntime-web@1.22.0/dist/ort.webgpu.min.mjs');
+        var demucs = await import(cfg.cdn + 'demucs-web@1.0.2/src/index.js');
+        ort.env.wasm.wasmPaths = cfg.cdn + 'onnxruntime-web@1.22.0/dist/';
+        var cache = null, res = null;
+        try { cache = await caches.open('ifym-stem-model-v1'); res = await cache.match(cfg.model); } catch (x) {}
+        var buf;
+        if (res) { postMessage({ status: 'Loading the saved AI model…' }); buf = await res.arrayBuffer(); }
+        else {
+          res = await fetch(cfg.model);
+          if (!res.ok) throw new Error('model download failed (' + res.status + ')');
+          var total = +res.headers.get('Content-Length') || 172e6, reader = res.body.getReader(), parts = [], got = 0, shown = 0;
+          for (;;) {
+            var c = await reader.read(); if (c.done) break;
+            parts.push(c.value); got += c.value.length;
+            if (got - shown > 1e6) { shown = got; postMessage({ status: 'Downloading the AI model (first time only)… ' + Math.round(got / 1e6) + ' MB', f: Math.min(1, got / total) }); }
+          }
+          var blob = new Blob(parts); parts = null;
+          if (cache) { try { await cache.put(cfg.model, new Response(blob)); } catch (x) {} }
+          buf = await blob.arrayBuffer();
+        }
+        postMessage({ status: 'Starting the AI model…' });
+        var gpu = false;
+        try { gpu = !!(navigator.gpu && await navigator.gpu.requestAdapter()); } catch (x) {}
+        var make = function (ep) {
+          var p = new demucs.DemucsProcessor({ ort: ort, sessionOptions: { executionProviders: [ep] }, onProgress: function (i) {
+            postMessage({ status: 'Splitting… part ' + i.currentSegment + ' of ' + Math.max(i.totalSegments, i.currentSegment) + (ep === 'wasm' ? ' (no graphics processor, so this is slow)' : ''), f: Math.min(1, i.progress) });
+          } });
+          return p;
+        };
+        var proc = make(gpu ? 'webgpu' : 'wasm');
+        try { await proc.loadModel(buf); }
+        catch (x) { if (!gpu) throw x; proc = make('wasm'); await proc.loadModel(buf); }
+        postMessage({ status: 'Splitting… the first part takes the longest', f: 0 });
+        var out = await proc.separate(e.data.l, e.data.r);
+        var list = [];
+        ['vocals', 'drums', 'bass', 'other'].forEach(function (k) { list.push(out[k].left.buffer, out[k].right.buffer); });
+        postMessage({ done: out }, list);
+      } catch (x) { postMessage({ error: String(x && x.message || x) }); }
+    };
+  }
+
+  var STEMS = [['vocals', 'Vocals', '#ff3d9a'], ['drums', 'Drums', '#ffc857'], ['bass', 'Bass', '#8b5cf6'], ['other', 'Other', '#46e6a0'], ['inst', 'Instrumental', '#3de0ff']];
+  var st = { file: null, audio: null, w: null, stems: null, bufs: {}, ctx: null, nodes: [], gains: {}, playing: false, at: 0, started: 0, len: 0, token: 0 };
+
+  function reset() {
+    stop(); st.at = 0; st.stems = null; st.bufs = {}; $('stOut').hidden = true; $('stList').textContent = '';
+  }
+  function idle(msg) {
+    if (st.w) { st.w.terminate(); st.w = null; }
+    bar('st', null); $('stCancel').hidden = true; $('stGo').disabled = !st.audio; $('stStatus').textContent = msg || '';
+  }
+  zone('st', function (file) {
+    var t = ++st.token;
+    st.audio = null; reset(); idle('Reading file…'); fail('st');
+    decode(file).then(function (a) {
+      if (t !== st.token) return;
+      if (a.duration > 600.5) { $('stName').hidden = true; idle(); fail('st', 'That track is ' + clock(a.duration) + '. Please use a song of 10 minutes or less.'); return; }
+      st.file = file; st.audio = a; $('stName').hidden = false; $('stName').textContent = file.name + ' · ' + clock(a.duration); idle();
+    }).catch(function () { if (t !== st.token) return; $('stName').hidden = true; idle(); fail('st', 'Your browser could not read that file. Try MP3 or WAV.'); });
+  });
+  $('stCancel').addEventListener('click', function () { idle('Cancelled.'); });
+  $('stGo').addEventListener('click', function () {
+    var a = st.audio; if (!a || st.w) return;
+    var want = +$('stLen').value, n = want ? Math.min(a.length, want * SR) : a.length;
+    var l = a.getChannelData(0).slice(0, n), r = a.getChannelData(a.numberOfChannels > 1 ? 1 : 0).slice(0, n);
+    reset(); fail('st'); $('stGo').disabled = true; $('stCancel').hidden = false; bar('st', 0); $('stStatus').textContent = 'Getting ready…';
+    function broke(why) { idle(); fail('st', 'Could not split this song: ' + why + '. Check your connection, try the 30-second test, or use Chrome or Edge on a desktop computer.'); }
+    try { st.w = worker(stemWorker, { cdn: CDN, model: MODEL }, 'module'); } catch (x) { broke(x.message); return; }
+    st.w.onerror = function (e) { e.preventDefault(); broke(e.message || 'the browser stopped the process, possibly out of memory'); };
+    st.w.onmessage = function (e) {
+      var d = e.data;
+      if (d.error) return broke(d.error);
+      if (d.status) { $('stStatus').textContent = d.status; if (d.f != null) bar('st', d.f); return; }
+      var o = d.done, inst = { left: new Float32Array(n), right: new Float32Array(n) };
+      ['drums', 'bass', 'other'].forEach(function (k) { for (var i = 0; i < n; i++) { inst.left[i] += o[k].left[i]; inst.right[i] += o[k].right[i]; } });
+      o.inst = inst; st.stems = o; st.len = n / SR; idle('Done.'); build();
+    };
+    st.w.postMessage({ l: l, r: r }, [l.buffer, r.buffer]);
+  });
+
+  // Player: solo / mute. Instrumental plays only when soloed, so it is not doubled in the full mix.
+  var solo = {}, mute = {};
+  function mix() {
+    var any = STEMS.some(function (s) { return solo[s[0]]; });
+    STEMS.forEach(function (s) { var k = s[0]; if (st.gains[k]) st.gains[k].gain.value = !mute[k] && (any ? solo[k] : k !== 'inst') ? 1 : 0; });
+  }
+  function pos() { return st.playing ? Math.min(st.len, st.at + st.ctx.currentTime - st.started) : st.at; }
+  function paint() {
+    var p = pos();
+    $('stTime').textContent = clock(p) + ' / ' + clock(st.len);
+    $('stSeek').value = st.len ? Math.round(p / st.len * 1000) : 0;
+  }
+  function stop() {
+    if (st.playing) st.at = pos();
+    st.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} n.disconnect(); });
+    st.nodes = []; st.playing = false; $('stPlay').textContent = '▶ Play';
+  }
+  function play() {
+    if (!st.stems) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    st.ctx = st.ctx || new AC(); st.ctx.resume();
+    if (st.at >= st.len - 0.05) st.at = 0;
+    var when = st.ctx.currentTime + 0.05;
+    STEMS.forEach(function (s) {
+      var k = s[0], src = st.ctx.createBufferSource(), g = st.ctx.createGain();
+      if (!st.bufs[k]) { var b = st.ctx.createBuffer(2, st.stems[k].left.length, SR); b.getChannelData(0).set(st.stems[k].left); b.getChannelData(1).set(st.stems[k].right); st.bufs[k] = b; }
+      src.buffer = st.bufs[k]; src.connect(g); g.connect(st.ctx.destination); st.gains[k] = g; src.start(when, st.at); st.nodes.push(src);
+    });
+    st.started = when; st.playing = true; $('stPlay').textContent = '❚❚ Pause'; mix(); tick();
+  }
+  function tick() {
+    if (!st.playing) return;
+    if (pos() >= st.len) { stop(); st.at = 0; }
+    paint(); if (st.playing) requestAnimationFrame(tick);
+  }
+  $('stPlay').addEventListener('click', function () { if (st.playing) { stop(); paint(); } else play(); });
+  $('stSeek').addEventListener('input', function () { var was = st.playing; stop(); st.at = this.value / 1000 * st.len; if (was) play(); else paint(); });
+  // Pause when another AudioLAB tab is opened.
+  new MutationObserver(function () { if ($('tabStems').hidden && st.playing) { stop(); paint(); } }).observe($('tabStems'), { attributes: true, attributeFilter: ['hidden'] });
+
+  function wav(s) {
+    var n = s.left.length, v = new DataView(new ArrayBuffer(44 + n * 4));
+    function str(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    str(0, 'RIFF'); v.setUint32(4, 36 + n * 4, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+    v.setUint32(24, SR, true); v.setUint32(28, SR * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, n * 4, true);
+    for (var i = 0, o = 44; i < n; i++) for (var c = 0; c < 2; c++, o += 2) { var x = Math.max(-1, Math.min(1, c ? s.right[i] : s.left[i])); v.setInt16(o, x < 0 ? x * 32768 : x * 32767, true); }
+    return new Blob([v], { type: 'audio/wav' });
+  }
+  function fileFor(k) {
+    var label = STEMS.filter(function (s) { return s[0] === k; })[0][1], fmt = $('stFmt').value;
+    var name = base(st.file.name) + ' - ' + label + ' (iFixYourMix).' + fmt, s = st.stems[k];
+    var made = fmt === 'wav' ? Promise.resolve(wav(s)) : mp3([s.left.slice(), s.right.slice()], 320);
+    return made.then(function (b) { return { name: name, blob: b }; });
+  }
+  // Minimal uncompressed ZIP.
+  var CRC = (function () { var t = [], n, c, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  async function zip(files) {
+    var parts = [], dir = [], off = 0, enc = new TextEncoder();
+    for (var f of files) {
+      var data = new Uint8Array(await f.blob.arrayBuffer()), name = enc.encode(f.name), c = 0xFFFFFFFF;
+      for (var i = 0; i < data.length; i++) c = CRC[(c ^ data[i]) & 255] ^ (c >>> 8);
+      c = (c ^ 0xFFFFFFFF) >>> 0;
+      var h = new DataView(new ArrayBuffer(30)); h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x800, true); h.setUint16(12, 33, true);
+      h.setUint32(14, c, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
+      var d = new DataView(new ArrayBuffer(46)); d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(8, 0x800, true); d.setUint16(14, 33, true);
+      d.setUint32(16, c, true); d.setUint32(20, data.length, true); d.setUint32(24, data.length, true); d.setUint16(28, name.length, true); d.setUint32(42, off, true);
+      parts.push(h, name, f.blob); dir.push(d, name); off += 30 + name.length + data.length;
+    }
+    var size = dir.reduce(function (a, x) { return a + x.byteLength; }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(dir, [e]), { type: 'application/zip' });
+  }
+  function busy(btn, job) {
+    btn.disabled = true; fail('st'); $('stStatus').textContent = 'Preparing download…';
+    job().then(function () { $('stStatus').textContent = 'Done.'; }).catch(function (e) { fail('st', e.message); $('stStatus').textContent = ''; }).then(function () { btn.disabled = false; });
+  }
+  $('stZip').addEventListener('click', function () {
+    busy(this, async function () {
+      var files = [];
+      for (var s of STEMS) files.push(await fileFor(s[0]));
+      save(await zip(files), base(st.file.name) + ' - stems (iFixYourMix).zip');
+    });
+  });
+  function build() {
+    solo = {}; mute = {}; st.gains = {};
+    var list = $('stList'); list.textContent = '';
+    STEMS.forEach(function (s) {
+      var k = s[0], row = document.createElement('div'); row.className = 'tl-stem'; row.style.setProperty('--c', s[2]);
+      row.innerHTML = '<b>' + s[1] + '</b><div class="tl-row"><button type="button" class="btn" aria-pressed="false">Solo</button><button type="button" class="btn" aria-pressed="false">Mute</button></div><div class="tl-row"><button type="button" class="btn">↓ Download</button></div>';
+      var b = row.querySelectorAll('button');
+      [solo, mute].forEach(function (set, j) { b[j].addEventListener('click', function () { set[k] = !set[k]; b[j].setAttribute('aria-pressed', !!set[k]); mix(); }); });
+      b[2].addEventListener('click', function () { busy(b[2], function () { return fileFor(k).then(function (f) { save(f.blob, f.name); }); }); });
+      list.appendChild(row);
+    });
+    $('stOut').hidden = false; paint();
+  }
+})();
 </script>
 </body>
 </html>
