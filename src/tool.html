@@ -41,11 +41,20 @@ body.open-menu header,body.open-menu #app{filter:blur(.5em)}
 .logo{align-items:center}
 .logo .logo-words{display:flex;align-items:baseline;gap:.45em;font-weight:400;line-height:1}
 .logo .logo-icon{align-self:center;margin-right:.45em}
+.socials{display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.socials li{margin:0;padding:0}
+.socials a{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;color:#fff;border:0;opacity:.85}
+.socials a:hover,.socials a:focus-visible{opacity:1;color:#3de0ff}
+.socials svg{width:1.15rem;height:1.15rem}
+header .header-socials{margin-left:auto;margin-right:.5em}
+#menu .menu-socials{display:none;justify-content:center;flex-wrap:wrap;margin:1.5em 0 0}
+@media screen and (max-width:980px){header .header-socials{display:none}#menu .menu-socials{display:flex}}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="index.html">{{?logoIcon}}<img class="logo-icon" src="{{logoIcon}}" alt="">{{/?logoIcon}}<b class="logo-words"><strong>{{logoBold}}</strong><span class="logo-tag">CREATIVE</span></b><span>{{logoLight}}</span></a>
+<ul class="socials header-socials">{{#social}}<li><a href="{{url}}" target="_blank" rel="noopener me" aria-label="{{name}}" title="{{name}}">{{&svg}}</a></li>{{/social}}</ul>
 <button type="button" class="open" aria-controls="menu" aria-label="Menu">Menu</button>
 </header>
 <nav id="menu" aria-label="Menu">
@@ -56,6 +65,7 @@ body.open-menu header,body.open-menu #app{filter:blur(.5em)}
 <ul class="actions">
 {{#menuButtons}}<li><a href="{{url}}">{{label}}</a></li>
 {{/menuButtons}}</ul>
+<ul class="socials menu-socials">{{#social}}<li><a href="{{url}}" target="_blank" rel="noopener me" aria-label="{{name}}" title="{{name}}">{{&svg}}</a></li>{{/social}}</ul>
 </div>
 <button type="button" class="close" aria-label="Close"></button>
 </nav>
