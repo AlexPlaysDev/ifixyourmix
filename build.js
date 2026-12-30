@@ -51,6 +51,10 @@ data.social = (data.social || [])
     const [name, box, d] = ICONS[s.icon];
     return { ...s, name, svg: `<svg viewBox="${box}" aria-hidden="true" focusable="false"><path fill="currentColor" d="${d}"/></svg>` };
   });
+// Social sharing needs full web addresses. GitHub Pages also serves story.html at /story.
+const siteUrl = String(data.siteUrl || '').replace(/\/+$/, '');
+data.shareImageUrl = /^https?:/.test(data.shareImage || '') ? data.shareImage : `${siteUrl}/${encodeURI(clean(data.shareImage).replace(/^\//, ''))}`;
+data.pageUrl = `${siteUrl}/`;
 fs.writeFileSync('_site/index.html', fill(fs.readFileSync('src/template.html', 'utf8'), data));
 
 // Give every tool page the site menu. Your file is copied to name-app.html untouched,
@@ -67,6 +71,7 @@ for (const file of tools) {
   fs.writeFileSync(`_site/${file}`, fill(shell, {
     ...data,
     toolName: label.label || label.title || file,
+    pageUrl: `${siteUrl}/${encodeURI(file.replace(/\.html$/i, ''))}`,
     app,
     links: links.map((l) => ({ label: l.label, href: home(l.url), current: l.url === file ? 'page' : 'false' })),
   }));
