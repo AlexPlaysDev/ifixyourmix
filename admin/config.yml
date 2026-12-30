@@ -131,13 +131,16 @@ collections:
         label: Network
         widget: select
         options:
-        - twitter
-        - facebook-f
+        - imdb
         - instagram
-        - github
-        - linkedin-in
+        - x-twitter
         - youtube
+        - spotify
+        - linkedin-in
+        - facebook-f
         - soundcloud
+        - github
+        - tiktok
       - name: url
         label: Link
         widget: string
