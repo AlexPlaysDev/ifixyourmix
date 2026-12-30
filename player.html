@@ -91,21 +91,21 @@
       </div>
     </div>
     <div class="bottom-controls">
-      <div class="now" id="now">Selected: Bad to Good to Great</div>
+      <div class="now" id="now">Selected: The Ones — Alex Plays</div>
       <label class="volume"><span>VOL</span><input id="volume" type="range" min="0" max="1" step=".01" value=".82" aria-label="Volume"></label>
     </div>
   </div>
 
   <div class="tracks">
     <button class="track active" data-track="0" type="button" aria-pressed="true">
-      <div class="track-head"><span class="track-number">01 / PRODUCTION</span><span class="track-state">SELECTED</span></div>
-      <h2>Bad to Good to Great</h2>
-      <p>“Bad to Good to Great” started with the lyric and quickly evolved into a large-scale production. Through online sessions, orchestral parts were delivered, sections refined, lyrics fine-tuned, and players sourced from across the globe.</p>
-    </button>
-    <button class="track" data-track="1" type="button" aria-pressed="false">
-      <div class="track-head"><span class="track-number">02 / REMIX</span><span class="track-state">SELECT TRACK</span></div>
+      <div class="track-head"><span class="track-number">01 / REMIX</span><span class="track-state">SELECTED</span></div>
       <h2>The Ones <span style="font-weight:500;color:#aebbd1">— Alex Plays</span></h2>
       <p>A bold reworking of a popular EDM track. Original parts were replaced, new parts composed, and layered synths designed for dance-floor impact. A proprietary approach to side-chain compression helps every element find its place.</p>
+    </button>
+    <button class="track" data-track="1" type="button" aria-pressed="false">
+      <div class="track-head"><span class="track-number">02 / PRODUCTION</span><span class="track-state">SELECT TRACK</span></div>
+      <h2>Bad to Good to Great</h2>
+      <p>“Bad to Good to Great” started with the lyric and quickly evolved into a large-scale production. Through online sessions, orchestral parts were delivered, sections refined, lyrics fine-tuned, and players sourced from across the globe.</p>
     </button>
   </div>
 </section>
@@ -113,8 +113,8 @@
 <script>
 (() => {
   const tracks = [
-    {title:"Bad to Good to Great",url:"https://static.wixstatic.com/mp3/31f36d_091565ee1e6f4f7fb4277989529d75d3.mp3"},
-    {title:"The Ones — Alex Plays",url:"https://static.wixstatic.com/mp3/31f36d_ec0a080fa8ab466fabe836291fb0bfef.m4a"}
+    {title:"The Ones — Alex Plays",url:"visualizer/The%20Ones%20with%20Alex%20Plays%20_%20iFixYourMix%20REMIX%20BPM_125.m4a"},
+    {title:"Bad to Good to Great",url:"visualizer/BadToGoodToGreat.mp3"}
   ];
   const audio=document.getElementById('audio'), canvas=document.getElementById('visualizer');
   const ctx=canvas.getContext('2d'), playBtn=document.getElementById('play');
