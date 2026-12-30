@@ -23,9 +23,11 @@ figure{margin:0}
 figure img{display:block;width:100%;height:auto;border-radius:.6rem;border:1px solid var(--line)}
 figcaption{margin-top:.5rem;font-size:.82rem;color:var(--muted);text-align:center}
 .wide{margin:2.5rem 0 0}
-.grid{columns:2;column-gap:1rem;margin-top:2rem}
-.grid figure{break-inside:avoid;margin:0 0 1.25rem}
-@media (max-width:480px){.grid{columns:1}}
+/* Photos in pairs: each pair shares one height, so there are no gaps and nothing is cropped. */
+.grid{margin-top:2rem}
+.row{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.25rem}
+.row figure{flex:var(--r) 1 0;min-width:0}
+@media (max-width:480px){.row{display:block}.row figure{margin-bottom:1.25rem}}
 .spin{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:.6rem;border:1px solid var(--line)}
 .spin video{position:absolute;width:200%;max-width:none;height:auto;left:-94.27%;top:-4.9%}
 .covers{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
@@ -57,21 +59,31 @@ figcaption{margin-top:.5rem;font-size:.82rem;color:var(--muted);text-align:cente
 <figure><img src="storyimages/web/heart-and-soul.jpg" width="500" height="500" alt="Joe Cocker: Heart &amp; Soul cover art"><figcaption>Joe Cocker: Heart &amp; Soul</figcaption></figure>
 </div>
 <div class="grid">
-<figure><img src="storyimages/web/stevie.jpg" width="739" height="822" alt="With Stevie" loading="lazy"><figcaption>With Stevie</figcaption></figure>
-<figure><img src="storyimages/web/kitaro.jpg" width="1050" height="1400" alt="With Kitaro" loading="lazy"><figcaption>With Kitaro</figcaption></figure>
-<figure><img src="storyimages/web/ajoy.jpg" width="1400" height="1322" alt="With Pandit Ajoy Chakrabarty" loading="lazy"><figcaption>With Pandit Ajoy Chakrabarty</figcaption></figure>
-<figure><img src="storyimages/web/avril.jpg" width="768" height="1024" alt="With Avril" loading="lazy"><figcaption>With Avril</figcaption></figure>
-<figure><img src="storyimages/web/ricky.jpg" width="1300" height="1400" alt="With Ricky and Wooter" loading="lazy"><figcaption>With Ricky and Wooter</figcaption></figure>
-<figure><img src="storyimages/web/tito.jpg" width="1138" height="880" alt="With Tito" loading="lazy"><figcaption>With Tito</figcaption></figure>
+<div class="row">
+<figure style="--r:0.899"><img src="storyimages/web/stevie.jpg" width="739" height="822" alt="With Stevie" loading="lazy"><figcaption>With Stevie</figcaption></figure>
+<figure style="--r:0.750"><img src="storyimages/web/kitaro.jpg" width="1050" height="1400" alt="With Kitaro" loading="lazy"><figcaption>With Kitaro</figcaption></figure>
+</div>
+<div class="row">
+<figure style="--r:1.059"><img src="storyimages/web/ajoy.jpg" width="1400" height="1322" alt="With Pandit Ajoy Chakrabarty" loading="lazy"><figcaption>With Pandit Ajoy Chakrabarty</figcaption></figure>
+<figure style="--r:0.750"><img src="storyimages/web/avril.jpg" width="768" height="1024" alt="With Avril" loading="lazy"><figcaption>With Avril</figcaption></figure>
+</div>
+<div class="row">
+<figure style="--r:0.929"><img src="storyimages/web/ricky.jpg" width="1300" height="1400" alt="With Ricky and Wooter" loading="lazy"><figcaption>With Ricky and Wooter</figcaption></figure>
+<figure style="--r:1.293"><img src="storyimages/web/tito.jpg" width="1138" height="880" alt="With Tito" loading="lazy"><figcaption>With Tito</figcaption></figure>
+</div>
 </div>
 <h2>On stage as Alex Plays</h2>
 <p>As an artist and performer, Alexander is also known as Alex Plays, bringing his own musical identity to the stage and performing alongside acclaimed artists, including Grammy-winning Pacific Mambo Orchestra.</p>
 <p>His compositions and productions have been featured across radio, television, and international music catalogues and labels, including Universal Music, EMI, Warner Chappell, and Domo Records.</p>
 <div class="grid">
-<figure><img src="storyimages/web/stage.jpg" width="1400" height="1050" alt="Cirque du Soleil, “X”" loading="lazy"><figcaption>Cirque du Soleil, “X”</figcaption></figure>
-<figure><img src="storyimages/web/playback.jpg" width="1400" height="788" alt="Live show playback" loading="lazy"><figcaption>Live show playback</figcaption></figure>
-<figure><img src="storyimages/web/tone.jpg" width="1172" height="1400" alt="Black and white studio photo" loading="lazy"><figcaption>Setting the tone</figcaption></figure>
-<figure><img src="storyimages/web/record.jpg" width="1024" height="1024" alt="Illustration of a young man in a record shop" loading="lazy"></figure>
+<div class="row">
+<figure style="--r:1.333"><img src="storyimages/web/stage.jpg" width="1400" height="1050" alt="Cirque du Soleil, “X”" loading="lazy"><figcaption>Cirque du Soleil, “X”</figcaption></figure>
+<figure style="--r:1.777"><img src="storyimages/web/playback.jpg" width="1400" height="788" alt="Live show playback" loading="lazy"><figcaption>Live show playback</figcaption></figure>
+</div>
+<div class="row">
+<figure style="--r:0.837"><img src="storyimages/web/tone.jpg" width="1172" height="1400" alt="Black and white studio photo" loading="lazy"><figcaption>Setting the tone</figcaption></figure>
+<figure style="--r:1.000"><img src="storyimages/web/record.jpg" width="1024" height="1024" alt="Anime Alex Plays" loading="lazy"><figcaption>Anime Alex Plays</figcaption></figure>
+</div>
 </div>
 <h2>The full picture</h2>
 <p>Whether developing an immersive entertainment concept, composing an orchestral score, shaping a brand's sonic identity, leading digital product development, producing music, or designing the creative direction for a live experience, Alexander brings together artistic vision, technical understanding, and a deep appreciation for the emotional power of entertainment.</p>
