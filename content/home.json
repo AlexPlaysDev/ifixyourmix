@@ -8,20 +8,8 @@
       "url": "index.html"
     },
     {
-      "label": "Mixer",
-      "url": "iFixYourMix_MIXER_DAW.html"
-    },
-    {
-      "label": "AudioLAB",
-      "url": "AudioLab.html"
-    },
-    {
-      "label": "MixEye",
-      "url": "MixEye.html"
-    },
-    {
-      "label": "Harmonic Engine",
-      "url": "harmonic-proportion-engine.html"
+      "label": "Story",
+      "url": "#story"
     },
     {
       "label": "Music",
@@ -32,12 +20,24 @@
       "url": "cinematic-video-carousel.html"
     },
     {
-      "label": "iFix-Man",
-      "url": "ifix-man.html"
+      "label": "Harmonic Engine",
+      "url": "harmonic-proportion-engine.html"
     },
     {
-      "label": "Story",
-      "url": "#story"
+      "label": "MixEye",
+      "url": "MixEye.html"
+    },
+    {
+      "label": "AudioLAB",
+      "url": "AudioLab.html"
+    },
+    {
+      "label": "Mixer",
+      "url": "iFixYourMix_MIXER_DAW.html"
+    },
+    {
+      "label": "iFix-Man",
+      "url": "ifix-man.html"
     }
   ],
   "menuButtons": [
@@ -53,28 +53,10 @@
   "homeEmbed": "Infographic.html",
   "tiles": [
     {
-      "image": "images/pic01.jpg",
-      "title": "iFix Mixer",
-      "text": "Four channels. Your mix, your moves.",
-      "url": "iFixYourMix_MIXER_DAW.html"
-    },
-    {
       "image": "images/pic02.jpg",
-      "title": "AudioLAB",
-      "text": "Mix and master your tracks in one place",
-      "url": "AudioLab.html"
-    },
-    {
-      "image": "images/pic04.jpg",
-      "title": "MixEye",
-      "text": "Your AI mixing assistant",
-      "url": "MixEye.html"
-    },
-    {
-      "image": "images/pic05.jpg",
-      "title": "Harmonic Engine",
-      "text": "Where geometry becomes sound",
-      "url": "harmonic-proportion-engine.html"
+      "title": "The Story",
+      "text": "Align. Augment. Alchemize.",
+      "url": "#story"
     },
     {
       "image": "images/pic06.jpg",
@@ -89,16 +71,34 @@
       "url": "cinematic-video-carousel.html"
     },
     {
+      "image": "images/pic05.jpg",
+      "title": "Harmonic Engine",
+      "text": "Where geometry becomes sound",
+      "url": "harmonic-proportion-engine.html"
+    },
+    {
+      "image": "images/pic04.jpg",
+      "title": "MixEye",
+      "text": "Your AI mixing assistant",
+      "url": "MixEye.html"
+    },
+    {
+      "image": "images/pic02.jpg",
+      "title": "AudioLAB",
+      "text": "Mix and master your tracks in one place",
+      "url": "AudioLab.html"
+    },
+    {
+      "image": "images/pic01.jpg",
+      "title": "iFix Mixer",
+      "text": "Four channels. Your mix, your moves.",
+      "url": "iFixYourMix_MIXER_DAW.html"
+    },
+    {
       "image": "images/pic01.jpg",
       "title": "iFix-Man",
       "text": "Take a break. Chase the sound.",
       "url": "ifix-man.html"
-    },
-    {
-      "image": "images/pic02.jpg",
-      "title": "The Story",
-      "text": "Align. Augment. Alchemize.",
-      "url": "#story"
     }
   ],
   "aboutHeading": "Entertainment alchemy",
