@@ -88,6 +88,11 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 .logo-burst svg{display:block;width:1em;height:1em}
 .logo-burst .wave svg{width:3em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .logo-burst .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem}
+/* Stacked header: breathing room under the icons before the headline. */
+@media screen and (max-width:760px){#header .header-socials{padding-bottom:1rem}#banner{padding-top:9.5rem!important}}
+/* Keep the infographic above anything from the banner that a browser may paint over its corner. */
+#story{position:relative;z-index:3;background:#0a0714}
+#story iframe{position:relative;background:#0a0714}
 </style>
 </head>
 	<body class="is-preload">
