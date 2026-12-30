@@ -28,6 +28,10 @@
       "url": "player.html"
     },
     {
+      "label": "Video",
+      "url": "#video"
+    },
+    {
       "label": "iFix-Man",
       "url": "ifix-man.html"
     },
@@ -79,6 +83,12 @@
       "url": "player.html"
     },
     {
+      "image": "images/pic03.jpg",
+      "title": "Video",
+      "text": "Press play and watch",
+      "url": "#video"
+    },
+    {
       "image": "images/pic01.jpg",
       "title": "iFix-Man",
       "text": "Take a break. Chase the sound.",
@@ -100,5 +110,14 @@
   "phone": "",
   "address": "",
   "social": [],
-  "copyright": "iFixYourMix"
+  "copyright": "iFixYourMix",
+  "panels": [
+    {
+      "anchor": "video",
+      "title": "Video",
+      "page": "",
+      "video": "https://youtu.be/KW4YRCtevhM?t=28",
+      "height": ""
+    }
+  ]
 }
