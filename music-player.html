@@ -55,6 +55,9 @@
       height: 100%;
       object-fit: cover;
     }
+    /* The record loop, cropped square around the centre pin (same as the Story page). */
+    .video-frame { position: relative; aspect-ratio: 1 / 1; max-width: 520px; margin: 0 auto; }
+    .video-frame video[src$="loop.mp4"], .video-frame video:not([src]) { position: absolute; width: 200%; max-width: none; height: auto; left: -94.27%; top: -4.9%; }
     .now-playing { margin: 25px 0 12px; }
     .eyebrow {
       color: var(--muted);
