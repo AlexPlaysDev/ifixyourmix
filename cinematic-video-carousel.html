@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinematic Video Carousel</title>
+<!-- For best YouTube embed compatibility, test via a local web server or publish on HTTPS (e.g. GitHub Pages), not only by opening this file directly. -->
+<style>
+  :root {
+    --vc-bg: #090a0d;
+    --vc-panel: #111319;
+    --vc-text: #f5f6f8;
+    --vc-muted: #9da3ae;
+    --vc-accent: #c8a96b;
+    --vc-radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  .video-carousel {
+    width: min(1120px, 100%);
+    margin: 32px auto;
+    padding: clamp(14px, 3vw, 28px);
+    color: var(--vc-text);
+    background: radial-gradient(ellipse at top, #1a1d25 0%, var(--vc-bg) 65%);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 22px;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow: hidden;
+  }
+  .vc-heading {
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 16px; margin-bottom: 18px;
+  }
+  .vc-eyebrow {
+    color: var(--vc-accent); text-transform: uppercase; letter-spacing: .18em;
+    font-size: 11px; font-weight: 700; margin: 0 0 7px;
+  }
+  .vc-title { margin: 0; font-size: clamp(22px, 3vw, 34px); line-height: 1.15; font-weight: 650; }
+  .vc-count { color: var(--vc-muted); font-size: 13px; white-space: nowrap; }
+  .vc-stage {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #000; border-radius: var(--vc-radius); overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,.4);
+  }
+  .vc-stage iframe, .vc-stage video {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+  }
+  .vc-stage video { object-fit: contain; background: #000; }
+  .vc-film-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    margin: 18px 2px 20px;
+  }
+  .vc-current-title { font-size: clamp(16px, 2.2vw, 21px); font-weight: 600; }
+  .vc-current-subtitle { color: var(--vc-muted); font-size: 13px; margin-top: 5px; }
+  .vc-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .vc-btn {
+    border: 1px solid rgba(255,255,255,.15); color: #fff;
+    background: rgba(255,255,255,.07); border-radius: 50%;
+    width: 42px; height: 42px; display: grid; place-items: center;
+    cursor: pointer; font-size: 20px; transition: background .2s, border-color .2s;
+  }
+  .vc-btn:hover, .vc-btn:focus-visible {
+    background: rgba(200,169,107,.2); border-color: var(--vc-accent); outline: none;
+  }
+  .vc-strip-wrap { position: relative; }
+  .vc-strip {
+    display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 12px;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    scrollbar-width: thin; scrollbar-color: #555 transparent;
+  }
+  .vc-item {
+    flex: 0 0 clamp(145px, 22%, 220px); scroll-snap-align: start;
+    text-align: left; border: 1px solid rgba(255,255,255,.12);
+    background: var(--vc-panel); border-radius: 12px; overflow: hidden;
+    padding: 0; color: var(--vc-text); cursor: pointer;
+    transition: transform .2s, border-color .2s, opacity .2s;
+  }
+  .vc-item:hover { transform: translateY(-3px); border-color: rgba(200,169,107,.65); }
+  .vc-item[aria-current="true"] { border-color: var(--vc-accent); box-shadow: 0 0 0 1px var(--vc-accent); }
+  .vc-thumb { position: relative; aspect-ratio: 16 / 9; background: #242630; overflow: hidden; }
+  .vc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .88; }
+  .vc-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.7);
+    border: 1px solid rgba(255,255,255,.6); display: grid; place-items: center;
+    color: white; font-size: 14px; padding-left: 2px;
+  }
+  .vc-item-title { padding: 10px 11px 12px; font-size: 12px; line-height: 1.4; font-weight: 550; }
+  .vc-local-thumb { display:grid; place-items:center; height:100%; color:var(--vc-accent); font-size:25px; }
+  .vc-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:10px; }
+  .vc-hint { color: var(--vc-muted); font-size: 12px; }
+  .vc-add {
+    background: transparent; color: var(--vc-accent); border: 1px solid rgba(200,169,107,.55);
+    border-radius: 20px; padding: 9px 14px; font-size: 12px; font-weight: 650; cursor: pointer;
+  }
+  .vc-add:hover { background: rgba(200,169,107,.12); }
+  .vc-file-input { display:none; }
+  @media (max-width: 600px) {
+    .video-carousel { margin: 12px auto; border-radius: 16px; padding: 14px; }
+    .vc-heading { align-items: start; }
+    .vc-count { padding-top: 4px; font-size: 11px; }
+    .vc-film-title { align-items: center; margin: 13px 1px 16px; }
+    .vc-btn { width: 38px; height: 38px; }
+    .vc-item { flex-basis: 43%; }
+    .vc-footer { align-items: flex-start; }
+    .vc-hint { max-width: 55%; line-height: 1.5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vc-strip { scroll-behavior: auto; }
+    .vc-item, .vc-btn { transition: none; }
+  }
+</style>
+</head>
+<body style="margin:0;background:#08090c;padding:16px;">
+<section class="video-carousel" id="videoCarousel" aria-label="Video gallery">
+  <header class="vc-heading">
+    <div>
+      <p class="vc-eyebrow">Selected films</p>
+      <h2 class="vc-title">Video Showcase</h2>
+    </div>
+    <span class="vc-count" id="vcCount">01 / 05</span>
+  </header>
+
+  <div class="vc-stage" id="vcStage">
+    <iframe id="vcPlayer"
+      src="https://www.youtube.com/embed/rX0Vu-eVEvc?rel=0&modestbranding=1"
+      title="Video Showcase player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+  </div>
+
+  <div class="vc-film-title">
+    <div>
+      <div class="vc-current-title" id="vcCurrentTitle">Film 01</div>
+      <div class="vc-current-subtitle">Choose a film below to watch</div>
+    </div>
+    <div class="vc-actions">
+      <button class="vc-btn" id="vcPrev" aria-label="Previous video" type="button">‹</button>
+      <button class="vc-btn" id="vcNext" aria-label="Next video" type="button">›</button>
+    </div>
+  </div>
+
+  <div class="vc-strip-wrap">
+    <div class="vc-strip" id="vcStrip" aria-label="Video thumbnails"></div>
+  </div>
+  <footer class="vc-footer">
+    <span class="vc-hint">Swipe or scroll through the films · Tap a thumbnail to play</span>
+    <label class="vc-add" for="vcFiles">＋ Add video files</label>
+    <input class="vc-file-input" id="vcFiles" type="file" accept="video/*" multiple>
+  </footer>
+</section>
+
+<script>
+(() => {
+  const videos = [
+    { title: "Film 01", type: "youtube", id: "rX0Vu-eVEvc" },
+    { title: "Film 02", type: "youtube", id: "KW4YRCtevhM" },
+    { title: "Film 03", type: "youtube", id: "1K2PzV3ekwU" },
+    { title: "Film 04", type: "youtube", id: "PUqfQVYNsUs", start: 30 },
+    { title: "Film 05", type: "youtube", id: "sxyb9Ru-kFs" }
+  ];
+
+  const stage = document.getElementById("vcStage");
+  const strip = document.getElementById("vcStrip");
+  const count = document.getElementById("vcCount");
+  const currentTitle = document.getElementById("vcCurrentTitle");
+  const fileInput = document.getElementById("vcFiles");
+  let current = 0;
+
+  function thumbnail(video) {
+    return video.type === "youtube"
+      ? `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
+      : null;
+  }
+
+  function selectVideo(index) {
+    if (!videos.length) return;
+    current = (index + videos.length) % videos.length;
+    const video = videos[current];
+
+    if (video.type === "youtube") {
+      const start = video.start ? `&start=${video.start}` : "";
+      stage.innerHTML = `<iframe id="vcPlayer" src="https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1${start}" title="${escapeHtml(video.title)}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    } else {
+      stage.innerHTML = "";
+      const localPlayer = document.createElement("video");
+      localPlayer.controls = true;
+      localPlayer.autoplay = true;
+      localPlayer.playsInline = true;
+      localPlayer.src = video.url;
+      stage.appendChild(localPlayer);
+      localPlayer.play().catch(() => {});
+    }
+
+    currentTitle.textContent = video.title;
+    count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(videos.length).padStart(2, "0")}`;
+    [...strip.children].forEach((item, i) => item.setAttribute("aria-current", i === current ? "true" : "false"));
+    strip.children[current]?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+  }
+
+  function renderThumbnails() {
+    strip.innerHTML = "";
+    videos.forEach((video, index) => {
+      const button = document.createElement("button");
+      button.className = "vc-item";
+      button.type = "button";
+      button.setAttribute("aria-label", `Play ${video.title}`);
+      button.setAttribute("aria-current", index === current ? "true" : "false");
+
+      const thumb = document.createElement("div");
+      thumb.className = "vc-thumb";
+      const imageUrl = thumbnail(video);
+      if (imageUrl) {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "";
+        img.loading = "lazy";
+        img.onerror = () => { thumb.innerHTML = '<div class="vc-local-thumb">▶</div>'; };
+        thumb.appendChild(img);
+      } else {
+        thumb.innerHTML = '<div class="vc-local-thumb">▶</div>';
+      }
+      const play = document.createElement("span");
+      play.className = "vc-play";
+      play.textContent = "▶";
+      thumb.appendChild(play);
+
+      const title = document.createElement("div");
+      title.className = "vc-item-title";
+      title.textContent = video.title;
+      button.append(thumb, title);
+      button.addEventListener("click", () => selectVideo(index));
+      strip.appendChild(button);
+    });
+    count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(videos.length).padStart(2, "0")}`;
+  }
+
+  document.getElementById("vcPrev").addEventListener("click", () => selectVideo(current - 1));
+  document.getElementById("vcNext").addEventListener("click", () => selectVideo(current + 1));
+
+  fileInput.addEventListener("change", event => {
+    const files = [...event.target.files];
+    files.forEach(file => {
+      const url = URL.createObjectURL(file);
+      videos.push({ title: file.name.replace(/\.[^.]+$/, ""), type: "local", url });
+    });
+    renderThumbnails();
+    if (files.length) selectVideo(videos.length - files.length);
+    fileInput.value = "";
+  });
+
+  renderThumbnails();
+})();
+</script>
+</body>
+</html>
