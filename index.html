@@ -6,9 +6,8 @@
 -->
 <html>
 	<head>
-		<link rel="icon" type="image/png" href="/ifixyourmix/static/favicon.png">
-    <meta charset="UTF-8">
 		<title>iFixYourMix</title>
+		<link rel="icon" type="image/png" href="static/favicon.png" />
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
@@ -22,9 +21,20 @@
 @keyframes logo-glow{50%{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 30px rgba(255,61,154,.95))}}
 @media screen and (min-width:737px){#banner:has(.banner-logo) .inner header.major{max-width:68%}}
 @media screen and (min-width:737px) and (max-width:1150px){#banner .banner-logo{right:0;height:46%;top:40%}}
-@media screen and (max-width:736px){#banner .banner-logo{right:-4%;top:42%;height:9rem;margin-top:0}
+@media screen and (max-width:736px){#banner .banner-logo{right:0;top:42%;height:9rem;margin-top:0}
   #banner:has(.banner-logo) .inner header.major{max-width:calc(100% - 4rem)}}
 @media (prefers-reduced-motion:reduce){#banner .banner-logo{animation:none}}
+#banner{overflow:hidden}
+</style>
+<style>
+.panel{scroll-margin-top:3.5em;border-top:1px solid rgba(212,212,255,.15)}
+.panel header{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding:2.5em 5% 1em}
+.panel header h2{margin:0}
+.panel iframe{display:block;width:100%;height:700px;border:0}
+.panel .video{max-width:60rem;margin:0 auto;padding:0 5% 3em}
+.panel .video iframe{height:auto;aspect-ratio:16/9}
+#story{scroll-margin-top:3.5em}
+#header .header-logo{height:2.4em;width:auto;vertical-align:middle;margin-left:.3em;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
 </style>
 </head>
 	<body class="is-preload">
@@ -34,7 +44,7 @@
 
 				<!-- Header -->
 					<header id="header" class="alt">
-						<a href="index.html" class="logo"><strong>iFixYourMix</strong> <span></span></a>
+						<a href="index.html" class="logo"><strong>iFixYourMix</strong> <img class="header-logo" src="images/iFYMNEWLOGO 2 2.png" alt="" /><span></span></a>
 						<nav>
 							<a href="#menu">Menu</a>
 						</nav>
@@ -49,6 +59,7 @@
 <li><a href="MixEye.html">MixEye</a></li>
 <li><a href="harmonic-proportion-engine.html">Harmonic Engine</a></li>
 <li><a href="player.html">Player</a></li>
+<li><a href="#video">Video</a></li>
 <li><a href="ifix-man.html">iFix-Man</a></li>
 <li><a href="#story">Story</a></li>
 </ul>
@@ -76,28 +87,7 @@
 				<!-- Main -->
 					<div id="main">
 <section id="story">
-<iframe id="story-frame" src="Infographic.html" title="iFixYourMix story" scrolling="no" style="display:block;width:100%;height:700px;border:0"></iframe>
-<script>
-(function () {
-  var frame = document.getElementById('story-frame');
-  var last = 0;
-  function fit() {
-    var doc = frame.contentDocument;
-    if (!doc || !doc.body) return;
-    var h = doc.body.scrollHeight;
-    if (h > 100 && h < 8000 && Math.abs(h - last) > 4) { last = h; frame.style.height = h + 'px'; }
-  }
-  var tries = 0, timer = setInterval(function () { fit(); if (++tries > 20) clearInterval(timer); }, 500);
-  function watch() {
-    fit();
-    var w = frame.contentWindow;
-    if (w && w.ResizeObserver) new w.ResizeObserver(fit).observe(frame.contentDocument.body);
-  }
-  frame.addEventListener('load', watch);
-  if (frame.contentDocument && frame.contentDocument.readyState === 'complete' && frame.contentDocument.body.childElementCount) watch();
-  window.addEventListener('resize', fit);
-})();
-</script>
+<iframe id="story-frame" data-fit src="Infographic.html" title="iFixYourMix story" scrolling="no" style="display:block;width:100%;height:700px;border:0"></iframe>
 </section>
 
 
@@ -139,6 +129,13 @@
 </header>
 </article>
 <article>
+<span class="image"><img src="images/pic03.jpg" alt="" /></span>
+<header class="major">
+<h3><a href="#video" class="link">Video</a></h3>
+<p>Press play and watch</p>
+</header>
+</article>
+<article>
 <span class="image"><img src="images/pic01.jpg" alt="" /></span>
 <header class="major">
 <h3><a href="ifix-man.html" class="link">iFix-Man</a></h3>
@@ -154,6 +151,15 @@
 </article>
 
 							</section>
+
+
+<!-- Tools, video and game, all on this page -->
+<section id="video" class="panel">
+<header><h2>Video</h2><a href="#one" class="panel-back">All tools &uarr;</a></header>
+
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/KW4YRCtevhM?start=28" title="Video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+</section>
+
 
 						<!-- Two -->
 							<section id="two">
@@ -232,5 +238,38 @@
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
 
-	</body>
+	<script>
+// Boxes that point to a spot on this page scroll there (the template would otherwise fade the page out).
+document.querySelectorAll('.tiles').forEach(function (tiles) {
+  tiles.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    var target = link && document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
+    event.preventDefault();
+    event.stopPropagation();
+    target.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  }, true);
+});
+// Make each embedded page as tall as its content, so there is one scrollbar for the whole site.
+document.querySelectorAll('iframe[data-fit]').forEach(function (frame) {
+  var last = 0;
+  function fit() {
+    var doc = frame.contentDocument;
+    if (!doc || !doc.body) return;
+    var h = doc.body.scrollHeight;
+    if (h > 100 && h < 8000 && Math.abs(h - last) > 4) { last = h; frame.style.height = h + 'px'; }
+  }
+  function watch() {
+    var w = frame.contentWindow, body = frame.contentDocument && frame.contentDocument.body;
+    if (!body || !body.childElementCount) return;
+    fit();
+    if (w.ResizeObserver) new w.ResizeObserver(fit).observe(body);
+  }
+  frame.addEventListener('load', watch);
+  if (frame.contentDocument && frame.contentDocument.readyState === 'complete') watch();
+  window.addEventListener('resize', fit);
+});
+</script>
+</body>
 </html>
