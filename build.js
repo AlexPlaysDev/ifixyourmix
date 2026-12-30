@@ -34,6 +34,9 @@ const youtube = (link) => {
 data.panels = (data.panels || [])
   .map((p) => ({ ...p, page: p.page && fs.existsSync(p.page) ? p.page : '', embed: youtube(p.video) }))
   .filter((p) => p.page || p.embed);
+// A fresh address on every deploy, so browsers never reuse an old saved copy of an embedded page.
+const stamp = Date.now();
+data.panels.forEach((p) => { if (p.page) p.page = `${p.page}?v=${stamp}`; });
 // A picture chosen for the light part of the header logo shows as a small icon.
 if (/\.(png|jpe?g|svg|webp)$/i.test(data.logoLight || '')) {
   data.logoIcon = data.logoLight;
