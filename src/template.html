@@ -71,7 +71,13 @@ body .socials svg{width:1.15rem;height:1.15rem}
 #header .header-socials{margin-left:auto;margin-right:1em}
 #menu .menu-socials{display:none;justify-content:center;flex-wrap:wrap;margin-top:1.5em}
 body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
-@media screen and (max-width:980px){#header .header-socials{display:none}#header nav{margin-left:auto}#menu .menu-socials{display:flex}}
+/* Narrow windows and phones: the icons get their own row in the top bar. */
+@media screen and (max-width:760px){
+#header{flex-wrap:wrap;height:auto}
+#header .logo,#header nav{height:3.25rem;line-height:3.25rem}
+#header nav{margin-left:auto}
+#header .header-socials{order:3;width:100%;justify-content:center;margin:0;padding-bottom:.25rem;line-height:1}
+}
 #banner .inner{position:relative;z-index:3}
 .logo-burst{position:absolute;z-index:2;filter:drop-shadow(0 0 6px rgba(61,224,255,.55));width:0;height:0;pointer-events:none}
 .logo-burst>span{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;line-height:1;font-weight:700;will-change:transform,opacity}
