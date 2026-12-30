@@ -17,8 +17,8 @@ body{display:flex;flex-direction:column;height:100vh;height:100dvh}
 header{flex:none;display:flex;justify-content:space-between;align-items:center;height:3.25rem;padding-left:1.25em;background:#242943;border-bottom:1px solid rgba(212,212,255,.15)}
 a{color:inherit;text-decoration:none}
 .logo{display:flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
-.logo strong{background:#fff;color:#242943;padding:0 .125em 0 .375em;line-height:1.65}
-.logo img{height:2.4em;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+.logo strong{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.01em;text-transform:none;line-height:1;padding:0;background:linear-gradient(90deg,#3de0ff,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-icon{height:2.5em;width:.95em;object-fit:cover;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(61,224,255,.55))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:uppercase}
 .open{height:100%;padding:0 1.25em;font-size:.8rem;font-weight:600;letter-spacing:.25em}
 .open::after{content:"";display:inline-block;width:24px;height:14px;margin-left:.6em;vertical-align:-1px;background:linear-gradient(#fff 0 0) top/100% 2px no-repeat,linear-gradient(#fff 0 0) center/100% 2px no-repeat,linear-gradient(#fff 0 0) bottom/100% 2px no-repeat}
@@ -41,7 +41,7 @@ body.open-menu header,body.open-menu #app{filter:blur(.5em)}
 </head>
 <body>
 <header>
-<a class="logo" href="index.html"><strong>{{logoBold}}</strong>{{?logoIcon}}<img src="{{logoIcon}}" alt="">{{/?logoIcon}}<span>{{logoLight}}</span></a>
+<a class="logo" href="index.html">{{?logoIcon}}<img class="logo-icon" src="{{logoIcon}}" alt="">{{/?logoIcon}}<strong>{{logoBold}}</strong><span>{{logoLight}}</span></a>
 <button type="button" class="open" aria-controls="menu" aria-label="Menu">Menu</button>
 </header>
 <nav id="menu" aria-label="Menu">
