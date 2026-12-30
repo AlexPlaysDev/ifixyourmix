@@ -109,7 +109,32 @@
   "email": "info@iFixYourMix.com",
   "phone": "",
   "address": "",
-  "social": [],
+  "social": [
+    {
+      "icon": "imdb",
+      "url": "https://www.imdb.com/name/nm2461275/"
+    },
+    {
+      "icon": "instagram",
+      "url": "https://www.instagram.com/ifixyourmix/"
+    },
+    {
+      "icon": "x-twitter",
+      "url": "https://x.com/ifixyourmix"
+    },
+    {
+      "icon": "youtube",
+      "url": "https://www.youtube.com/channel/UCgCdhrv4jBiN3KjvhKx2gZg"
+    },
+    {
+      "icon": "spotify",
+      "url": "https://open.spotify.com/user/317bbeebfesid5qxcht2kdnxq7aa"
+    },
+    {
+      "icon": "linkedin-in",
+      "url": "https://www.linkedin.com/in/alexander-adhami/"
+    }
+  ],
   "copyright": "iFixYourMix",
   "panels": [
     {
