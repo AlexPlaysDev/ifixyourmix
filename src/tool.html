@@ -6,40 +6,70 @@
 <title>{{toolName}} | {{pageTitle}}</title>
 <link rel="icon" type="image/png" href="static/favicon.png">
 <style>
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,600");
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#242943;font-family:"Source Sans Pro",Helvetica,Arial,sans-serif}
+html{font-size:16pt}
+@media screen and (max-width:1680px){html{font-size:14pt}}
+@media screen and (max-width:1280px){html{font-size:13pt}}
+@media screen and (max-width:360px){html{font-size:12pt}}
+html,body{margin:0;height:100%;overflow:hidden;background:#242943;color:#fff;font-family:"Source Sans Pro",Helvetica,sans-serif}
 body{display:flex;flex-direction:column;height:100vh;height:100dvh}
-header{flex:none;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 16px;background:#242943;border-bottom:1px solid rgba(212,212,255,.15)}
-header a,summary{color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.25em;font-size:13px;font-weight:700}
-.logo{background:#fff;color:#242943;padding:4px 4px 4px 8px}
-summary{cursor:pointer;list-style:none;padding:12px 0}
-summary::-webkit-details-marker{display:none}
-nav{position:absolute;z-index:2;right:0;top:48px;width:min(18rem,100%);max-height:calc(100% - 48px);overflow:auto;background:#6fc3df;padding:8px 0;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-nav a{display:block;padding:12px 24px}
-nav a:hover,nav a:focus-visible,nav a[aria-current="page"]{background:rgba(36,41,67,.35)}
-iframe{flex:1;min-height:0;width:100%;border:0}
+header{flex:none;display:flex;justify-content:space-between;align-items:center;height:3.25rem;padding-left:1.25em;background:#242943;border-bottom:1px solid rgba(212,212,255,.15)}
+a{color:inherit;text-decoration:none}
+.logo{display:flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
+.logo strong{background:#fff;color:#242943;padding:0 .125em 0 .375em;line-height:1.65}
+.logo img{height:2.4em;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:uppercase}
+.open{height:100%;padding:0 1.25em;font-size:.8rem;font-weight:600;letter-spacing:.25em}
+.open::after{content:"";display:inline-block;width:24px;height:14px;margin-left:.6em;vertical-align:-1px;background:linear-gradient(#fff 0 0) top/100% 2px no-repeat,linear-gradient(#fff 0 0) center/100% 2px no-repeat,linear-gradient(#fff 0 0) bottom/100% 2px no-repeat}
+iframe{flex:1;min-height:0;width:100%;border:0;transition:filter .35s ease}
+/* Same full-screen menu as the home page */
+#menu{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:3em 2em;background:rgba(36,41,67,.9);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+#menu .inner{width:18em;max-width:100%;max-height:100%;overflow:auto;text-align:center;transform:rotateX(20deg);transition:transform .35s ease-out}
+body.open-menu #menu{opacity:1;visibility:visible}
+body.open-menu #menu .inner{transform:none}
+body.open-menu header,body.open-menu #app{filter:blur(.5em)}
+#menu ul{list-style:none;margin:0 0 1em;padding:0}
+#menu .links a{display:block;border-top:1px solid rgba(212,212,255,.1);font-size:.8em;font-weight:600;letter-spacing:.25em;line-height:4em;text-transform:uppercase}
+#menu .links li:first-child a{border-top:0}
+#menu a:hover{color:#9bf1ff}
+#menu .actions a{display:block;margin-top:.5em;box-shadow:inset 0 0 0 2px #fff;font-size:.8em;font-weight:600;letter-spacing:.25em;line-height:3.5em;text-transform:uppercase}
+#menu .close{position:absolute;top:0;right:0;width:4em;height:4em;font-size:1rem;background:linear-gradient(45deg,transparent calc(50% - 1px),#9bf1ff 0 calc(50% + 1px),transparent 0) center/20px 20px no-repeat,linear-gradient(-45deg,transparent calc(50% - 1px),#9bf1ff 0 calc(50% + 1px),transparent 0) center/20px 20px no-repeat}
+@media screen and (max-width:736px){.open{font-size:0}.open::after{margin:0}}
+@media screen and (max-width:480px){html{font-size:12pt}}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="index.html">{{logoBold}}</a>
-<details id="menu"><summary>Menu &#9776;</summary>
-<nav>
-{{#links}}<a href="{{href}}" aria-current="{{current}}">{{label}}</a>
-{{/links}}</nav>
-</details>
+<a class="logo" href="index.html"><strong>{{logoBold}}</strong>{{?logoIcon}}<img src="{{logoIcon}}" alt="">{{/?logoIcon}}<span>{{logoLight}}</span></a>
+<button type="button" class="open" aria-controls="menu" aria-label="Menu">Menu</button>
 </header>
+<nav id="menu" aria-label="Menu">
+<div class="inner">
+<ul class="links">
+{{#menu}}<li><a href="{{url}}">{{label}}</a></li>
+{{/menu}}</ul>
+<ul class="actions">
+{{#menuButtons}}<li><a href="{{url}}">{{label}}</a></li>
+{{/menuButtons}}</ul>
+</div>
+<button type="button" class="close" aria-label="Close"></button>
+</nav>
 <iframe id="app" title="{{toolName}}" allow="autoplay; microphone; clipboard-write; fullscreen" allowfullscreen></iframe>
 <script>
 (function () {
   var app = document.getElementById('app'), menu = document.getElementById('menu');
-  app.addEventListener('load', function () {
-    app.focus();
-    // A tap on the tool closes the menu.
-    try { app.contentDocument.addEventListener('pointerdown', function () { menu.open = false; }); } catch (e) {}
+  function show(open) { document.body.classList.toggle('open-menu', open); }
+  // Links to a spot on the home page need the home page's address.
+  menu.querySelectorAll('a').forEach(function (a) {
+    var href = a.getAttribute('href');
+    if (href.charAt(0) === '#') a.setAttribute('href', 'index.html' + href);
   });
+  document.querySelector('.open').addEventListener('click', function () { show(true); });
+  menu.addEventListener('click', function (e) { if (!e.target.closest('ul') || e.target.closest('a')) show(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(false); });
+  app.addEventListener('load', function () { app.focus(); });
   app.src = '{{app}}' + location.search + location.hash;
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.open = false; });
 })();
 </script>
 </body>
