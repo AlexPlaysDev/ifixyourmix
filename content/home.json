@@ -139,14 +139,14 @@
   "panels": [
     {
       "anchor": "video",
-      "title": "Video",
+      "title": "Immersive Experience",
       "page": "",
       "video": "https://youtu.be/KW4YRCtevhM?t=28",
       "height": ""
     },
     {
       "anchor": "visualizer",
-      "title": "Visual Player",
+      "title": "Music Reinvention",
       "page": "player.html",
       "video": "",
       "height": ""
