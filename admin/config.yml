@@ -17,6 +17,18 @@ collections:
     - name: pageTitle
       label: Browser tab title
       widget: string
+    - name: siteUrl
+      label: "Website address (for sharing)"
+      widget: string
+    - name: shareTitle
+      label: "Share title"
+      widget: string
+    - name: shareDescription
+      label: "Share description"
+      widget: text
+    - name: shareImage
+      label: "Share picture"
+      widget: image
     - name: logoBold
       label: Logo (bold part)
       widget: string
