@@ -72,6 +72,29 @@ collections:
       - name: url
         label: Link
         widget: string
+    - name: panels
+      label: Boxes on the home page
+      widget: list
+      required: false
+      fields:
+      - name: anchor
+        label: "Link name (used as #name)"
+        widget: string
+      - name: title
+        label: "Heading"
+        widget: string
+      - name: page
+        label: "Page file name"
+        widget: string
+        required: false
+      - name: video
+        label: "YouTube link"
+        widget: string
+        required: false
+      - name: height
+        label: "Fixed height (blank = fit to page)"
+        widget: string
+        required: false
     - name: aboutHeading
       label: About heading
       widget: string
