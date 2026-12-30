@@ -18,6 +18,7 @@ header{flex:none;display:flex;justify-content:space-between;align-items:center;h
 a{color:inherit;text-decoration:none}
 .logo{display:flex;align-items:center;gap:.5em;font-size:.8rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase}
 .logo strong{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.01em;text-transform:none;line-height:1;padding:0;background:linear-gradient(90deg,#3de0ff,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo .logo-tag{color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .logo-icon{height:2.5em;width:.95em;object-fit:cover;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(61,224,255,.55))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:uppercase}
 .open{height:100%;padding:0 1.25em;font-size:.8rem;font-weight:600;letter-spacing:.25em}
@@ -37,11 +38,14 @@ body.open-menu header,body.open-menu #app{filter:blur(.5em)}
 #menu .close{position:absolute;top:0;right:0;width:4em;height:4em;font-size:1rem;background:linear-gradient(45deg,transparent calc(50% - 1px),#9bf1ff 0 calc(50% + 1px),transparent 0) center/20px 20px no-repeat,linear-gradient(-45deg,transparent calc(50% - 1px),#9bf1ff 0 calc(50% + 1px),transparent 0) center/20px 20px no-repeat}
 @media screen and (max-width:736px){.open{font-size:0}.open::after{margin:0}}
 @media screen and (max-width:480px){html{font-size:12pt}}
+.logo{align-items:center}
+.logo .logo-words{display:flex;align-items:baseline;gap:.45em;font-weight:400;line-height:1}
+.logo .logo-icon{align-self:center;margin-right:.45em}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="index.html">{{?logoIcon}}<img class="logo-icon" src="{{logoIcon}}" alt="">{{/?logoIcon}}<strong>{{logoBold}}</strong><span>{{logoLight}}</span></a>
+<a class="logo" href="index.html">{{?logoIcon}}<img class="logo-icon" src="{{logoIcon}}" alt="">{{/?logoIcon}}<b class="logo-words"><strong>{{logoBold}}</strong><span class="logo-tag">CREATIVE</span></b><span>{{logoLight}}</span></a>
 <button type="button" class="open" aria-controls="menu" aria-label="Menu">Menu</button>
 </header>
 <nav id="menu" aria-label="Menu">

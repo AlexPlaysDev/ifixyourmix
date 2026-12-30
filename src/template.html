@@ -35,8 +35,14 @@
 .panel .video iframe{height:auto;aspect-ratio:16/9}
 #story{scroll-margin-top:3.5em}
 #header .logo{display:flex;align-items:center;gap:.5em}
+#header .logo .logo-tag{display:inline-block;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
 #header .logo-icon{height:2.5em;width:.95em;object-fit:cover;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(61,224,255,.55))}
 #header .logo strong,#header .logo:hover strong,#header.alt .logo strong{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.01em;text-transform:none;line-height:1;padding:0;background:linear-gradient(90deg,#3de0ff,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media screen and (max-width:360px){#header .logo{gap:.35em}#header .logo .logo-tag{font-size:.85rem;letter-spacing:.06em}#header .logo strong{font-size:1.15rem!important}}
+#header .logo{align-items:center}
+#header .logo .logo-words strong,#header .logo .logo-words .logo-tag{margin:0;padding:0}
+#header .logo .logo-words{display:flex;align-items:baseline;gap:.45em;font-weight:400;line-height:1}
+#header .logo .logo-icon{align-self:center;margin-right:.45em}
 </style>
 </head>
 	<body class="is-preload">
@@ -46,7 +52,7 @@
 
 				<!-- Header -->
 					<header id="header" class="alt">
-						<a href="index.html" class="logo">{{?logoIcon}}<img class="logo-icon" src="{{logoIcon}}" alt="" />{{/?logoIcon}}<strong>{{logoBold}}</strong> <span>{{logoLight}}</span></a>
+						<a href="index.html" class="logo">{{?logoIcon}}<img class="logo-icon" src="{{logoIcon}}" alt="" />{{/?logoIcon}}<b class="logo-words"><strong>{{logoBold}}</strong><span class="logo-tag">CREATIVE</span></b> <span>{{logoLight}}</span></a>
 						<nav>
 							<a href="#menu">Menu</a>
 						</nav>
