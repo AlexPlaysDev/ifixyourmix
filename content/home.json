@@ -24,12 +24,12 @@
       "url": "harmonic-proportion-engine.html"
     },
     {
-      "label": "Player",
-      "url": "player.html"
+      "label": "Music",
+      "url": "music-player.html"
     },
     {
-      "label": "Video",
-      "url": "#video"
+      "label": "Film",
+      "url": "cinematic-video-carousel.html"
     },
     {
       "label": "iFix-Man",
@@ -78,15 +78,15 @@
     },
     {
       "image": "images/pic06.jpg",
-      "title": "Visual Player",
+      "title": "Music",
       "text": "Watch the music move",
-      "url": "player.html"
+      "url": "music-player.html"
     },
     {
       "image": "images/pic03.jpg",
-      "title": "Video",
+      "title": "Film",
       "text": "Press play and watch",
-      "url": "#video"
+      "url": "cinematic-video-carousel.html"
     },
     {
       "image": "images/pic01.jpg",
@@ -142,6 +142,13 @@
       "title": "Video",
       "page": "",
       "video": "https://youtu.be/KW4YRCtevhM?t=28",
+      "height": ""
+    },
+    {
+      "anchor": "visualizer",
+      "title": "Visual Player",
+      "page": "player.html",
+      "video": "",
       "height": ""
     }
   ]
