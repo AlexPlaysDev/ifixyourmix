@@ -17,7 +17,7 @@ const fill = (tpl, obj) =>
 
 fs.rmSync('_site', { recursive: true, force: true });
 fs.mkdirSync('_site');
-for (const dir of ['assets', 'images', 'admin', 'audio', 'video', 'static', 'mixer', 'visualizer']) {
+for (const dir of ['assets', 'images', 'admin', 'audio', 'video', 'static', 'mixer', 'visualizer', 'storyimages']) {
   if (fs.existsSync(dir)) fs.cpSync(dir, `_site/${dir}`, { recursive: true });
 }
 for (const file of fs.readdirSync('.')) {
