@@ -50,6 +50,10 @@ if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/
 .panel{scroll-margin-top:3.5em;border-top:1px solid rgba(212,212,255,.15)}
 .panel header{display:flex;justify-content:center;align-items:baseline;gap:1em;padding:2.5em 5% 1em;text-align:center}
 .panel header h2{margin:0}
+/* Same size, weight and colour as the iFixYourMix name in the infographic */
+.panel header h2{display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(36px,6.6vw,70px);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-transform:none;text-wrap:balance;background:linear-gradient(90deg,#3de0ff,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Phones: smaller, so each title fits on one line */
+@media screen and (max-width:760px){.panel header h2{font-size:clamp(24px,7.2vw,30px)}}
 .panel iframe{display:block;width:100%;height:700px;border:0}
 /* Same width and rounded frame as the audio player below it */
 .panel .video{max-width:1120px;margin:0 auto;padding:0 0 3em}
