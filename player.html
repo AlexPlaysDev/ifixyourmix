@@ -53,6 +53,11 @@
   .track-state{font-size:9px;letter-spacing:.12em;color:#aebbd1}
   .track h2{font-size:clamp(15px,2vw,19px);margin:0 0 7px;font-weight:750}
   .track p{font-size:12px;line-height:1.55;color:var(--muted);margin:0}
+  /* desktop: fill the whole width, with a taller visualizer to match */
+  @media(min-width:981px){
+    .player{max-width:none;border-width:1px 0;border-radius:0;box-shadow:none}
+    .visual-wrap{height:clamp(340px,30vw,620px)}
+  }
   @media(max-width:620px){
     .player{padding:12px;border-radius:18px}
     .tracks{grid-template-columns:1fr;gap:9px;margin:11px 0 0}
