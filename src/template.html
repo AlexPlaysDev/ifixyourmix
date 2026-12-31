@@ -169,7 +169,7 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 
 <!-- Tools, video and game, all on this page -->
 {{#panels}}<section id="{{anchor}}" class="panel">
-<header><h2>{{title}}</h2><a href="#one" class="panel-back">All tools &uarr;</a></header>
+<header><h2>{{title}}</h2></header>
 {{?page}}{{?height}}<iframe src="{{page}}" title="{{title}}" loading="lazy" allow="autoplay; microphone; clipboard-write; fullscreen" allowfullscreen style="height:{{height}}"></iframe>{{/?height}}{{^height}}<iframe data-fit src="{{page}}" title="{{title}}" loading="lazy" scrolling="no" allow="autoplay; microphone; clipboard-write; fullscreen" allowfullscreen></iframe>{{/^height}}{{/?page}}
 {{?embed}}<div class="video"><iframe src="{{embed}}" title="{{title}}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>{{/?embed}}
 </section>
