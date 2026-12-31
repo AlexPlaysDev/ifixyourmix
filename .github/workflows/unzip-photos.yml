@@ -1,0 +1,22 @@
+name: Unzip blog photos
+on:
+  push:
+    paths: ['blog-photos-smaller*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          zip=$(ls blog-photos-smaller*.zip | head -n 1)
+          unzip -o "$zip" 'blog/*' -d images
+          rm blog-photos-smaller*.zip
+          git config user.name "photo-unzipper"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Replace blog photos with smaller copies"
+          git push
