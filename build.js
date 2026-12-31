@@ -58,6 +58,21 @@ const siteUrl = String(data.siteUrl || '').replace(/\/+$/, '');
 data.shareImageUrl = /^https?:/.test(data.shareImage || '') ? data.shareImage : `${siteUrl}/${encodeURI(clean(data.shareImage).replace(/^\//, ''))}`;
 data.pageUrl = `${siteUrl}/`;
 
+// Blog posts: one text file each in content/blog.
+const yaml = require('./scripts/vendor/js-yaml.min.js');
+const { marked } = require('./scripts/vendor/marked.min.js');
+const posts = (fs.existsSync('content/blog') ? fs.readdirSync('content/blog') : [])
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => {
+    const [, front, body] = fs.readFileSync(`content/blog/${f}`, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/) || [null, '', ''];
+    const meta = yaml.load(front) || {};
+    const date = meta.date instanceof Date ? meta.date.toISOString().slice(0, 10) : String(meta.date || '').slice(0, 10);
+    return { ...meta, date, body, slug: f.replace(/\.md$/, '') };
+  })
+  .filter((p) => p.title)
+  .sort((a, b) => b.date.localeCompare(a.date));
+if (posts.length && !(data.menu || []).some((l) => l.url === 'blog.html')) data.menu = [...(data.menu || []), { label: 'Blog', url: 'blog.html' }];
+
 // Search engines: each page gets its own description and main heading.
 const SEO = {
   'story.html': ['Alexander Adhami, Creative Director', 'The story of Alexander Adhami, creative director of iFixYourMix: music, live entertainment and collaborations including Cirque du Soleil.'],
@@ -121,6 +136,64 @@ for (const file of tools) {
   }));
 }
 
+if (posts.length) {
+  // Blog pages use the same header and menu as the tool pages, with the text directly on the page.
+  const css = `<style>
+html,body{height:auto;overflow:auto}body{display:block;min-height:100vh}header{position:sticky;top:0;z-index:5}
+main{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 4rem;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans",sans-serif;font-size:1.05rem;line-height:1.7;overflow-wrap:break-word}
+main h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5rem}main h2,main h3{line-height:1.3;margin:2em 0 .5em}
+main a{color:#9bf1ff;text-decoration:underline}main img{display:block;max-width:100%;height:auto;margin:1.25rem auto;border-radius:8px}
+main iframe{display:block;flex:none;width:100%;aspect-ratio:16/9;height:auto;margin:1.25rem 0}main table{display:block;overflow:auto}main pre{overflow:auto}
+main blockquote{margin:1.5em 0;padding-left:1em;border-left:3px solid #ff3d9a}
+.date{color:#a9b0d6;font-size:.85rem;margin:0 0 1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1.25rem;list-style:none;padding:0}
+.cards a{display:block;height:100%;text-decoration:none;color:#fff;background:#2e3450;border-radius:10px;overflow:hidden}
+.cards img{width:100%;aspect-ratio:16/10;object-fit:cover;margin:0;border-radius:0}
+.cards div{padding:.9rem 1rem 1.1rem}.cards h2{font-size:1.05rem;margin:0 0 .4rem;line-height:1.35}.cards .date{margin:0}
+main.wide{max-width:70rem}
+</style>
+</head>`;
+  const layout = shell
+    .replace('</head>', () => css)
+    .replace(/<h1 class="sr-only">[\s\S]*?<\/iframe>/, '<main class="{{mainClass}}">{{&content}}</main>')
+    .replace(/  app\.addEventListener\('load'[^\n]*\n  app\.src[^\n]*\n/, '')
+    .replace("var app = document.getElementById('app'), menu", 'var menu');
+  const nav = (data.menu || []).concat(data.menuButtons || []).map((l) => ({ label: l.label, href: home(l.url), current: l.url === 'blog.html' ? 'page' : 'false' }));
+  const day = (d) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '');
+  const local = (v) => String(v || '').replace(/^\/images\//, 'images/');
+  const render = (md) => marked
+    .parse(md.replace(/^[ \t]*<?(https?:\/\/(?:youtu\.be\/|(?:www\.)?youtube\.com\/watch\?v=)[^\s>]+)>?[ \t]*$/gm, (line, url) => (youtube(url) ? `<iframe src="${youtube(url)}" title="Video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>` : line)))
+    .replace(/(src|href)="\/(?!\/)/g, '$1="');
+  const write = (file, path, fields, image) => {
+    const pageUrl = `${siteUrl}/${path}`;
+    pages.push(pageUrl);
+    let page = layout;
+    if (image) page = page.replace(/\{\{shareImageUrl\}\}/g, () => esc(`${siteUrl}/${encodeURI(image)}`));
+    if (fields.social_title) page = page.replace(/\{\{shareTitle\}\}(?=">\n<meta (property="og:desc|name="twitter:desc))/g, () => esc(fields.social_title));
+    page = page.replace(/\{\{shareDescription\}\}/g, '{{metaDescription}}');
+    let out = fill(page, { ...data, ...fields, pageUrl, links: nav });
+    // Pages inside blog/ find the pictures and menu links one folder up.
+    if (file.includes('/')) out = out.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">');
+    fs.writeFileSync(`_site/${file}`, out);
+  };
+  fs.mkdirSync('_site/blog');
+  write('blog.html', 'blog', {
+    toolName: 'Blog',
+    metaDescription: 'Articles from iFixYourMix on music, AI mixing, live sound, creativity and entertainment.',
+    mainClass: 'wide',
+    content: `<h1>Blog</h1><ul class="cards">${posts.map((p) => `<li><a href="blog/${p.slug}.html">${p.cover ? `<img src="${esc(local(p.cover))}" alt="" loading="lazy">` : ''}<div><h2>${esc(p.title)}</h2><p class="date">${day(p.date)}</p></div></a></li>`).join('\n')}</ul>`,
+  });
+  for (const p of posts) {
+    write(`blog/${p.slug}.html`, `blog/${p.slug}`, {
+      toolName: p.title,
+      social_title: p.title,
+      metaDescription: p.description || data.shareDescription,
+      mainClass: 'post',
+      content: `<article><h1>${esc(p.title)}</h1><p class="date">${day(p.date)}</p>${render(p.body)}</article><p><a href="blog.html">← All posts</a></p>`,
+    }, p.cover ? local(p.cover) : '');
+  }
+}
+
 fs.writeFileSync('_site/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync('_site/robots.txt', `User-agent: *\nDisallow: /admin/\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 // Old Wix addresses forward to the new pages (read by Cloudflare).
@@ -131,7 +204,10 @@ fs.writeFileSync('_site/_redirects', [
   '/mixeye /MixEye 301',
   '/audiolab /AudioLab 301',
   '/genscape /harmonic-proportion-engine 301',
-  '/blog / 302',
+  // Old Wix post addresses lead to the same post here.
+  ...(posts.length
+    ? [...posts.filter((p) => p.wixSlug && p.wixSlug !== p.slug).map((p) => `/post/${encodeURIComponent(p.wixSlug)} /blog/${p.slug} 301`), '/post/:slug /blog/:slug 301']
+    : ['/blog / 302']),
 ].join('\n') + '\n');
 
 // On GitHub, point the editor at this repository automatically.
