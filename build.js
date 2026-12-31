@@ -20,8 +20,10 @@ fs.mkdirSync('_site');
 for (const dir of ['assets', 'images', 'admin', 'audio', 'video', 'static', 'mixer', 'visualizer', 'storyimages']) {
   if (fs.existsSync(dir)) fs.cpSync(dir, `_site/${dir}`, { recursive: true });
 }
+// Demo pages that came with the template are not published.
+const unpublished = new Set(['build.js', 'elements.html', 'generic.html', 'landing.html']);
 for (const file of fs.readdirSync('.')) {
-  if (file !== 'build.js' && /\.(html|js|css|png|jpe?g|svg|mp3|wav|m4a|mp4)$/i.test(file)) fs.copyFileSync(file, `_site/${file}`);
+  if (!unpublished.has(file) && /\.(html|js|css|png|jpe?g|svg|mp3|wav|m4a|mp4)$/i.test(file)) fs.copyFileSync(file, `_site/${file}`);
 }
 // Show the embedded page only once its file has been uploaded.
 if (data.homeEmbed && !fs.existsSync(data.homeEmbed)) data.homeEmbed = '';
@@ -55,6 +57,34 @@ data.social = (data.social || [])
 const siteUrl = String(data.siteUrl || '').replace(/\/+$/, '');
 data.shareImageUrl = /^https?:/.test(data.shareImage || '') ? data.shareImage : `${siteUrl}/${encodeURI(clean(data.shareImage).replace(/^\//, ''))}`;
 data.pageUrl = `${siteUrl}/`;
+
+// Search engines: each page gets its own description and main heading.
+const SEO = {
+  'story.html': ['Alexander Adhami, Creative Director', 'The story of Alexander Adhami, creative director of iFixYourMix: music, live entertainment and collaborations including Cirque du Soleil.'],
+  'music-player.html': ['Music by Alexander Adhami', 'Listen to music by Alexander Adhami: Spotify releases and production music libraries from Universal and Warner Chappell.'],
+  'cinematic-video-carousel.html': ['Films from iFixYourMix', 'Watch selected films and video work from iFixYourMix.'],
+  'harmonic-proportion-engine.html': ['Harmonic Proportion Engine', 'A browser instrument where tuning, rhythm and geometry are one system, turning pitch ratios into sound and light.'],
+  'MixEye.html': ['MixEye AI mixing assistant', 'Ask MixEye about mixing, EQ, compression and levels. A free AI mixing assistant from iFixYourMix, in English and Japanese.'],
+  'AudioLab.html': ['AudioLAB online audio tools', 'Free online audio tools from iFixYourMix: mastering studio, mix analysis, stem splitter, MP3 compressor, theater tools and an EQ plug-in.'],
+  'iFixYourMix_MIXER_DAW.html': ['iFixYourMix online mixer', 'A four channel mixer in your browser. Load drums, bass, guitar and vocals, then shape EQ and levels.'],
+  'ifix-man.html': ['iFix-Man audio game', 'Play iFix-Man, a free maze game from iFixYourMix. Eat every dot and dodge the noise.'],
+};
+data.metaDescription = data.shareDescription;
+// Tells search engines who the business is and which social accounts belong to it.
+data.jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: data.shareTitle,
+  alternateName: data.logoBold,
+  url: data.pageUrl,
+  logo: `${siteUrl}/static/favicon.png`,
+  image: data.shareImageUrl,
+  email: data.email,
+  description: data.shareDescription,
+  founder: { '@type': 'Person', name: 'Alexander Adhami', jobTitle: 'Creative Director' },
+  knowsAbout: ['Music production', 'Branding', 'Live entertainment', 'Content strategy', 'Creativity workshops'],
+  sameAs: (data.social || []).map((s) => s.url),
+}).replace(/</g, '\\u003c');
 fs.writeFileSync('_site/index.html', fill(fs.readFileSync('src/template.html', 'utf8'), data));
 
 // Give every tool page the site menu. Your file is copied to name-app.html untouched,
@@ -62,20 +92,47 @@ fs.writeFileSync('_site/index.html', fill(fs.readFileSync('src/template.html', '
 const links = [...(data.menu || []), ...(data.menuButtons || [])];
 const home = (url) => (String(url).startsWith('#') ? `index.html${url}` : url);
 const tools = new Set([...links, ...(data.tiles || [])].map((l) => String(l.url)));
+const pages = [data.pageUrl];
+// Copies shown inside a frame count as part of the framing page, not as separate search results.
+const embedded = (path) => {
+  const html = fs.readFileSync(path, 'utf8');
+  const tag = '<meta name="robots" content="noindex,indexifembedded">';
+  fs.writeFileSync(path, /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => `${m}\n${tag}`) : html.replace(/^(\s*<!doctype[^>]*>)?/i, (m) => `${m}\n${tag}`));
+};
+for (const p of data.panels) if (p.page) embedded(`_site/${p.page.split('?')[0]}`);
+if (data.homeEmbed) embedded(`_site/${data.homeEmbed}`);
 const shell = fs.readFileSync('src/tool.html', 'utf8');
 for (const file of tools) {
   if (!/^[\w .-]+\.html$/i.test(file) || file === 'index.html' || !fs.existsSync(file)) continue;
   const app = file.replace(/\.html$/i, '-app.html');
   fs.copyFileSync(file, `_site/${app}`);
+  embedded(`_site/${app}`);
   const label = links.find((l) => l.url === file) || (data.tiles || []).find((l) => l.url === file) || {};
+  const [heading, description] = SEO[file] || [label.label || label.title || file, data.shareDescription];
+  pages.push(`${siteUrl}/${encodeURI(file.replace(/\.html$/i, ''))}`);
   fs.writeFileSync(`_site/${file}`, fill(shell, {
     ...data,
+    heading,
+    metaDescription: description,
     toolName: label.label || label.title || file,
     pageUrl: `${siteUrl}/${encodeURI(file.replace(/\.html$/i, ''))}`,
     app,
     links: links.map((l) => ({ label: l.label, href: home(l.url), current: l.url === file ? 'page' : 'false' })),
   }));
 }
+
+fs.writeFileSync('_site/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync('_site/robots.txt', `User-agent: *\nDisallow: /admin/\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+// Old Wix addresses forward to the new pages (read by Cloudflare).
+fs.writeFileSync('_site/_redirects', [
+  '/about /story 301',
+  '/music /music-player 301',
+  '/film /cinematic-video-carousel 301',
+  '/mixeye /MixEye 301',
+  '/audiolab /AudioLab 301',
+  '/genscape /harmonic-proportion-engine 301',
+  '/blog / 302',
+].join('\n') + '\n');
 
 // On GitHub, point the editor at this repository automatically.
 const repo = process.env.GITHUB_REPOSITORY;
