@@ -208,6 +208,19 @@ h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
   .track,.v1 i,.v2 i,.v3 i,.orb i,.orb b,.live i{animation:none}
   .rv{opacity:1;transform:none}
 }
+/* ---------- language switch on the left, lined up with the toolbar ---------- */
+/* the header sits inside .wrap's side padding (20px), so take that off */
+.lang,.lglab{right:auto;left:calc(var(--gutter,20px) - 20px)}
+.lang{transform-origin:0 0}
+@media(max-width:760px){.lang,.lglab{right:auto}}
+
+/* ---------- desktop: use the full width of the screen ---------- */
+@media(min-width:1101px){
+  .lang,.lglab{left:0}
+  .wrap{max-width:none;padding:0 var(--gutter,24px)}
+  .stage{height:clamp(470px,34vw,640px)}
+  .hlogo{height:min(90%,clamp(215px,15vw,300px))}
+}
 </style>
 </head>
 <body>
@@ -596,6 +609,25 @@ h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
     level = Math.random() < .15 ? 6 + Math.floor(Math.random() * 4) : Math.max(1, Math.min(9, level + Math.floor(Math.random() * 5) - 2));
     bars.forEach(function (r, i) { r.style.opacity = (8 - i) < level ? 0 : .8; });
   }, 140);
+})();
+</script>
+<script>
+/* Match the site toolbar: phones line up with the first social icon, wider screens with the logo. */
+(function () {
+  function place() {
+    try {
+      if (parent === window) return;
+      var phone = parent.matchMedia('(max-width: 760px)').matches;
+      var el = parent.document.querySelector(phone ? '#header .header-socials svg' : '#header .logo-icon');
+      if (!el) return;
+      var x = el.getBoundingClientRect().left;
+      if (x >= 0 && x < 80) document.documentElement.style.setProperty('--gutter', Math.round(x) + 'px');
+    } catch (e) {}
+  }
+  place();
+  addEventListener('resize', function () { place(); setTimeout(place, 200); });
+  addEventListener('load', function () { place(); setTimeout(place, 900); });
+  setTimeout(place, 2000);
 })();
 </script>
 </body>
