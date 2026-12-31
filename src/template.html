@@ -94,6 +94,13 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 #story{position:relative;z-index:3;background:#0a0714}
 #story iframe{position:relative;background:#0a0714}
 </style>
+<style>
+/* Page previews on the tiles: dimmed, brighter on hover */
+.tiles article:nth-child(n):before{background-color:#12162b;opacity:.3}
+.tiles article:nth-child(n):after{background:linear-gradient(90deg,rgba(10,7,20,.68),rgba(10,7,20,.12) 80%)}
+.tiles article:nth-child(n):hover:before,.tiles article:nth-child(n):focus-within:before{opacity:.05}
+.tiles article header{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}
+</style>
 </head>
 	<body class="is-preload">
 

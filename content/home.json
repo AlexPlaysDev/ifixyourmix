@@ -53,49 +53,49 @@
   "homeEmbed": "Infographic.html",
   "tiles": [
     {
-      "image": "images/pic02.jpg",
+      "image": "images/tile-story.jpg",
       "title": "The Story",
       "text": "Align. Augment. Alchemize.",
       "url": "story.html"
     },
     {
-      "image": "images/pic06.jpg",
+      "image": "images/tile-music.jpg",
       "title": "Music",
       "text": "Watch the music move",
       "url": "music-player.html"
     },
     {
-      "image": "images/pic03.jpg",
+      "image": "https://i.ytimg.com/vi/rX0Vu-eVEvc/hqdefault.jpg",
       "title": "Film",
       "text": "Press play and watch",
       "url": "cinematic-video-carousel.html"
     },
     {
-      "image": "images/pic05.jpg",
+      "image": "images/tile-harmonic.jpg",
       "title": "Harmonic Engine",
       "text": "Where geometry becomes sound",
       "url": "harmonic-proportion-engine.html"
     },
     {
-      "image": "images/pic04.jpg",
+      "image": "images/tile-mixeye.jpg",
       "title": "MixEye",
       "text": "Your AI mixing assistant",
       "url": "MixEye.html"
     },
     {
-      "image": "images/pic02.jpg",
+      "image": "images/tile-audiolab.jpg",
       "title": "AudioLAB",
       "text": "Mix and master your tracks in one place",
       "url": "AudioLab.html"
     },
     {
-      "image": "images/pic01.jpg",
+      "image": "images/tile-mixer.jpg",
       "title": "iFix Mixer",
       "text": "Four channels. Your mix, your moves.",
       "url": "iFixYourMix_MIXER_DAW.html"
     },
     {
-      "image": "images/pic01.jpg",
+      "image": "images/tile-ifixman.jpg",
       "title": "iFix-Man",
       "text": "Take a break. Chase the sound.",
       "url": "ifix-man.html"
