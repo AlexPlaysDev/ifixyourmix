@@ -54,6 +54,8 @@ if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/
 /* Same width and rounded frame as the audio player below it */
 .panel .video{max-width:1120px;margin:0 auto;padding:0 0 3em}
 .panel .video iframe{box-sizing:border-box;height:auto;aspect-ratio:16/9;border:1px solid rgba(212,212,255,.18);border-radius:26px}
+/* Desktop: video and audio player run the full width of the screen */
+@media screen and (min-width:981px){.panel .video{max-width:none}.panel .video iframe{border:0;border-radius:0}}
 #story{scroll-margin-top:3.5em}
 #header .logo{display:flex;align-items:center;gap:.5em}
 #header .logo .logo-tag{display:inline-block;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-weight:400;font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;line-height:1;white-space:nowrap}
