@@ -1,0 +1,29 @@
+name: Import blog from Wix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/deps cheerio@1 turndown@7
+      - run: node scripts/import-wix.js
+        env:
+          NODE_PATH: /tmp/deps/node_modules
+      - name: Save the posts and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "blog-importer"
+          git config user.email "actions@users.noreply.github.com"
+          git add content/blog images/blog
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Import blog posts from Wix"
+          git push
+          gh workflow run pages.yml || true
