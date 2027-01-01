@@ -106,7 +106,7 @@
   "aboutText": "iFixYourMix brings music production, branding, live theatre, content strategy and creativity workshops together. Tell us what you're making.",
   "aboutButtonLabel": "Get in touch",
   "aboutButtonUrl": "#contact",
-  "formAction": "https://formsubmit.co/info@iFixYourMix.com",
+  "formAction": "https://api.web3forms.com/submit",
   "email": "info@iFixYourMix.com",
   "phone": "",
   "address": "",
