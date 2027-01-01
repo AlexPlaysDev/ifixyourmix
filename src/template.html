@@ -241,7 +241,10 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 						<div class="inner">
 							<section>
 								{{?formAction}}<form method="post" action="{{formAction}}">
-<input type="hidden" name="_subject" value="New message from the iFixYourMix website" />
+<!-- Web3Forms: the access key says which inbox gets the messages. It is meant to be public. -->
+<input type="hidden" name="access_key" value="1eb8973f-5b35-4eb3-8f4b-52917816fa16" />
+<input type="hidden" name="subject" value="New message from the iFixYourMix website" />
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
 									<div class="fields">
 										<div class="field half">
 											<label for="name">Name</label>
