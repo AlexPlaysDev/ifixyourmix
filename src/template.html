@@ -45,8 +45,8 @@ if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/
   #banner:has(.banner-logo) .inner header.major{max-width:calc(100% - 4rem)}}
 @media (prefers-reduced-motion:reduce){#banner .banner-logo{animation:none}}
 #banner{overflow:hidden}
-/* Phones held sideways: no icon row, and a slimmer top bar. */
-@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+/* Phones: no icon row, and a slimmer top bar. */
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse), screen and (orientation:portrait) and (max-width:760px) and (pointer:coarse){
 #header{height:2.75rem;line-height:2.75rem;grid-template-rows:2.75rem}
 #header .header-socials{display:none}
 #header nav{margin-left:auto}
@@ -451,6 +451,38 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
     });
   }, { threshold: 0.9, rootMargin: '-60px 0px -35% 0px' });
   titles.forEach(function (h) { h.classList.add('dots-wait'); seen.observe(h); });
+})();
+</script>
+<script>
+/* Phones held upright: the social icons sit at the end of the page instead of in the top bar. */
+(function () {
+  var src = document.querySelector('.header-socials');
+  if (!src || !window.matchMedia) return;
+  var phone = matchMedia('(orientation: portrait) and (max-width: 760px) and (pointer: coarse)');
+  var frame = document.getElementById('app'), bar = null;
+  function place() {
+    var doc = document;
+    try { if (frame) doc = frame.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.body || (frame && doc.location.href === 'about:blank')) return;
+    if (!bar || bar.ownerDocument !== doc || !bar.isConnected) {
+      bar = doc.createElement('nav');
+      bar.className = 'end-socials';
+      bar.setAttribute('aria-label', 'Social links');
+      [].forEach.call(src.querySelectorAll('a'), function (a) {
+        var link = doc.importNode(a, true), svg = link.querySelector('svg');
+        link.style.cssText = 'display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;color:#fff';
+        if (svg) svg.style.cssText = 'width:20px;height:20px;margin:0';
+        bar.appendChild(link);
+      });
+      (doc.getElementById('wrapper') || doc.body).appendChild(bar);
+    }
+    bar.style.cssText = 'display:' + (phone.matches ? 'flex' : 'none') + ';clear:both;box-sizing:border-box;width:100%;justify-content:space-evenly;align-items:center;margin:0;padding:18px 12px calc(22px + env(safe-area-inset-bottom));background:#242943;line-height:1';
+  }
+  if (frame) frame.addEventListener('load', place);
+  if (phone.addEventListener) phone.addEventListener('change', place);
+  addEventListener('resize', place);
+  addEventListener('load', place);
+  place();
 })();
 </script>
 </body>
