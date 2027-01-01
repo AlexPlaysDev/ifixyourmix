@@ -100,6 +100,35 @@ header .logo-icon{height:2.1rem;width:.8rem}
 #menu .menu-socials{margin:.4rem 0 0!important;padding:0!important}
 #menu .close{width:3.25rem!important;height:3.25rem!important}
 }
+/* ===== Top bar: same sizes and positions as the home page. Keep in step with template.html. ===== */
+body header{--b:16px;font-size:var(--b);letter-spacing:.25em;line-height:1;height:calc(3.25 * var(--b));padding:0;border:0;box-shadow:0 1px 0 rgba(212,212,255,.15)}
+body header .logo{font-size:.8em;height:100%;line-height:1;padding:0 1.5em;gap:.5em;letter-spacing:inherit}
+body header .logo strong{font-size:21.6px}
+body header .logo .logo-tag{font-size:17.6px}
+body header .logo-icon{height:2.5em;width:.95em;margin-right:.45em}
+body header .header-socials{margin:0 1em 0 auto}
+body header .socials a{width:36px;height:36px}
+body header .socials svg{width:18.4px;height:18.4px}
+body header .open{position:relative;align-self:stretch;height:auto;margin:0;font-size:.8em;line-height:1;letter-spacing:inherit;padding:0 4.5em 0 .75em}
+body header .open::after{position:absolute;right:2em;top:50%;margin:-7px 0 0}
+@media screen and (min-width:1281px){body header{--b:18.6667px}body header .open{padding-right:4.25em}}
+@media screen and (min-width:1681px){body header{--b:22.6667px}body header .open{padding-right:3.875em}}
+@media screen and (max-width:736px){body header .logo{padding:0 1em}body header .open{padding:0 4em 0 .5em}body header .open::after{right:1.5em}}
+@media screen and (max-width:480px){body header .logo{padding-right:.5em}body header .open{width:5em;padding:0;overflow:hidden;color:transparent;white-space:nowrap}body header .open::after{right:calc(2em - 12px)}}
+@media screen and (max-width:360px){body header{--b:14.6667px}body header .logo{gap:.35em;padding-right:.65em}body header .logo strong{font-size:18.4px}body header .logo .logo-tag{font-size:13.6px;letter-spacing:.06em}}
+@media screen and (max-width:760px){
+body header{height:auto;grid-template-rows:52px auto}
+body header .logo,body header .open{grid-row:1;height:52px;align-self:center}
+body header .header-socials{height:52px;margin:0;padding:0 1em 16px}
+body header .header-socials li:first-child{margin-left:-8px}
+body header .header-socials li:last-child{margin-right:-8px}
+}
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse), screen and (orientation:portrait) and (max-width:760px) and (pointer:coarse){
+body header .header-socials{display:none}
+}
+@media screen and (min-width:761px) and (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+body header{height:44px}
+}
 </style>
 </head>
 <body>
