@@ -45,6 +45,15 @@ if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/
   #banner:has(.banner-logo) .inner header.major{max-width:calc(100% - 4rem)}}
 @media (prefers-reduced-motion:reduce){#banner .banner-logo{animation:none}}
 #banner{overflow:hidden}
+/* Phones held sideways: no icon row, and a slimmer top bar. */
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+#header{height:2.75rem;line-height:2.75rem;grid-template-rows:2.75rem}
+#header .header-socials{display:none}
+#header nav{margin-left:auto}
+#header .logo,#header nav{height:2.75rem;line-height:2.75rem}
+#header .logo-icon{height:2.1rem;width:.8rem}
+#banner{padding-top:4.5rem!important}
+}
 </style>
 <style>
 .panel{scroll-margin-top:3.5em;border-top:1px solid rgba(212,212,255,.15)}
@@ -77,7 +86,7 @@ body .socials a:hover,body .socials a:focus-visible{opacity:1;color:#3de0ff}
 body .socials svg{width:1.15rem;height:1.15rem}
 #header nav{flex-grow:0}
 #header .header-socials{margin-left:auto;margin-right:1em}
-#menu .menu-socials{display:none;justify-content:center;flex-wrap:wrap;margin-top:1.5em}
+#menu .menu-socials{display:flex;justify-content:center;flex-wrap:wrap;margin-top:1.5em}
 body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 /* Narrow windows and phones: the icons get their own row in the top bar. */
 @media screen and (max-width:760px){

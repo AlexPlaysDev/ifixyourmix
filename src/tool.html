@@ -67,7 +67,7 @@ body.open-menu header,body.open-menu #app{filter:blur(.5em)}
 .socials a:hover,.socials a:focus-visible{opacity:1;color:#3de0ff}
 .socials svg{width:1.15rem;height:1.15rem}
 header .header-socials{margin-left:auto;margin-right:.5em}
-#menu .menu-socials{display:none;justify-content:center;flex-wrap:wrap;margin:1.5em 0 0}
+#menu .menu-socials{display:flex;justify-content:center;flex-wrap:wrap;margin:1.5em 0 0}
 @media screen and (max-width:760px){
 /* Icons sit directly under the bolt and the name, spread to the same width. */
 header{display:grid;grid-template-columns:auto 1fr;grid-template-rows:3.25rem auto;height:auto}
@@ -80,6 +80,13 @@ header .header-socials li:last-child{margin-right:-.5rem}
 header{--logo-pad:0px}
 }
 @media screen and (max-width:760px){header .header-socials{padding-bottom:.8rem}}
+/* Phones held sideways: no icon row, and a slimmer top bar. */
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+header{height:2.75rem;grid-template-rows:2.75rem}
+header .header-socials{display:none}
+header .logo,header .open{height:2.75rem;line-height:2.75rem}
+header .logo-icon{height:2.1rem;width:.8rem}
+}
 </style>
 </head>
 <body>
