@@ -100,7 +100,29 @@ data.jsonLd = JSON.stringify({
   knowsAbout: ['Music production', 'Branding', 'Live entertainment', 'Content strategy', 'Creativity workshops'],
   sameAs: (data.social || []).map((s) => s.url),
 }).replace(/</g, '\\u003c');
-fs.writeFileSync('_site/index.html', fill(fs.readFileSync('src/template.html', 'utf8'), data));
+// The header logo is the same bouncing light meter that closes the infographic (taken from Infographic.html).
+const withMeter = (tpl) => {
+  const found = fs.existsSync('Infographic.html') && fs.readFileSync('Infographic.html', 'utf8').match(/<svg class="li"[\s\S]*?<\/svg>/);
+  if (!found) return tpl;
+  const svg = found[0].replace(/^<svg class="li" role="img" aria-label="I"/, '<svg class="logo-icon" aria-hidden="true" focusable="false"');
+  const css = '<style>#header .logo-icon,header .logo-icon{display:block;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 6px rgba(255,200,87,.7))}.logo-icon rect{transition:opacity .12s}</style>\n';
+  const script = `<script>
+(function () {
+  var bars = document.querySelectorAll('.logo-icon rect'), level = 4;
+  if (!bars.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function () {
+    level = Math.random() < .15 ? 6 + Math.floor(Math.random() * 4) : Math.max(1, Math.min(9, level + Math.floor(Math.random() * 5) - 2));
+    bars.forEach(function (r, i) { r.style.opacity = (8 - i) < level ? 0 : .8; });
+  }, 140);
+})();
+</script>
+`;
+  return tpl
+    .replace(/\{\{\?logoIcon\}\}<img class="logo-icon"[^>]*>\{\{\/\?logoIcon\}\}/, () => svg)
+    .replace('</head>', () => `${css}</head>`)
+    .replace('</body>', () => `${script}</body>`);
+};
+fs.writeFileSync('_site/index.html', fill(withMeter(fs.readFileSync('src/template.html', 'utf8')), data));
 
 // Give every tool page the site menu. Your file is copied to name-app.html untouched,
 // and name.html becomes a menu bar with that copy filling the rest of the screen.
@@ -116,7 +138,7 @@ const embedded = (path) => {
 };
 for (const p of data.panels) if (p.page) embedded(`_site/${p.page.split('?')[0]}`);
 if (data.homeEmbed) embedded(`_site/${data.homeEmbed}`);
-const shell = fs.readFileSync('src/tool.html', 'utf8');
+const shell = withMeter(fs.readFileSync('src/tool.html', 'utf8'));
 for (const file of tools) {
   if (!/^[\w .-]+\.html$/i.test(file) || file === 'index.html' || !fs.existsSync(file)) continue;
   const app = file.replace(/\.html$/i, '-app.html');
