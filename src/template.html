@@ -45,6 +45,8 @@ if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/
 @media screen and (min-width:737px) and (max-width:1150px){#banner .banner-logo{right:0;height:46%;top:40%}}
 @media screen and (max-width:736px){#banner .banner-logo{right:0;top:42%;height:9rem;margin-top:0}
   #banner:has(.banner-logo) .inner header.major{max-width:calc(100% - 4rem)}}
+/* Upright phones: sit the logo out toward the right edge, clear of the line under the heading. */
+@media screen and (max-width:736px) and (orientation:portrait){#banner{overflow:hidden}#banner .banner-logo{right:-20px}}
 @media (prefers-reduced-motion:reduce){#banner .banner-logo{animation:none}}
 #banner{overflow:hidden}
 /* Phones: no icon row, and a slimmer top bar. */
