@@ -625,6 +625,7 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
       if (parent === window) return;
       var phone = parent.matchMedia('(max-width: 760px)').matches;
       var el = parent.document.querySelector(phone ? '#header .header-socials svg' : '#header .logo-icon');
+      if (el && !el.getBoundingClientRect().width) el = parent.document.querySelector('#header .logo-icon');
       if (!el) return;
       var x = el.getBoundingClientRect().left;
       if (x >= 0 && x < 80) document.documentElement.style.setProperty('--gutter', Math.round(x) + 'px');
