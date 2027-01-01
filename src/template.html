@@ -101,6 +101,13 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 /* Keep the infographic above anything from the banner that a browser may paint over its corner. */
 #story{position:relative;z-index:3;background:#0a0714}
 #story iframe{position:relative;background:#0a0714}
+/* Section titles: gather from small dots, then glow */
+.panel header{position:relative}
+.panel header h2.dots-wait{opacity:0}
+.panel header h2.dots-done{opacity:1;transition:opacity .6s ease;animation:titleGlow 2.8s ease-in-out .3s infinite}
+@keyframes titleGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(61,224,255,.45)) drop-shadow(0 0 14px rgba(255,61,154,.25))}50%{filter:drop-shadow(0 0 14px rgba(61,224,255,.85)) drop-shadow(0 0 30px rgba(255,61,154,.6))}}
+.dots-canvas{position:absolute;left:0;top:-60px;width:100%;height:calc(100% + 120px);pointer-events:none;z-index:2;transition:opacity .6s ease}
+@media (prefers-reduced-motion:reduce){.panel header h2.dots-done{animation:none;filter:drop-shadow(0 0 10px rgba(61,224,255,.6))}}
 </style>
 <style>
 /* Page previews on the tiles: dimmed, brighter on hover */
@@ -363,6 +370,78 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
   addEventListener('load', function () { align(); setTimeout(align, 600); });
   if (bolt) bolt.addEventListener('load', align);
   align();
+})();
+</script>
+<script>
+/* Section titles materialise from small dots, once, when scrolled into view. */
+(function () {
+  var titles = [].slice.call(document.querySelectorAll('.panel header h2'));
+  if (!titles.length) return;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !window.IntersectionObserver) {
+    titles.forEach(function (h) { h.classList.add('dots-done'); });
+    return;
+  }
+  function finish(h, cv) {
+    h.classList.remove('dots-wait'); h.classList.add('dots-done');
+    if (cv) { cv.style.opacity = 0; setTimeout(function () { cv.remove(); }, 700); }
+  }
+  function play(h) {
+    var head = h.parentNode, cv = document.createElement('canvas');
+    cv.className = 'dots-canvas'; cv.setAttribute('aria-hidden', 'true'); head.appendChild(cv);
+    var box = cv.getBoundingClientRect(), t = h.getBoundingClientRect();
+    var W = Math.round(box.width), H = Math.round(box.height), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var tx = t.left - box.left, ty = t.top - box.top, tw = t.width, th = t.height;
+    var ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx || !W || !H || !tw) return finish(h, cv);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    /* draw the title off screen and sample it to find where the dots belong */
+    var off = document.createElement('canvas'); off.width = W; off.height = H;
+    var o = off.getContext('2d'), cs = getComputedStyle(h);
+    o.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    o.textBaseline = 'middle'; o.fillStyle = '#fff';
+    var text = h.textContent.trim(), natural = o.measureText(text).width;
+    o.translate(tx, ty + th / 2); o.scale(tw / natural, 1); o.fillText(text, 0, 0);
+    var data = o.getImageData(0, 0, W, H).data, dots = [];
+    var step = parseFloat(cs.fontSize) > 44 ? 4 : 3;
+    for (var y = 0; y < H; y += step) {
+      for (var x = 0; x < W; x += step) {
+        if (data[(y * W + x) * 4 + 3] > 128) {
+          var k = Math.max(0, Math.min(1, (x - tx) / tw));
+          dots.push({
+            x: x, y: y, sx: Math.random() * W, sy: Math.random() * H, d: Math.random() * 500,
+            c: 'rgb(' + Math.round(61 + 194 * k) + ',' + Math.round(224 - 163 * k) + ',' + Math.round(255 - 101 * k) + ')'
+          });
+        }
+      }
+    }
+    if (!dots.length) return finish(h, cv);
+
+    var start = null, gather = 1600, size = step * 0.6;
+    function frame(now) {
+      if (start === null) start = now;
+      var el = now - start;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < dots.length; i++) {
+        var p = dots[i], q = Math.max(0, Math.min(1, (el - p.d) / gather));
+        var e = 1 - Math.pow(1 - q, 3), r = size * (1 + (1 - e) * 0.5);
+        ctx.globalAlpha = Math.min(1, el / 300);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.sx + (p.x - p.sx) * e, p.sy + (p.y - p.sy) * e, r, r);
+      }
+      if (el < gather + 550) requestAnimationFrame(frame);
+      else finish(h, cv);
+    }
+    requestAnimationFrame(frame);
+  }
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      seen.unobserve(en.target); play(en.target);
+    });
+  }, { threshold: 0.9, rootMargin: '-60px 0px -8% 0px' });
+  titles.forEach(function (h) { h.classList.add('dots-wait'); seen.observe(h); });
 })();
 </script>
 </body>
