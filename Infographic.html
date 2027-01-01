@@ -210,9 +210,9 @@ h2{font-size:clamp(24px,4vw,38px);letter-spacing:-.01em;margin-bottom:8px}
   .track,.v1 i,.v2 i,.v3 i,.orb i,.orb b,.live i{animation:none}
   .rv{opacity:1;transform:none}
 }
-/* ---------- language switch on the left, lined up with the toolbar ---------- */
-/* the header sits inside .wrap's side padding (20px), so take that off */
-.lang,.lglab{right:auto;left:calc(var(--gutter,20px) - 20px)}
+/* ---------- language switch on the right, centred under the big logo in the banner above ---------- */
+/* --lang-left is set by the script below; without the banner the switch sits at the right edge */
+.lang,.lglab{right:auto;left:var(--lang-left,calc(100% - 80px))}
 .lang{transform-origin:0 0}
 @media(max-width:760px){.lang,.lglab{right:auto}}
 
@@ -224,7 +224,6 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
 @media(max-width:760px){header.hero{padding-top:86px}}
 
 @media(min-width:1101px){
-  .lang,.lglab{left:0}
   .wrap{max-width:none;padding:0 var(--gutter,24px)}
   .stage{height:clamp(470px,34vw,640px)}
   .hlogo{height:min(90%,clamp(215px,15vw,300px))}
@@ -626,9 +625,23 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
 <script>
 /* Match the site toolbar: phones line up with the first social icon, wider screens with the logo. */
 (function () {
+  /* Centre the switch under the banner logo, using its resting place (not where it is mid-animation). */
+  function underLogo() {
+    var logo = parent.document.querySelector('#banner .banner-logo');
+    var hero = document.querySelector('header.hero');
+    var frame = window.frameElement;
+    if (!logo || !hero || !frame) return;
+    var banner = logo.offsetParent.getBoundingClientRect();
+    // the drawn logo is a little right of the middle of its picture (282 to 627 of 879)
+    var centre = banner.left + logo.offsetLeft + logo.offsetWidth * 454.5 / 879 - frame.getBoundingClientRect().left;
+    var width = document.documentElement.clientWidth;
+    var x = Math.max(4, Math.min(width - 84, centre - 40));
+    document.documentElement.style.setProperty('--lang-left', (x - hero.getBoundingClientRect().left) + 'px');
+  }
   function place() {
     try {
       if (parent === window) return;
+      underLogo();
       var phone = parent.matchMedia('(max-width: 760px)').matches;
       var el = parent.document.querySelector(phone ? '#header .header-socials svg' : '#header .logo-icon');
       if (el && !el.getBoundingClientRect().width) el = parent.document.querySelector('#header .logo-icon');
