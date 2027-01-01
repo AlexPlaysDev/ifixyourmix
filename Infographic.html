@@ -104,6 +104,8 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] .lede,html[lang="ja"] .sub
 .hlogo div{width:100%;background-repeat:no-repeat;background-size:100% 100%;transition:transform 1.4s cubic-bezier(.2,.9,.2,1),opacity 1s}
 .hl-head{flex:0 0 35.994%;background-image:var(--lg-head)}
 .hl-stem{flex:1;margin-top:-1px;background-image:var(--lg-stem)}
+.hl-meter{display:block;width:100%;height:100%;fill:#05040f}
+.hl-meter rect{opacity:0;transition:opacity .12s}
 /* phase 0: scattered */
 .hl-head{transform:translate(90px,-60px) scale(.7);opacity:.55}
 .hl-stem{transform:rotate(-18deg) translateX(-26px);opacity:.5}
@@ -241,7 +243,7 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
 
     <div class="stage rv" aria-label="Animated visual: scattered ideas aligning, amplifying and turning to gold">
       <canvas id="stage"></canvas>
-      <div class="lzone"><div class="hlogo" role="img" aria-label="iFixYourMix logo: the letter i with an eye"><div class="hl-head"></div><div class="hl-stem"></div></div></div>
+      <div class="lzone"><div class="hlogo" role="img" aria-label="iFixYourMix logo: the letter i with an eye"><div class="hl-head"></div><div class="hl-stem"><svg class="hl-meter" viewBox="0 0 260 441" preserveAspectRatio="none" aria-hidden="true"><rect x="85" y="31" width="90" height="27" rx="4"/><rect x="85" y="69" width="90" height="27" rx="4"/><rect x="85" y="107" width="90" height="28" rx="4"/><rect x="85" y="143" width="90" height="30" rx="4"/><rect x="85" y="181" width="90" height="31" rx="4"/><rect x="85" y="219" width="90" height="32" rx="4"/><rect x="85" y="257" width="90" height="31" rx="4"/><rect x="85" y="294" width="90" height="32" rx="4"/><rect x="85" y="331" width="90" height="34" rx="4"/></svg></div></div></div>
       <div class="live"><i></i><span data-i="live">Live: fixing your mix</span></div>
       <div class="caption"><b id="capT">Your mix of ideas</b><small id="capS">Great raw material. No clear signal yet.</small></div>
     </div>
@@ -606,14 +608,18 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
 })();
 </script>
 <script>
-/* The light meter in the closing logo bounces at random, like a level meter. */
+/* The light meters in the big animated logo and the closing logo bounce at random, like level meters. */
 (function () {
-  var bars = document.querySelectorAll('.cta h2 .li rect'), level = 4;
-  if (!bars.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var meters = [document.querySelectorAll('.hl-meter rect'), document.querySelectorAll('.cta h2 .li rect')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var levels = [4, 4];
   setInterval(function () {
-    // mostly small steps, with an occasional jump like a drum hit
-    level = Math.random() < .15 ? 6 + Math.floor(Math.random() * 4) : Math.max(1, Math.min(9, level + Math.floor(Math.random() * 5) - 2));
-    bars.forEach(function (r, i) { r.style.opacity = (8 - i) < level ? 0 : .8; });
+    meters.forEach(function (bars, m) {
+      // mostly small steps, with an occasional jump like a drum hit
+      var level = Math.random() < .15 ? 6 + Math.floor(Math.random() * 4) : Math.max(1, Math.min(9, levels[m] + Math.floor(Math.random() * 5) - 2));
+      levels[m] = level;
+      bars.forEach(function (r, i) { r.style.opacity = (8 - i) < level ? 0 : .8; });
+    });
   }, 140);
 })();
 </script>
