@@ -143,7 +143,10 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 }
 /* Contact: email and copyright together on one centred line */
 #contact .inner:not(:has(.split section)) .split{display:none}
-#contact .inner:not(:has(.split section))>section:first-child{width:100%!important;max-width:52rem;margin:0 auto;border:0}
+#contact .inner:not(:has(.split section))>section:first-child{width:100%!important;max-width:70rem;margin:0 auto;border:0;padding-left:0;padding-right:0}
+#contact .form-status{margin:1.5em 0 0;font-size:1.05rem;color:#9bf1ff}
+#contact .form-status:empty{display:none}
+#contact .form-status.error{color:#ff8fc2}
 #contact .contact-line{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:1.6em;margin:0;padding:1.5rem 1rem 2rem;border-top:1px solid rgba(212,212,255,.1);white-space:nowrap;font-size:clamp(10px,3vw,1rem);line-height:1}
 #contact .contact-line a{display:inline-flex;align-items:center;gap:.6em;border-bottom:0}
 #contact .contact-line .mail-dot{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.2em;height:2.2em;border-radius:50%;background:#fff}
@@ -263,6 +266,7 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 										<li><input type="submit" value="Send Message" class="primary" /></li>
 										<li><input type="reset" value="Clear" /></li>
 									</ul>
+								<p class="form-status" role="status" aria-live="polite"></p>
 								</form>{{/?formAction}}
 							</section>
 							<section class="split">
@@ -518,6 +522,30 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
     level = Math.random() < .15 ? 6 + Math.floor(Math.random() * 4) : Math.max(1, Math.min(9, level + Math.floor(Math.random() * 5) - 2));
     bars.forEach(function (r, i) { r.style.opacity = (8 - i) < level ? 0 : .8; });
   }, 140);
+})();
+</script>
+<script>
+/* Send the contact form in the background, so visitors stay on the page. */
+(function () {
+  var form = document.querySelector('#contact form');
+  if (!form || !window.fetch || !window.FormData) return;
+  var status = form.querySelector('.form-status'), button = form.querySelector('[type=submit]'), label = button.value;
+  function say(text, bad) { status.textContent = text; status.classList.toggle('error', !!bad); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    button.value = 'Sending...';
+    say('');
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data.success) throw new Error(data.message);
+        form.reset();
+        say('Thank you. Your message has been sent.');
+      })
+      .catch(function () { say('Sorry, your message was not sent. Please try again, or email us using the address below.', true); })
+      .then(function () { button.disabled = false; button.value = label; });
+  });
 })();
 </script>
 </body>
