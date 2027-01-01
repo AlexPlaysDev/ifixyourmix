@@ -36,6 +36,9 @@ figcaption{margin-top:.5rem;font-size:.82rem;color:var(--muted);text-align:cente
 .credits{margin:2.5rem 0 0;font-size:1.3rem;text-align:center}
 .covers figcaption{font-size:.95rem;color:var(--ink)}
 @media (min-width:900px){.covers{width:56rem;margin-left:50%;transform:translateX(-50%)}}
+/* The name always stays on one line; on phones it shrinks to fit. */
+h1{white-space:nowrap}
+@media (max-width:600px){h1{font-size:min(2.2rem,8.6vw)}}
 </style>
 </head>
 <body>
@@ -90,5 +93,20 @@ figcaption{margin-top:.5rem;font-size:.82rem;color:var(--muted);text-align:cente
 </figure>
 <a class="contact" href="index.html#contact" target="_top">Get in touch</a>
 </main>
+<script>
+/* Fonts differ between devices, so measure the name and shrink it if it is still too wide. */
+(function () {
+  var h = document.querySelector('h1');
+  function fit() {
+    h.style.fontSize = '';
+    var room = h.parentNode.clientWidth - parseFloat(getComputedStyle(h.parentNode).paddingLeft) * 2;
+    var wide = h.getBoundingClientRect().width;
+    if (wide > room) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / wide * .99) + 'px';
+  }
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
 </body>
 </html>
