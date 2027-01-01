@@ -449,7 +449,7 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
       if (!en.isIntersecting) return;
       seen.unobserve(en.target); play(en.target);
     });
-  }, { threshold: 0.9, rootMargin: '-60px 0px -8% 0px' });
+  }, { threshold: 0.9, rootMargin: '-60px 0px -35% 0px' });
   titles.forEach(function (h) { h.classList.add('dots-wait'); seen.observe(h); });
 })();
 </script>
