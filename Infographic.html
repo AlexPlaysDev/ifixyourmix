@@ -245,17 +245,30 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
 @media (max-width:760px){.cta{padding-left:10px;padding-right:10px}}
 .cta .sub .li-s{display:inline-block;height:.8em;width:calc(.8em*356/923);vertical-align:-.12em;margin:0 .04em;overflow:visible;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 4px rgba(255,200,87,.7))}
 .cta .sub .li-s rect{transition:opacity .12s}
+/* Intro line: larger, one line on desktop (sized by the script below), with the language switch centred under it. */
+.lede{font-size:clamp(17px,2vw,21px)}
+.langwrap{position:relative;width:80px;height:56px;margin:22px auto 0}
+.langwrap .lang{position:absolute;top:0;left:0;right:auto}
+.langwrap .lglab{position:absolute;top:41px;left:0;right:auto}
+header.hero{padding-top:56px}
+@media(max-width:760px){header.hero{padding-top:40px}}
+@media(min-width:1100px){
+  header.hero .lede{max-width:none;white-space:nowrap!important}
+  header.hero .lede wbr{display:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="hero">
-    <button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="Language: English / 日本語" title="English / 日本語"><span class="f us"><svg viewBox="0 0 38 20" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#c8102e"/><rect y="3.077" width="38" height="1.538" fill="#c8102e"/><rect y="6.154" width="38" height="1.538" fill="#c8102e"/><rect y="9.231" width="38" height="1.538" fill="#c8102e"/><rect y="12.308" width="38" height="1.538" fill="#c8102e"/><rect y="15.385" width="38" height="1.538" fill="#c8102e"/><rect y="18.462" width="38" height="1.538" fill="#c8102e"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><circle cx="2.3" cy="2.1" r=".62" fill="#fff"/><circle cx="5.4" cy="2.1" r=".62" fill="#fff"/><circle cx="8.5" cy="2.1" r=".62" fill="#fff"/><circle cx="11.6" cy="2.1" r=".62" fill="#fff"/><circle cx="2.3" cy="4.8" r=".62" fill="#fff"/><circle cx="5.4" cy="4.8" r=".62" fill="#fff"/><circle cx="8.5" cy="4.8" r=".62" fill="#fff"/><circle cx="11.6" cy="4.8" r=".62" fill="#fff"/><circle cx="2.3" cy="7.6" r=".62" fill="#fff"/><circle cx="5.4" cy="7.6" r=".62" fill="#fff"/><circle cx="8.5" cy="7.6" r=".62" fill="#fff"/><circle cx="11.6" cy="7.6" r=".62" fill="#fff"/></svg></span><span class="f jp"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="ring"></span></button>
-    <div class="lglab"><button type="button" class="en on" id="lgEN">English</button><button type="button" class="jp" id="lgJA">日本語</button></div>
     <div class="brand rv"><span>iFixYourMix</span></div>
     <h1 class="rv" data-i="h1">I reinvent your <span>creative process.</span></h1>
     <p class="lede rv" data-i="lede">Transformative, technically oriented advice for Immersive Events, Show Design, Apps, IT, Music, Sound Design, Creative and AI Solutions.</p>
+    <div class="langwrap">
+    <button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="Language: English / 日本語" title="English / 日本語"><span class="f us"><svg viewBox="0 0 38 20" preserveAspectRatio="xMinYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#c8102e"/><rect y="3.077" width="38" height="1.538" fill="#c8102e"/><rect y="6.154" width="38" height="1.538" fill="#c8102e"/><rect y="9.231" width="38" height="1.538" fill="#c8102e"/><rect y="12.308" width="38" height="1.538" fill="#c8102e"/><rect y="15.385" width="38" height="1.538" fill="#c8102e"/><rect y="18.462" width="38" height="1.538" fill="#c8102e"/><rect width="15.2" height="10.77" fill="#3c3b6e"/><circle cx="2.3" cy="2.1" r=".62" fill="#fff"/><circle cx="5.4" cy="2.1" r=".62" fill="#fff"/><circle cx="8.5" cy="2.1" r=".62" fill="#fff"/><circle cx="11.6" cy="2.1" r=".62" fill="#fff"/><circle cx="2.3" cy="4.8" r=".62" fill="#fff"/><circle cx="5.4" cy="4.8" r=".62" fill="#fff"/><circle cx="8.5" cy="4.8" r=".62" fill="#fff"/><circle cx="11.6" cy="4.8" r=".62" fill="#fff"/><circle cx="2.3" cy="7.6" r=".62" fill="#fff"/><circle cx="5.4" cy="7.6" r=".62" fill="#fff"/><circle cx="8.5" cy="7.6" r=".62" fill="#fff"/><circle cx="11.6" cy="7.6" r=".62" fill="#fff"/></svg></span><span class="f jp"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg></span><span class="ring"></span></button>
+    <div class="lglab"><button type="button" class="en on" id="lgEN">English</button><button type="button" class="jp" id="lgJA">日本語</button></div>
+    </div>
 
     <div class="stage rv" aria-label="Animated visual: scattered ideas aligning, amplifying and turning to gold">
       <canvas id="stage"></canvas>
@@ -643,23 +656,9 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
 <script>
 /* Match the site toolbar: phones line up with the first social icon, wider screens with the logo. */
 (function () {
-  /* Centre the switch under the banner logo, using its resting place (not where it is mid-animation). */
-  function underLogo() {
-    var logo = parent.document.querySelector('#banner .banner-logo');
-    var hero = document.querySelector('header.hero');
-    var frame = window.frameElement;
-    if (!logo || !hero || !frame) return;
-    var banner = logo.offsetParent.getBoundingClientRect();
-    // the drawn logo is a little right of the middle of its picture (282 to 627 of 879)
-    var centre = banner.left + logo.offsetLeft + logo.offsetWidth * 454.5 / 879 - frame.getBoundingClientRect().left;
-    var width = document.documentElement.clientWidth;
-    var x = Math.max(4, Math.min(width - 84, centre - 40));
-    document.documentElement.style.setProperty('--lang-left', (x - hero.getBoundingClientRect().left) + 'px');
-  }
   function place() {
     try {
       if (parent === window) return;
-      underLogo();
       var phone = parent.matchMedia('(max-width: 760px)').matches;
       var el = parent.document.querySelector(phone ? '#header .header-socials svg' : '#header .logo-icon');
       if (el && !el.getBoundingClientRect().width) el = parent.document.querySelector('#header .logo-icon');
@@ -693,6 +692,27 @@ header.hero .brand{font-size:clamp(36px,6.6vw,70px)}
   new MutationObserver(function () { setTimeout(fit, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   /* the card slides in when scrolled to; measure again once it has */
   h.parentNode.addEventListener('transitionend', fit);
+})();
+</script>
+<script>
+/* Desktop: make the intro line as large as it can be while staying on one line. */
+(function () {
+  var p = document.querySelector('header.hero .lede');
+  function fit() {
+    p.style.fontSize = '';
+    if (!matchMedia('(min-width: 1100px)').matches) return;
+    for (var i = 0; i < 2; i++) {
+      var r = document.createRange(); r.selectNodeContents(p);
+      var size = parseFloat(getComputedStyle(p).fontSize);
+      p.style.fontSize = Math.min(34, size * p.clientWidth * .99 / r.getBoundingClientRect().width) + 'px';
+    }
+  }
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  new MutationObserver(function () { setTimeout(fit, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  p.addEventListener('transitionend', fit);
 })();
 </script>
 </body>
