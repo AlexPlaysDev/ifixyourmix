@@ -146,6 +146,7 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 /* Sideways phones: the menu lines sit as far from the right edge as the logo does from the left. */
 @media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){#header nav a[href="#menu"]{padding-right:4em!important}#header nav a[href="#menu"]::after{right:1.5em!important}}
 @media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse) and (max-width:736px){#header nav a[href="#menu"]{padding-right:3.5em!important}#header nav a[href="#menu"]::after{right:1em!important}}
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){#banner:has(.banner-logo) .inner header.major{max-width:calc(100% - 7rem)!important}}
 </style>
 <style>
 /* Page previews on the tiles: dimmed, brighter on hover */
@@ -587,6 +588,28 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
   fit();
   addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+/* Sideways phones: stand the big banner logo right under the word MENU. */
+(function () {
+  var logo = document.querySelector('#banner .banner-logo');
+  var link = document.querySelector('#header nav a[href="#menu"]');
+  if (!logo || !link) return;
+  var sideways = matchMedia('(orientation:landscape) and (max-height:500px) and (pointer:coarse)');
+  function place() {
+    logo.style.right = '';
+    if (!sideways.matches || !link.firstChild) return;
+    var range = document.createRange(); range.selectNodeContents(link.firstChild);
+    var word = range.getBoundingClientRect(), banner = logo.offsetParent.getBoundingClientRect();
+    if (!word.width) return;
+    // the drawn logo's middle is 454.5 of 879 across its picture
+    logo.style.right = (banner.right - (word.left + word.right) / 2 - logo.offsetWidth * (1 - 454.5 / 879)) + 'px';
+  }
+  place();
+  addEventListener('load', place);
+  addEventListener('resize', function () { place(); setTimeout(place, 300); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 </script>
 </body>
