@@ -162,6 +162,31 @@
     .link-card.lib-universal strong,.link-card.lib-warner strong{letter-spacing:.02em;text-transform:none}
     .link-card.lib-universal:hover,.link-card.lib-warner:hover{box-shadow:0 8px 24px rgba(255,255,255,.18)}
     @media(max-width:660px){.link-card.lib-universal,.link-card.lib-warner{flex-direction:column;text-align:center;gap:14px}}
+
+    /* Desktop: the record loop fills the first screen, and the rest scales up with it. */
+    @media (min-width:1000px) and (hover:hover){
+      .player{width:100%;padding:0 0 28px;position:relative}
+      header{position:absolute;z-index:1;top:0;left:0;margin:0;padding:1.6vw 2.4vw}
+      h1{font-size:clamp(27px,2.4vw,52px);text-shadow:0 2px 12px rgba(0,0,0,.85)}
+      .video-frame{width:100%;max-width:none;height:100vh;aspect-ratio:auto;margin:0;border-radius:0;box-shadow:none}
+      .video-frame video,.video-frame video[src$="loop.mp4"],.video-frame video:not([src]){position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:60% 45%}
+      .player>section,.player>audio,.player>footer{width:min(1600px,80vw);margin-left:auto;margin-right:auto}
+      .now-playing{margin-top:clamp(28px,3vw,56px)}
+      .eyebrow{font-size:clamp(11px,.85vw,18px)}
+      .track-title{font-size:clamp(25px,2.2vw,46px)}
+      .track-artist{font-size:clamp(15px,1.15vw,24px)}
+      .playlist-heading{font-size:clamp(12px,.95vw,20px)}
+      .track-list{gap:clamp(7px,.6vw,12px)}
+      .track{padding:clamp(16px,1.3vw,28px) clamp(18px,1.5vw,32px)}
+      .track-name{font-size:clamp(15px,1.2vw,26px)}
+      .track-number,.track-status{font-size:clamp(13px,1vw,21px)}
+      .more{margin-top:clamp(36px,3vw,60px)}
+      .link-card.lib-universal strong,.link-card.lib-warner strong{font-size:clamp(17px,1.6vw,34px)}
+      .link-card.lib-universal small,.link-card.lib-warner small{font-size:clamp(13px,1.05vw,22px)}
+      .lib-universal .lib-logo{width:clamp(190px,17vw,340px)}
+      .lib-warner .lib-logo{width:clamp(88px,7.6vw,152px)}
+      footer{font-size:clamp(11px,.8vw,16px)}
+    }
   </style>
 </head>
 <body>
