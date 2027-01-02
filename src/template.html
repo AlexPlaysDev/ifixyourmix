@@ -136,6 +136,13 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
   #banner .banner-logo{top:9.5rem;height:12.5rem;margin-top:0}}
 @media screen and (orientation:portrait) and (max-width:760px) and (pointer:coarse){#banner{padding-top:4.5rem!important}
   #banner .banner-logo{top:9rem}}
+/* Desktop: golden ratio (phi). The banner is 0.618 of the screen's height; the space above the words
+   and below them splits 0.382 / 0.618; the big logo is 0.618 of the banner. */
+@media screen and (min-width:1000px) and (hover:hover){
+  #banner{--h:max(61.8vh,23rem);height:var(--h)!important;align-items:flex-start!important;-webkit-align-items:flex-start!important;
+    padding-top:calc(3.25rem + (var(--h) - 16.65rem) * .382)!important;padding-bottom:0!important}
+  #banner .banner-logo{top:calc(50% + 1.6rem);height:61.8%;max-height:none;margin-top:0}
+}
 </style>
 <style>
 /* Page previews on the tiles: dimmed, brighter on hover */
