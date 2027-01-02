@@ -265,6 +265,9 @@ header.hero{padding-top:56px}
 /* the logo's fader bars between the flags, sweeping side to side; colour follows the language */
 .lang .scan{position:absolute;left:28px;right:28px;top:7px;height:12px;display:flex;justify-content:space-between;pointer-events:none}
 .lang .scan i{width:2.4px;border-radius:1px;background:rgb(var(--gr));opacity:.18}
+/* headline: always one line (the script at the end shrinks it to fit) */
+html:not([lang="ja"]) header.hero h1{white-space:nowrap!important}
+html:not([lang="ja"]) header.hero h1 br{display:none}
 </style>
 </head>
 <body>
@@ -740,6 +743,26 @@ header.hero{padding-top:56px}
     requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+})();
+</script>
+<script>
+(function () {
+  var h = document.querySelector('header.hero h1');
+  function fit() {
+    h.style.fontSize = '';
+    if (document.documentElement.lang === 'ja') return; // Japanese is too long to shrink onto a phone line
+    for (var i = 0; i < 2; i++) {
+      var r = document.createRange(); r.selectNodeContents(h);
+      var wide = r.getBoundingClientRect().width, room = h.clientWidth;
+      if (wide > room) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / wide * .98) + 'px';
+    }
+  }
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  new MutationObserver(function () { setTimeout(fit, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  h.addEventListener('transitionend', fit);
 })();
 </script>
 </body>
