@@ -628,5 +628,22 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
 })();
 </script>
+<script>
+/* Safari can keep drawing the infographic at an old width (a white strip down the right side)
+   after a reload or when the window goes full screen. Nudging its width makes it redraw. */
+(function () {
+  var f = document.getElementById('story-frame'), timer;
+  if (!f) return;
+  function redraw() {
+    f.style.width = 'calc(100% - 1px)';
+    setTimeout(function () { f.style.width = '100%'; }, 60);
+  }
+  function soon() { clearTimeout(timer); timer = setTimeout(redraw, 250); }
+  addEventListener('resize', soon);
+  addEventListener('pageshow', soon);
+  f.addEventListener('load', function () { setTimeout(redraw, 400); setTimeout(redraw, 1500); });
+  addEventListener('load', function () { setTimeout(redraw, 800); });
+})();
+</script>
 </body>
 </html>
