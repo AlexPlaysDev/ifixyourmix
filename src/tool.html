@@ -129,6 +129,9 @@ body header .header-socials{display:none}
 @media screen and (min-width:761px) and (orientation:landscape) and (max-height:500px) and (pointer:coarse){
 body header{height:44px}
 }
+/* Sideways phones: the menu lines sit as far from the right edge as the logo does from the left. */
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){body header .open{padding-right:4em!important}body header .open::after{right:1.5em!important}}
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse) and (max-width:736px){body header .open{padding-right:3.5em!important}body header .open::after{right:1em!important}}
 </style>
 </head>
 <body>

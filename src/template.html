@@ -143,6 +143,9 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
     padding-top:calc(3.25rem + (var(--h) - 16.65rem) * .382)!important;padding-bottom:0!important}
   #banner .banner-logo{top:calc(50% + 1.6rem);height:61.8%;max-height:none;margin-top:0}
 }
+/* Sideways phones: the menu lines sit as far from the right edge as the logo does from the left. */
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){#header nav a[href="#menu"]{padding-right:4em!important}#header nav a[href="#menu"]::after{right:1.5em!important}}
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse) and (max-width:736px){#header nav a[href="#menu"]{padding-right:3.5em!important}#header nav a[href="#menu"]::after{right:1em!important}}
 </style>
 <style>
 /* Page previews on the tiles: dimmed, brighter on hover */
