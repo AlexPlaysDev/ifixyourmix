@@ -64,9 +64,12 @@ if (/(^|\.)(ifixyourmix\.com|github\.io)$/i.test(location.hostname) && /\.html$/
 .panel header{display:flex;justify-content:center;align-items:baseline;gap:1em;padding:1.25em 5% 1em;text-align:center}
 .panel header h2{margin:0}
 /* Same size, weight and colour as the iFixYourMix name in the infographic */
-.panel header h2{display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(36px,7.6vw,104px);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-transform:none;text-wrap:balance;background:linear-gradient(90deg,#3de0ff,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel header h2{display:inline-block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:clamp(36px,8.8vw,130px);font-weight:800;letter-spacing:-.01em;line-height:1.15;text-transform:none;text-wrap:balance;background:linear-gradient(90deg,#3de0ff,#ff3d9a);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* Phones: smaller, so each title fits on one line */
 @media screen and (max-width:760px){.panel header h2{font-size:clamp(26px,8.2vw,38px)}}
+/* Let the one-line titles use the full width of the screen. */
+#wrapper .panel header h2{white-space:nowrap!important}
+#wrapper .panel header{padding-left:0;padding-right:0;max-width:none;width:100%;text-align:center}
 /* Sideways phones: a little bigger than the desktop scale. */
 @media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){.panel header h2{font-size:clamp(40px,7.4vw,64px)}}
 .panel iframe{display:block;width:100%;height:700px;border:0}
@@ -123,6 +126,16 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 @keyframes titleGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(61,224,255,.45)) drop-shadow(0 0 14px rgba(255,61,154,.25))}50%{filter:drop-shadow(0 0 14px rgba(61,224,255,.85)) drop-shadow(0 0 30px rgba(255,61,154,.6))}}
 .dots-canvas{position:absolute;left:0;top:-60px;width:100%;height:calc(100% + 120px);pointer-events:none;z-index:2;transition:opacity .6s ease}
 @media (prefers-reduced-motion:reduce){.panel header h2.dots-done{animation:none;filter:drop-shadow(0 0 10px rgba(61,224,255,.6))}}
+/* Banner: only as tall as its words need, starting just under the toolbar. */
+@media screen and (max-width:760px) and (hover:hover){#banner{padding-top:7.5rem!important}}
+#banner{height:auto!important;min-height:0!important;max-height:none!important;padding-bottom:2.25rem!important}
+@media screen and (min-width:761px){#banner{padding-top:5.25rem!important}
+  #banner .banner-logo{top:calc(50% + 1.6rem);height:calc(100% - 4.75rem);margin-top:0}}
+@media screen and (min-width:761px) and (max-width:1150px){#banner .banner-logo{top:10rem;height:12rem}}
+@media screen and (orientation:landscape) and (max-height:500px) and (pointer:coarse){#banner{padding-top:3.75rem!important;padding-bottom:1.5rem!important}
+  #banner .banner-logo{top:9.5rem;height:12.5rem;margin-top:0}}
+@media screen and (orientation:portrait) and (max-width:760px) and (pointer:coarse){#banner{padding-top:4.5rem!important}
+  #banner .banner-logo{top:9rem}}
 </style>
 <style>
 /* Page previews on the tiles: dimmed, brighter on hover */
@@ -548,6 +561,22 @@ document.addEventListener('click', function (e) { if (e.target.closest('.menu-so
       .catch(function () { say('Sorry, your message was not sent. Please try again, or email us using the address below.', true); })
       .then(function () { button.disabled = false; button.value = label; });
   });
+})();
+</script>
+<script>
+/* Section titles stay on one line: shrink any that is wider than the screen (fonts differ between devices). */
+(function () {
+  var titles = document.querySelectorAll('.panel header h2');
+  function fit() {
+    titles.forEach(function (h) {
+      h.style.fontSize = '';
+      var room = document.documentElement.clientWidth - 32, wide = h.offsetWidth;
+      if (wide > room) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * room / wide * .99) + 'px';
+    });
+  }
+  fit();
+  addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
