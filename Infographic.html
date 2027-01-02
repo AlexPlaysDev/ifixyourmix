@@ -269,6 +269,10 @@ header.hero{padding-top:56px}
 /* headline: always one line (the script at the end shrinks it to fit) */
 html:not([lang="ja"]) header.hero h1{white-space:nowrap!important}
 html:not([lang="ja"]) header.hero h1 br{display:none}
+/* headline: fades in (0.167s), holds, fades out (0.167s) - 5s on screen - then 0.467s dark, and repeats */
+header.hero h1{animation:h1blink 5.467s linear infinite}
+@keyframes h1blink{0%{opacity:0}3.055%{opacity:1}88.403%{opacity:1}91.458%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){header.hero h1{animation:none}}
 </style>
 </head>
 <body>
