@@ -119,6 +119,9 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 /* Keep the infographic above anything from the banner that a browser may paint over its corner. */
 #story{position:relative;z-index:3;background:#0a0714}
 #story iframe{position:relative;background:#0a0714}
+/* Kept out of sight until it has its right size, so no blank or half-sized box flashes on reload. */
+#story iframe.waiting{opacity:0}
+#story iframe{transition:opacity .35s}
 /* Section titles: gather from small dots, then glow */
 .panel header{position:relative}
 .panel header h2.dots-wait{opacity:0}
@@ -226,6 +229,14 @@ body .footer-socials{justify-content:center;flex-wrap:wrap;margin-bottom:1em}
 					<div id="main">
 {{?homeEmbed}}<section id="story">
 <iframe id="story-frame" data-fit src="{{homeEmbed}}" title="iFixYourMix story" scrolling="no" style="display:block;width:100%;height:700px;border:0"></iframe>
+<script>
+/* Start at the height it had last time on a screen this wide. */
+(function (f) {
+  f.classList.add('waiting');
+  setTimeout(function () { f.classList.remove('waiting'); }, 4000); // never stay hidden
+  try { var h = +localStorage.getItem('ifix-story-h-' + innerWidth); if (h > 100 && h < 8000) f.style.height = h + 'px'; } catch (e) {}
+})(document.getElementById('story-frame'));
+</script>
 </section>{{/?homeEmbed}}
 
 
@@ -346,12 +357,17 @@ document.querySelectorAll('iframe[data-fit]').forEach(function (frame) {
     var doc = frame.contentDocument;
     if (!doc || !doc.body) return;
     var h = doc.body.scrollHeight;
-    if (h > 100 && h < 8000 && Math.abs(h - last) > 4) { last = h; frame.style.height = h + 'px'; }
+    if (h > 100 && h < 8000 && Math.abs(h - last) > 4) {
+      last = h; frame.style.height = h + 'px';
+      if (frame.id === 'story-frame') try { localStorage.setItem('ifix-story-h-' + innerWidth, h); } catch (e) {}
+    }
   }
   function watch() {
     var w = frame.contentWindow, body = frame.contentDocument && frame.contentDocument.body;
     if (!body || !body.childElementCount) return;
     fit();
+    // give it a moment to settle at that size before showing it
+    setTimeout(function () { fit(); frame.classList.remove('waiting'); }, 150);
     if (w.ResizeObserver) new w.ResizeObserver(fit).observe(body);
   }
   frame.addEventListener('load', watch);
